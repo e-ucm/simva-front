@@ -7,26 +7,27 @@
 
 ## <%= t("about.index.title", { ns : "about" }) %>
 <%_ if (!user) { _%>
-- [<%= t("about.header_visitors.title", { ns : "about" }) %>](#header-visitor-section)
+- [<%= t("about.header_visitors.title", { ns : "about" }) %>](#header_visitor_section)
 <%_ } else { _%>
-- [<%= t("about.header_user.title", { ns : "about" }) %>](#header-user-section)
-- [<%= t("about.left_menu.title", { ns : "about" }) %>](#left-menu-section)
+- [<%= t("about.header_user.title", { ns : "about" }) %>](#header_user_section)
+- [<%= t("about.left_menu.title", { ns : "about" }) %>](#left_menu_section)
 <%_ } _%>
-- [<%= t("about.simva.title", { ns : "about" }) %>](#simva-section)
-- [<%= t("about.simlet.title", { ns : "about" }) %>](#simlet-section)
-- [<%= t("sessions.title.single", { ns : "sessions" }) %>](#session-section)
-- [<%= t("activities.title.single", { ns : "activities" }) %>](#activity-section) 
-- [<%= t("users.title", { ns : "groups" }) %>](#users-section)
-- [<%= t("about.integration.title", { ns : "about" }) %>](#integration-section)
-- [<%= t("about.session_management.title", { ns : "about" }) %>](#session-management-section)
-- [<%= t("about.xapi.dashboard.title", { ns : "about" }) %>](#xapi-section)
-- [<%= t("about.credits.title", { ns : "about" }) %>](#credits-section)
+- [<%= t("about.simva.title", { ns : "about" }) %>](#simva_section)
+- [<%= t("about.simlet.title", { ns : "about" }) %>](#simlet_section)
+- [<%= t("sessions.title.single", { ns : "sessions" }) %>](#session_section)
+- [<%= t("activities.title.single", { ns : "activities" }) %>](#activity_section)
+- [<%= t("groups.title", { ns : "groups" }) %>](#group_section)
+- [<%= t("users.title", { ns : "groups" }) %>](#users_section)
+- [<%= t("about.integration.title", { ns : "about" }) %>](#integration_section)
+- [<%= t("about.session_management.title", { ns : "about" }) %>](#session_management_section)
+- [<%= t("about.xapi.dashboard.title", { ns : "about" }) %>](#xapi_section)
+- [<%= t("about.credits.title", { ns : "about" }) %>](#credits_section)
 
 <hr>
 
 <% if (!user) { %>
 
-## <%= t("about.header_visitors.title", { ns : "about" }) %> {#header-visitor-section}
+## <%= t("about.header_visitors.title", { ns : "about" }) %> {#header_visitor_section}
 <%= t("about.header_visitors.description", { ns : "about" }) %>
 
 ![](./images/about/header_visitor.png)
@@ -37,7 +38,7 @@
 
 <% } else { %>
 
-## <%= t("about.header_user.title", { ns : "about" }) %> {#header-user-section}
+## <%= t("about.header_user.title", { ns : "about" }) %> {#header_user_section}
 <%= t("about.header_user.description", { ns : "about" }) %>
 
 ![](./images/about/header_user.png)
@@ -77,7 +78,7 @@
 
 <hr>
 
-## <%= t("about.left_menu.title", { ns : "about" }) %> {#left-menu-section}
+## <%= t("about.left_menu.title", { ns : "about" }) %> {#left_menu_section}
 <%= t("about.left_menu.description", { ns : "about" }) %>
 
 ![](./images/about/left_menu.png)
@@ -105,7 +106,7 @@
 
 <hr>
 
-## <%= t("about.simva.title", { ns : "about" }) %> {#simva-section}
+## <%= t("about.simva.title", { ns : "about" }) %> {#simva_section}
 <%= t("about.simva.description", { ns : "about" }) %>
 
 #### <%= t("about.simva.frontend.title", { ns : "about" }) %>
@@ -116,7 +117,7 @@
 
 <hr>
 
-## <%= t("about.simlet.title", { ns : "about" }) %> {#simlet-section}
+## <%= t("about.simlet.title", { ns : "about" }) %> {#simlet_section}
 <%= t("about.simlet.description", { ns : "about" }) %>
 
 #### <%= t("simlets.archived.title", { ns : "SIMLETs" }) %>
@@ -124,12 +125,12 @@
 
 <hr>
 
-## <%= t("sessions.title.single", { ns : "sessions" }) %> {#session-section}
+## <%= t("sessions.title.single", { ns : "sessions" }) %> {#session_section}
 <%= t("about.session.description", { ns : "about" }) %>
 
 <hr>
 
-## <%= t("activities.title.single", { ns : "activities" }) %> {#activity-section}
+## <%= t("activities.title.single", { ns : "activities" }) %> {#activity_section}
 <%= t("about.activity.description", { ns : "about" }) %>
 
 <!-- #### <%= t("limesurvey.title", { ns : "about" }) %>
@@ -143,12 +144,12 @@
 
 <hr>
 
-## <%= t("groups.title", { ns : "groups" }) %> {#group-section}
+## <%= t("groups.title", { ns : "groups" }) %> {#group_section}
 <%= t("about.group.description", { ns : "about" }) %>
 
 <hr>
 
-## <%= t("users.title", { ns : "groups" }) %> {#users-section}
+## <%= t("users.title", { ns : "groups" }) %> {#users_section}
 <%= t("about.users.description", { ns : "about" }) %>
 
 #### <%= t("supervisors.title", { ns : "groups" }) %>
@@ -162,7 +163,7 @@
 
 <hr>
 
-## <%= t("about.integration.title", { ns : "about" }) %> {#integration-section}
+## <%= t("about.integration.title", { ns : "about" }) %> {#integration_section}
 <br>
 
 #### <%= t("about.integration.game_client.title", { ns : "about" }) %>
@@ -173,7 +174,7 @@
 
 <hr>
 
-## <%= t("about.session_management.title", { ns : "about" }) %> {#session-management-section}
+## <%= t("about.session_management.title", { ns : "about" }) %> {#session_management_section}
 <br>
 
 #### <%= t("about.session_management.manual_completion.title", { ns : "about" }) %>
@@ -184,7 +185,7 @@
 
 <hr>
 
-## <%= t("about.xapi.dashboard.title", { ns : "about" }) %> {#xapi-section}
+## <%= t("about.xapi.dashboard.title", { ns : "about" }) %> {#xapi_section}
 <%= t("about.xapi.dashboard.intro", { ns : "about" }) %>
 
 ![<%= t("about.xapi.dashboard.image.alt", { ns : "about" }) %>](./images/about/dashboard_example.png)
@@ -360,7 +361,7 @@
 
 <hr>
 
-## <%= t("about.credits.title", { ns : "about" }) %> {#credits-section}
+## <%= t("about.credits.title", { ns : "about" }) %> {#credits_section}
 * [Information (Magnific) - Flaticon](https://www.flaticon.com/free-icon/information_1076745)
 * [User (Magnific) - Flaticon](https://www.flaticon.com/free-icon/user_747376)
 * [Power Button Off (Dave Gandy) - Flaticon](https://www.flaticon.com/free-icon/power-button-off_25706)
