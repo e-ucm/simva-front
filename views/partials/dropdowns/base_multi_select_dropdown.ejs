@@ -39,9 +39,11 @@ that hide the dropdown and that dispatch the window resize only get registered o
 
 			this.$rootElem = $rootElem;
 
-			// the this object needs to be binded to the onSelectorClick function since it gets called
-			// as a handler and the this object that gets passed is different from the class this  
+			// the this object needs to be binded to the onSelectorClick and showMatchingResulls functions
+			// since they get called as handlers and the this object that gets passed in the handler is 
+			// different from the class this
 			this.onSelectorClick = this.onSelectorClick.bind(this);
+			this.showMatchingResults = this.showMatchingResults.bind(this);
 			
 			this.assignElems($rootElem);
 		}
@@ -148,27 +150,21 @@ that hide the dropdown and that dispatch the window resize only get registered o
                 this.$options.append(this.createOption(option))
             });
 
-            // If searching any option while there are selected options,
-            if (this.$searchBar.val() != "" && this.selectedOptions.size > 0) {
-                // If there are matching results and more selected options than matching results, show the message and do nothing else
-                const matchingSelectedOptions = this.filterOptions(this.selectedOptions, this.$searchBar.val());
-                if (matchingSelectedOptions.length > 0 && this.selectedOptions.size >= matchingSelectedOptions.length) {
-                    this.$allMatchingMessage.show();
-                    return;
-                }
-            }
+			const matchingUnselectedOptions = this.filterOptions(this.unselectedOptions, this.$searchBar.val());
 
-            const matchingUnselectedOptions = this.filterOptions(this.unselectedOptions, this.$searchBar.val());
-
-            // If searching any option, if there are no matching options, show the message and do nothing else
-            if (matchingUnselectedOptions.length == 0 && this.$searchBar.val() != "") {
-				// If there are no selected options, hide the options container
-            	if (this.selectedOptions.size == 0) {
-					this.$options.hide();
+			// If searching for any option when there are no unselected options that match the search,
+			if (this.$searchBar.val() != "" && matchingUnselectedOptions.length == 0) {
+				// If there are seleced options, all matching options are selected
+				if (this.selectedOptions.size > 0) {
+					this.$allMatchingMessage.show();
 				}
-                this.$noMatchesMessage.show();
+				// Otherwise, there are no matches for the search
+				else {
+					this.$options.hide();
+					this.$noMatchesMessage.show();
+				}
                 return;
-            }
+			}
 
             // Render the sorted unselected options
             const sortedUnselectedOptions = this.sortOptions(matchingUnselectedOptions);
