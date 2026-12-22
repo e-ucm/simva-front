@@ -1,0 +1,723 @@
+<%# views/partials/simlet_owners.ejs %>
+
+<!-- Supervisors table -->
+
+<% const nestedPartialsResources = partialsResources; %>
+<div class="card" id="supervisors">
+    <div class="card-top owners-top">
+        <div class="tooltip-line">
+            <h2><%= t('supervisors.title', { ns: 'groups' }) %></h2>
+            <div class="tooltip">
+                <div class="tooltip-text">
+                    <%= t('about.users.supervisor.description', { ns: 'about' }) %>
+                </div>
+            </div>
+        </div>
+        <span class="expand-button" onclick="toggleOwners(this)"></span>
+    </div>
+
+    <div class="scrollable">
+        <table class="owners">
+            <thead>
+                <th><%= t('users.username.tile', { ns: 'groups' }) %></th>
+                <th><%= t('users.permissions.title', { ns: 'groups' }) %></th>
+                <th></th>
+            </thead>
+            <tbody>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <div id="supervisors_loader">
+		<div class="loader">
+			<div class="lds-roller">
+				<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Template for each row of the supervisors table -->
+<div id="supervisor_template" style="display: none;">
+    <!-- tr needs to be contained inside a table, otherwise the 
+    browser will delete it and won't be able to be cloned -->
+    <table>
+        <tr>
+            <td class="username">-</td>
+            <td>
+                <select class="permissions">
+                    <option value="FULL" disabled hidden><%= t('users.permissions.full', { ns: 'groups' }) %></option>
+                    <option value="READ"><%= t('users.permissions.read', { ns: 'groups' }) %></option>
+                    <option value="WRITE"><%= t('users.permissions.write', { ns: 'groups' }) %></option>
+                </select>
+            </td>
+            <td><button class="delete"><%= t('users.delete.title', { ns: 'groups' }) %></button></td>
+        </tr>
+    </table>
+</div>
+
+<!-- Coordinators table -->
+<div class="card" id="coordinators">
+    <div class="card-top owners-top">
+        <div class="tooltip-line">
+            <h2><%= t('coordinators.title', { ns: 'groups' }) %></h2>
+            <div class="tooltip">
+                <div class="tooltip-text">
+                    <%= t('about.users.coordinator.description', { ns: 'about' }) %>
+                </div>
+            </div>
+        </div>
+        <span class="expand-button" onclick="toggleOwners(this)"></span>
+    </div>
+
+    <p id="no_coordinators_msg"><%= t('coordinators.no_coordinators.message', { ns: 'groups' }) %></p>
+    <div class="scrollable">
+        <table class="owners">
+            <thead>
+                <th><%= t('users.username.tile', { ns: 'groups' }) %></th>
+                <th><%= t('users.permissions.title', { ns: 'groups' }) %></th>
+                <th class="sessions-permissions"><%= t('sessions.title', { ns: 'sessions' }) %></th>
+                <th></th>
+            </thead>
+            <tbody>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <div id="coordinators_loader">
+		<div class="loader">
+			<div class="lds-roller">
+				<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Multi select dropdown elements that will be shared by all the coordinators -->
+<div id="shared_multi_select_temp" style="display: none;">
+    <%- include("dropdowns/base_multi_select_dropdown", { partialsResources: nestedPartialsResources }) %>
+</div>
+
+
+<!-- Template for each row of the coordinators table -->
+<div id="coordinator_template" style="display: none;">
+    <!-- tr needs to be contained inside a table, otherwise the 
+    browser will delete it and won't be able to be cloned -->
+    <table>
+        <tr>
+            <td class="username">-</td>
+            <td>
+                <select class="permissions">
+                    <option value="FULL" disabled hidden><%= t('users.permissions.full', { ns: 'groups' }) %></option>
+                    <option value="READ"><%= t('users.permissions.read', { ns: 'groups' }) %></option>
+                    <option value="WRITE"><%= t('users.permissions.write', { ns: 'groups' }) %></option>
+                </select>
+            </td>
+            <td><div class="sessions-permissions"></div></td>
+            
+            <td><button class="delete"><%= t('users.delete.title', { ns: 'groups' }) %></button></td>
+        </tr>
+    </table>
+</div>
+
+<!-- Template for each element of the tags list -->
+<div id="coordinators_dropdown_template" style="display: none;">
+    <li class="coordinator-dropdown-item">
+        <input type="checkbox" style="pointer-events: none;"></input>
+        <span class="item-name"> </span>
+    </li>
+</div>
+
+<!-- Custom multi select dropdown for the coordinators permissions -->
+<script type="text/javascript">
+
+    // Multi select dropdown for the sessions on the coordinators form
+    class CoordinatorsFormSessionsMultiSelectDropdown extends BaseMultiSelectDropdown {
+        filterOptions(options, query) {
+            query = query.trim().toLowerCase() || "";
+            if (query == null || query == "") {
+                return Array.from(options);
+            }
+
+            return Array.from(options).filter((option) => {
+                const session = getSessionFromId(option);
+                return session != null && session.session_name.toLowerCase().includes(query);
+            });
+        }
+
+        createOption(sessionId) {
+            const listOption = $("#coordinators_dropdown_template").find(".coordinator-dropdown-item").clone();
+            listOption.data(LIST_ELEM_DATA_ID_KEY, sessionId);
+            
+            const checkbox = $(listOption).find("input[type='checkbox']");
+            checkbox.prop("checked", this.selectedOptions.has(sessionId));
+            listOption.find(".item-name").text(getSessionFromId(sessionId).session_name);
+
+            return listOption;
+        }
+
+        onOptionClick($listElem) {
+            const checkbox = $listElem.find("input[type='checkbox']");
+            const id = $listElem.data()[LIST_ELEM_DATA_ID_KEY];
+
+            if (this.selectedOptions.has(id)) {
+                this.selectedOptions.delete(id);
+                this.unselectedOptions.add(id);
+            }
+            else {
+                this.selectedOptions.add(id);
+                this.unselectedOptions.delete(id);
+            }
+            checkbox.prop("checked", this.selectedOptions.has(id));
+            this.updateSelectorPlaceholder();
+            this.showMatchingResults();
+        }
+        
+        updateSelectorPlaceholder()  {
+            this.$selectorPlaceholder.text(`<%- t('coordinators.sessions.selected.title', { ns: 'groups', count: '${this.selectedOptions.size}' }) %>`);
+        }
+    }
+
+    // Store the coordinators sessions multi select dropdown instance using the original form as root object
+    let coordinatorsSessionsMultiSelect = $("#coordinators_sessions_dropdown").find(".multi-select");
+	const coordinatorsSessionsMultiSelectInstance = new CoordinatorsFormSessionsMultiSelectDropdown(coordinatorsSessionsMultiSelect);
+    
+    const openCoordinatorsTab = function(tabButton) {
+        Utils.changeTab(tabButton, "users_modal","coordinators_tab");
+        
+        // Reassign the root object of the coordinators sessions multi select dropdown instance
+        coordinatorsSessionsMultiSelect = $("#coordinators_sessions_dropdown").find(".multi-select");
+        coordinatorsSessionsMultiSelectInstance.assignElems(coordinatorsSessionsMultiSelect);
+        coordinatorsSessionsMultiSelectInstance.$searchBar.attr("placeholder", "<%- t('coordinators.sessions.search_bar.placeholder', { ns: 'groups' }) %>");
+        coordinatorsSessionsMultiSelectInstance.$noOptionsMessage.text("<%= t('coordinators.sessions.no_results.message', { ns: 'groups' }) %>");
+
+        // Update the coordinators sessions multi select dropdown instance to show all the sessions
+        coordinatorsSessionsMultiSelectInstance.selectedOptions.clear();
+        coordinatorsSessionsMultiSelectInstance.updateTotalOptions(simlet.sessions);
+        coordinatorsSessionsMultiSelectInstance.updateSelectorPlaceholder();
+    }
+    
+
+    // Shared multi select dropdown for the sessions on the coordinators table
+    class CoordinatorSharedSessionMultiSelectDropdown extends CoordinatorsFormSessionsMultiSelectDropdown {
+        // Override the base onSelectorClick to do nothing if the default mousedown event calls it,
+        // since it triggers before the shared dropdown gets reassigned and this causes the dropdown
+        // to appear under the last clicked selector instead of under the current one
+        onSelectorClick(e, sameAsLast = null) {
+            this.updateTotalOptions(simlet.sessions);
+            if (sameAsLast != null) {
+                if (sameAsLast) {
+                    const data = this.$rootElem.closest("tr").data();
+                    const userId = data[USER_DATA_ID_KEY];
+                    const coordinatorInfo = coordinatorsPermissionsById.get(userId);
+                    this.$searchBar.attr("placeholder", "<%- t('coordinators.sessions.search_bar.placeholder', { ns: 'groups' }) %>");
+                    this.$noOptionsMessage.text("<%= t('coordinators.sessions.no_results.message', { ns: 'groups' }) %>");
+
+                    // Update the coordinators sessions multi select dropdown instance to show all the sessions
+                    this.selectedOptions = new Set(Array.from(coordinatorInfo.sessions));
+                    this.updateTotalOptions(simlet.sessions);
+                    this.updateSelectorPlaceholder();
+                }
+                super.onSelectorClick(e);
+            }
+        }
+        
+        onOptionClick($listElem) {
+            const userData = $listElem.closest("tr").data();
+            const userId = userData[USER_DATA_ID_KEY];
+            const username = userData[USER_DATA_NAME_KEY];
+            const sessionId = $listElem.data()[LIST_ELEM_DATA_ID_KEY];
+            let promise = null;
+            if (this.selectedOptions.has(sessionId)) {
+                promise = deleteCoordinatorSessionPermissions(userId, sessionId);
+            }
+            else {
+                promise = addCoordinatorSessionPermissions(userId, username, sessionId, `${coordinatorsPermissionsById.get(userId).coordinatorInfo.permission}` );
+            }
+            
+            promise.then(() => {
+                super.onOptionClick($listElem);
+            });
+        }
+    }
+    
+    const coordinatorTemplate = $("#coordinator_template").find("tr");
+    
+    // Store the coordinators multi select dropdown instances using the template as root object
+    const sharedSessionMultiSelectInstance = new CoordinatorSharedSessionMultiSelectDropdown(coordinatorTemplate.find(".sessions-permissions").find(".multi-select"));
+
+    $(document).on("mousedown", "#coordinators .sessions-permissions .multi-select select", function(e) {
+        const currMultiSelect = $(e.target).closest(".multi-select")
+        const sameAsLast = coordinatorsSessionsMultiSelect != null &&
+        coordinatorsSessionsMultiSelect[0] == currMultiSelect[0];
+        
+        // Reassign the root object of the sessions multi select instance. If the clicked
+        // select is different from the last one, move the dropdown to be its child. Then,
+        // manually call the onSelectorClick since the default one gets called before the
+        // multi select instance root gets reassigned
+        coordinatorsSessionsMultiSelect = currMultiSelect;
+        coordinatorsSessionsMultiSelect.append($("#shared_multi_select_dropdown"));
+        sharedSessionMultiSelectInstance.assignElems(coordinatorsSessionsMultiSelect);
+        sharedSessionMultiSelectInstance.onSelectorClick(e, !sameAsLast);
+    });
+
+</script>
+
+<script type="text/javascript">
+    
+    $(document).ready(function() {
+        // Move the multi select dropdown outside of its parent
+        $("#shared_multi_select_temp").append($("#shared_multi_select_temp").find(".multi-select-dropdown"))
+
+        // Add the multi select element to the coordinator template columns and delete the original element
+        $("#coordinator_template").find(".sessions-permissions").append($("#shared_multi_select_temp").find(".multi-select").clone());
+        $("#shared_multi_select_temp").find(".multi-select").remove();
+
+        // Set the multi select dropdown id and move it outside of its container
+        $("#shared_multi_select_temp").find(".multi-select-dropdown").attr("id", "shared_multi_select_dropdown");
+        $("#shared_multi_select_temp").after($("#shared_multi_select_dropdown"));
+        $("#shared_multi_select_temp").remove();
+
+		// When submitting the add supervisor form
+		$(document).on("submit", "#supervisors_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#users_error");
+			errorbox.text("");
+			Utils.toggleSubmit();
+			
+            if (supervisorsByUsername.has(form.name)) {
+                Utils.toggleSubmit();
+                errorbox.text(`<%- t('supervisors.error.already_in', { ns: 'groups', supervisor: '${form.name}' }) %>`);
+                return false;
+            }
+			
+			// If the permissions are other than READ or WRITE (shouldn't happen unless 
+			// the html gets altered since the selectable options values are hardcoded
+			if (form.permission !== "READ" && form.permission !== "WRITE") {
+				Utils.toggleSubmit();
+				errorbox.text("<%- t('users.permissions.error', { ns: 'groups' }) %>");
+				return false;
+			}
+
+			Simva.getUser(form.name, function(error, users) {
+				if (error) {
+					Utils.toggleSubmit();
+					errorbox.text(Utils.getErrorMessage(error));
+					return false;
+				}
+				
+				const foundUser = Array.isArray(users) ? users[0] : users;
+				Simva.createSimletPermissions(simletId, { user_id: foundUser.user_id, permission: form.permission }, function(error, result) {
+					Utils.toggleSubmit();
+					if (error) {
+						errorbox.text(Utils.getErrorMessage(error));
+						return false;
+					}
+
+                    supervisorsById.set(result.user_id, result);
+                    supervisorsByUsername.set(result.username, result);
+                    
+					Utils.toggleFormInFloatingModal();
+					onSupervisorsChanged();
+				});
+			});
+
+			return false;
+		});
+
+		// When submitting the add coordinator form
+		$(document).on("submit", "#coordinators_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#users_error");
+			errorbox.text("");
+            Utils.toggleSubmit();
+
+            const selectedSessions = Array.from(coordinatorsSessionsMultiSelectInstance.selectedOptions);
+
+            if (selectedSessions.length == 0) {
+                Utils.toggleSubmit();
+                errorbox.text("<%- t('coordinators.error.nothing_selected', { ns: 'groups' }) %>");
+                return false;
+            }
+            
+            if (coordinatorsByUsername.has(form.name)) {
+                Utils.toggleSubmit();
+                errorbox.text(`<%- t('coordinators.error.already_in', { ns: 'groups', coordinator: '${form.name}' }) %>`);
+                return false;
+            }
+			
+			// If the permissions are other than READ or WRITE (shouldn't happen unless 
+			// the html gets altered since the selectable options values are hardcoded
+			if (form.permission !== "READ" && form.permission !== "WRITE") {
+				Utils.toggleSubmit();
+				errorbox.text("<%- t('users.permissions.error', { ns: 'groups' }) %>");
+				return false;
+			}
+            
+			Simva.getUser(form.name, function(error, users) {
+				if (error) {
+					Utils.toggleSubmit();
+					errorbox.text(Utils.getErrorMessage(error));
+					return false;
+				}
+				const foundUser = Array.isArray(users) ? users[0] : users;
+
+                // Don't add the coordinator if it's already a supervisor with higher permissions
+                if (supervisorsById.has(foundUser.user_id)) {
+                    const supervisor = supervisorsById.get(foundUser.user_id);
+                    if (supervisor.permission === "FULL" || supervisor.permission === "WRITE" || supervisor.permission == form.permission) {
+                        Utils.toggleSubmit();
+                        errorbox.text(`<%- t('coordinators.error.higher_permissions', { ns: 'groups', username: '${form.name}' }) %>`);
+                        return false;
+                    }  
+                }
+                
+                // Add permissions for each selected option
+                const promises = []
+                for (const sessionId of selectedSessions) {
+                    promises.push(addCoordinatorSessionPermissions(foundUser.user_id, foundUser.username, sessionId, form.permission));
+                };
+                    
+                // Once all permissions have been added
+                Promise.allSettled(promises).then((results) => {
+                    Utils.toggleSubmit();
+
+                    // Check how many errors happened
+        			let errorText = "";
+                    let successCount = 0;
+                    for (const result of results) {
+                        if (result.status == "rejected") {
+                            errorText += `<%- t('coordinators.add_session_permissions.error_toast.heading', { ns: 'groups', coordinator: '${form.name}', session: '${result.reason.session}' }) %> (${Utils.getErrorMessage(result.reason)})\n`;
+                        }
+                        else {
+                            successCount++;
+                        }
+                    };
+                    
+                    // If there have been any errors, don't close the form and show it
+                    if (errorText != "") {
+                        // If some permissions have been added, add an extra message asking for 
+                        // manual refreshing (to allow the user to see the error message)
+                        if (successCount > 0) {
+                            errorText += "<%- t('participants.add_existing.error.reload_manually', { ns: 'groups' }) %>\n"
+                        }
+                        errorbox.html(errorText.replace(/\n/g, "<br>"));
+                        return false;
+                    }
+
+                    // No need to manually register 
+                    
+                    Utils.toggleFormInFloatingModal();
+					onCoordinatorsChanged();
+		        });
+			});
+
+			return false;
+		});
+        
+    });
+    
+    
+
+    /**
+	 * Expand/hide the supervisors/coordinators table
+	 * @param {card} row - html element of the element that calls the function
+	 */
+    const toggleOwners = function(button) {
+		// The function is called by the expand button, so the toggleClass can be called directly from the jquery object of the html element
+		$(button).toggleClass("collapsed");
+		
+		// Find the card parent element and then toggle its closest child that contains the table
+		$(button).closest(".card").find(".scrollable").toggle();
+	}
+
+
+    // Owners buttons shared listeners using event delegation to ensure 
+	// the handler works even if element is added after the document ready event
+
+    // Change supervisor permissions
+	$(document).on("change", "#supervisors .permissions", function(e) {
+		const data = $(this).closest("tr").data();
+		changeSupervisorPermissions(data[USER_DATA_ID_KEY], data[USER_DATA_NAME_KEY], $(this));
+	});
+    
+    // Delete supervisor
+	$(document).on("click", "#supervisors .delete", function(e) {
+		const data = $(this).closest("tr").data();
+		deleteSupervisor(data[USER_DATA_ID_KEY], data[USER_DATA_NAME_KEY]);
+	});
+
+    // Change coordinator permissions
+    $(document).on("change", "#coordinators .permissions", function(e) {
+		const data = $(this).closest("tr").data();
+        changeCoordinatorPermissions(data[USER_DATA_ID_KEY], data[USER_DATA_NAME_KEY], $(this));
+	});
+    
+	// Delete coordinator
+	$(document).on("click", "#coordinators .delete", function(e) {
+		const data = $(this).closest("tr").data();
+        deleteCoordinator(data[USER_DATA_ID_KEY], data[USER_DATA_NAME_KEY]);
+	});
+
+    
+	// --- FUNCTIONALITY ---
+
+	const changeSupervisorPermissions = function(userId, username, dropdown) {
+		Simva.patchSimletPermissionsForUser(simletId, userId, { user_id: userId, username: username, permission: dropdown.val(), isCurrentUser: false }, function(error, result) {
+			if (error) {
+                Utils.showToast(`<%- t('supervisors.change_permissions.error_toast.heading', { ns: 'groups', supervisor: '${username}' }) %>`, Utils.getErrorMessage(error), "error");
+				
+                // Reset the dropdown value on error
+                dropdown.val(dropdown.find("option:not(:selected):not(:disabled)").val());
+                return;
+			}
+			
+            Utils.showToast(`<%- t('supervisors.change_permissions.succesful_toast.heading', { ns: 'groups', supervisor: '${username}' }) %>`, Utils.getErrorMessage(error), "success");
+
+            supervisorsById.set(result.user_id, result);
+            supervisorsByUsername.set(result.username, result);
+		});
+	}
+
+	const deleteSupervisor = function(userId, supervisorName) {
+		if (confirm(`<%- t('supervisors.delete.confirm', { ns: 'groups', supervisor: '${supervisorName}', SIMLET: '${simlet.simlet_name}' }) %>`)) {
+			Simva.deleteSimletPermissionsForUser(simletId, userId, function(response) {
+				if (response.status !== 200) {
+                    Utils.showToast(`<%- t('supervisors.delete.error_toast.heading', { ns: 'groups', supervisor: '${form.name}' }) %>`, Utils.getErrorMessage(response), "error");
+                    return;
+				}
+                
+                supervisorsById.delete(userId);
+                supervisorsByUsername.delete(supervisorName);
+
+                onSupervisorsChanged();
+			});
+		}
+	}
+
+
+    const addCoordinatorSessionPermissions = function(userId, username, sessionId, permissions) {
+        return new Promise((resolve, reject) => {
+            const session = getSessionFromId(sessionId);
+            const sessionName = session && session.session_name ? session.session_name : sessionId;
+            Simva.createSessionPermissions(simletId, sessionId, { username: username, user_id: userId, permission: permissions, isCurrentUser: false }, (error, result) => {
+                if (error) {
+                    Utils.showToast(`<%- t('coordinators.add_session_permissions.error_toast.heading', { ns: 'groups', coordinator: '${username}', session: '${sessionName}' }) %>`, Utils.getErrorMessage(error), "error");
+                    reject({ message: Utils.getErrorMessage(error), session: sessionName });
+                    return;
+                }
+
+                registerCoordinator(result);
+                coordinatorsPermissionsById.get(result.user_id).sessions.add(sessionId);
+
+                Utils.showToast(`<%- t('coordinators.add_session_permissions.succesful_toast.heading', { ns: 'groups', coordinator: '${username}', session: '${sessionName}' }) %>`, "", "success");
+                resolve();
+            });
+        });
+    }
+
+    const changeCoordinatorSessionPermissions = function(userId, username, sessionId, permissions) {
+        return new Promise((resolve, reject) => {
+            const session = getSessionFromId(sessionId);
+            const sessionName = session && session.session_name ? session.session_name : sessionId;          
+            Simva.patchSessionPermissionsForUser(simletId, sessionId, userId, { username: username, user_id: userId, permission: permissions, isCurrentUser: false }, (error, result) => {
+                if (error) {
+                    Utils.showToast(`<%- t('coordinators.change_session_permissions.error_toast.heading', { ns: 'groups', coordinator: '${username}', session: '${sessionName}' }) %>`, Utils.getErrorMessage(error), "error");
+                    reject();
+                    return;
+                }
+
+                registerCoordinator(result);
+
+                Utils.showToast(`<%- t('coordinators.change_session_permissions.succesful_toast.heading', { ns: 'groups', coordinator: '${username}', session: '${sessionName}' }) %>`, "", "success");
+                resolve();
+            });
+        });
+    }
+    
+    const deleteCoordinatorSessionPermissions = function(userId, sessionId) {
+        return new Promise((resolve, reject) => {
+            const username = getUserFromId(userId).username;
+            const session = getSessionFromId(sessionId);
+		    const sessionName = session && session.session_name ? session.session_name : sessionId;
+            Simva.deleteSessionPermissionsForUser(simletId, sessionId, userId, (response) => {
+                if (response.status !== 200) {
+                    Utils.showToast(`<%- t('coordinators.remove_session_permissions.error_toast.heading', { ns: 'groups', coordinator: '${username}', session: '${sessionName}' }) %>`, Utils.getErrorMessage(response), "error");
+                    reject();
+                    return;
+                }
+
+                coordinatorsPermissionsById.get(userId).sessions.delete(sessionId);
+                
+                Utils.showToast(`<%- t('coordinators.remove_session_permissions.succesful_toast.heading', { ns: 'groups', coordinator: '${username}', session: '${sessionName}' }) %>`, "", "success");
+                resolve();
+            });
+        });
+    }
+
+    
+    const changeCoordinatorPermissions = function(userId, username, dropdown) {
+        const permissionsInfo = coordinatorsPermissionsById.get(userId);
+
+        const promises = []
+        for (const sessionId of permissionsInfo.sessions) {
+            promises.push(changeCoordinatorSessionPermissions(userId, username, sessionId, dropdown.val()));
+        };
+
+        // Once all permissions have been changed
+        Promise.allSettled(promises).then((results) => {
+            // Check if any errors happened
+            let errorText = "";
+            for (const result of results) {
+                if (result.status == "rejected") {
+                    errorText += ` ${result.reason}\n`;
+                }
+            };
+            if (errorText != "") {
+                // Reset the dropdown value on error
+                dropdown.val(dropdown.find("option:not(:selected):not(:disabled)").val());
+                Utils.showToast(`<%- t('coordinators.change_session_permissions.error_toast.heading', { ns: 'groups', coordinator: '${username}' }) %>`, errorText, "error");
+                return;
+            }
+
+            onCoordinatorsChanged();
+        });
+    }
+
+    const deleteCoordinator = function(userId, coordinatorName) {
+        if (confirm(`<%- t('coordinators.delete.confirm', { ns: 'groups', coordinator: '${coordinatorName}', SIMLET: '${simlet.simlet_name}' }) %>`)) {
+            const permissionsInfo = coordinatorsPermissionsById.get(userId);
+
+            const promises = []
+            for (const sessionId of permissionsInfo.sessions) {
+                promises.push(deleteCoordinatorSessionPermissions(userId, sessionId));
+            };
+
+            // Once all permissions have been deleted
+            Promise.allSettled(promises).then((results) => {
+                // Check if any errors happened
+                let errorText = "";
+                for (const result of results) {
+                    if (result.status == "rejected") {
+                        errorText += ` ${result.reason}\n`;
+                    }
+                }
+                if (errorText != "") {
+                    Utils.showToast(`<%- t('coordinators.delete.error_toast.heading', { ns: 'groups', coordinator: '${coordinatorName}' }) %>`, errorText, "error");
+                }
+                else {
+                    // Only delete the coordinator if there were no errors
+                    coordinatorsById.delete(userId);
+                    coordinatorsByUsername.delete(coordinatorName);
+                    coordinatorsPermissionsById.delete(userId);
+                }
+
+                onCoordinatorsChanged();
+            });
+        }
+    }
+
+    
+	// --- RENDER ---
+
+	/**
+	 * Fill the supervisors tables asynchronously since nothing depends on them being previously painted
+	 */
+	const paintSupervisors = async function() {
+        const table =  $("#supervisors").find("table");
+        clearTableBody(table);
+        table.hide();
+        $("#supervisors_loader").show();
+
+        for (const [supervisorId, supervisor] of supervisorsById) {
+            const row = $("#supervisor_template").find("tr").clone()
+            table.append(row);
+    
+            row.attr("id", `supervisor_${supervisor.user_id}`);
+            row.data(USER_DATA_ID_KEY, supervisor.user_id);
+            row.data(USER_DATA_NAME_KEY, supervisor.username);
+            
+            // Fill the supervisor row info programatically to avoid XSS
+            row.find(".username").text(supervisor.username);
+    
+            const dropdown = row.find(".permissions"); 
+            dropdown.val(supervisor.permission);
+            
+            // Block the delete button if the added supervisor is the same as the current user, 
+            // if it has full permissions, or if the current user only has read permissions
+            const blockChanges = supervisor.isCurrentUser || supervisor.permission === "FULL" || simlet.current_user_permission === "READ";
+            dropdown.prop("disabled", blockChanges);
+            row.find(".delete").prop("disabled", blockChanges);
+        }
+
+        table.show();
+        $("#supervisors_loader").hide();
+	}
+	
+	/**
+	 * Fill the coordinators tables asynchronously since nothing depends on them being previously painted
+	 */
+	const paintCoordinators = async function() {
+        const table =  $("#coordinators").find("table");
+		clearTableBody(table);
+        table.hide();
+        $("#coordinators_loader").show();
+        $("#no_coordinators_msg").hide();
+
+        for (const [coordinatorId, coordinatorPermissionsInfo] of coordinatorsPermissionsById) {
+            const coordinator = coordinatorPermissionsInfo.coordinatorInfo;
+            // Skip the coordinator if it has higher permissions
+            if (supervisorsById.has(coordinator.user_id)) {
+                const supervisor = supervisorsById.get(coordinator.user_id);
+                if (supervisor.permission === "FULL" || supervisor.permission === "WRITE" || (coordinator.permission != null && supervisor.permission == coordinator.permission)) {
+                    continue;
+                }  
+            }
+            
+            const row = $("#coordinator_template").find("tr").clone();
+            table.append(row);
+
+            row.attr("id", `coordinator_${coordinator.user_id}`);
+            row.data(USER_DATA_ID_KEY, coordinator.user_id);
+            row.data(USER_DATA_NAME_KEY, coordinator.username);
+            
+            // Fill the supervisor row info programatically to avoid XSS
+            row.find(".username").text(coordinator.username);
+
+            const dropdown = row.find(".permissions"); 
+            dropdown.val(coordinator.permission);
+            
+            const sessionsDropdown = row.find(".sessions-permissions");
+            sessionsDropdown.find("select").find("option").text(`<%- t('coordinators.sessions.selected.title', { ns: 'groups', count: '${coordinatorPermissionsInfo.sessions.size}' }) %>`);
+            
+            // Block the delete button if the added supervisor is the same as the current user, 
+            // if it has full permissions, or if the current user only has read permissions
+            const blockChanges = coordinator.isCurrentUser || simlet.current_user_permission === "READ";
+            row.find("select").prop("disabled", blockChanges);
+            row.find(".delete").prop("disabled", blockChanges);
+        }
+
+        if (table.find("tbody").children().length <= 0) {
+            $("#no_coordinators_msg").show();
+        }
+        else {
+            table.show();
+        }
+        
+        $("#coordinators_loader").hide();
+	}
+    
+
+    // --- FUNCTIONS TO CALL TO AVOID RELOADING THE WHOLE VIEW WHEN UPDATING INFO OF ANY OWNER --- 
+
+	const onSupervisorsChanged = function() {
+		paintSupervisors();
+	}
+
+    const onCoordinatorsChanged = function() {
+        paintCoordinators();
+    }
+
+</script>

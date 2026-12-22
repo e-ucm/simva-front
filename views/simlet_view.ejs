@@ -25,7 +25,7 @@ the elements and scripts defined in the simlet_commons partial -->
 
 <!-- Sessions/groups tabs -->
 <div id="simlet_tabs">
-	<div class="tabs simlet-tabs">
+	<div class="tabs simlet-tabs" id="simlet_tabs_buttons">
 		<button class="tab selected" id="sessions_tab_button" title="<%= t('sessions.tab.description', { ns: 'sessions' }) %>" onclick="openSessionsTab()"><%= t('sessions.title', { ns: 'sessions' }) %></button>
 		<button class="tab" id="users_tab_button" title="<%= t('users.tab.description', { ns: 'groups' }) %>" onclick="openUsersTab()"><%= t('users.title', { ns: 'groups' }) %></button>
 	</div>
@@ -117,6 +117,7 @@ the elements and scripts defined in the simlet_commons partial -->
 	// --- MENUS --- 
 
 	$(".floating-button").hide();
+	$("#simlet_tabs_buttons").hide();
 	
 	$(document).ready(function() {
 		// Create the SIMLET 3-dot button from the template and hide by default the buttons that change the SIMLET info
@@ -489,6 +490,11 @@ the elements and scripts defined in the simlet_commons partial -->
 	 * and current user permissions and activate them depending on all sessions' status  
 	 */
 	const paintSimletStatusAndPermissions = async function() {
+		// Only the supervisors have access to the users tab
+		if (supervisorsById.has(currentUser.user_id)) {
+			$("#simlet_tabs_buttons").show();
+		}
+
 		const editButton = $(".simlet-top").find(".kebab").find(".icon-edit");
 		const urlButton = $(".simlet-top").find(".kebab").find(".icon-url");
 		const archiveButton = $(".simlet-top").find(".kebab").find(".icon-archive");

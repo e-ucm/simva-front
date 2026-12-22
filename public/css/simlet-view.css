@@ -41,6 +41,12 @@
 	--color-red_pastel: #ff9696;
 }
 .simlet {
+	/* Since all direct child elements take 100% of the width, display 
+	 flex is only needed to correctly apply the gaps between them */
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-content_normal);
+
 	/* Needed so the floating buttons don't cover any other buttons */
 	padding-bottom: 5rem;
 
@@ -59,8 +65,7 @@
 		span.icon-url { height: 1em; aspect-ratio: 1; cursor: pointer; }
 		.kebab { justify-self: flex-end; }
 	}
-	.tag-list { margin: var(--spacing-content_small) 0; }
-	.simlet-tabs { margin: var(--spacing-content_normal) 0; }
+	.simlet-tabs { margin-bottom: var(--spacing-content_normal); }
 
 	/* Since all cards take 100% of the width, display flex is
 	only needed to correctly apply the gaps between the cards */
