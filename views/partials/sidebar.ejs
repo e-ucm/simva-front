@@ -1,53 +1,46 @@
 <nav class="sidebar">
 	<ul>
-		<li id="navbar_home">
-			<a href="/" title="<%= t('home.description', {ns: 'home' }) %>">
-				<img src="/images/icons/home.png" style="filter: invert(100%);">
+		<li>
+			<a class="text-with-icon" id="sidebar_home" href="/" title="<%= t('home.description', {ns: 'home' }) %>">
 				<span><%= t('home.title', {ns: 'home' }) %></span>
 			</a>
 		</li>
-		<% if(user.data.role === 'teacher' || user.data.role === 'administrator') { %>
-			<li id="navbar_active_simlets">
-				<a href="/simlets/" title="<%= t('simlets.active.description', { ns : 'SIMLETs' }) %>">
-					<img src="/images/icons/study.png" style="filter: invert(100%);">
-					<span><%= t('simlets.active.title', { ns : 'SIMLETs' }) %></span>
+		<% if (user.data.role === "teacher" || user.data.role === "administrator") { %>
+			<li>
+				<a class="text-with-icon" id="sidebar_active_simlets" href="/simlets/" title="<%= t('simlets.active.description', { ns: 'SIMLETs' }) %>">
+					<span><%= t('simlets.active.title', { ns: 'SIMLETs' }) %></span>
 				</a>
 			</li>
-			<% if(config.activities.enabled == 'true') {  %>
+			<% if (config.activities.enabled == "true") {  %>
 				<li>
-					<a href="/activities/" title="<%= t('description', { ns : 'activities' }) %>">
+					<a href="/activities/" title="<%= t('description', { ns: 'activities' }) %>">
 						<img src="/images/icons/survey.png">
-						<span><%= t('title', { ns : 'activities' }) %></span>
+						<span><%= t('title', { ns: 'activities' }) %></span>
 					</a>
 				</li>  
 			<% } %>
-			<li id="navbar_archived_simlets">
-				<a href="/archived/" title="<%= t('simlets.archived.description', { ns : 'SIMLETs' }) %>">
-					<img src="/images/icons/documents.png" style="filter: invert(100%);">
-					<span><%= t('simlets.archived.title', { ns : 'SIMLETs' }) %></span>
+			<li>
+				<a class="text-with-icon" id="sidebar_archived_simlets" href="/archived/" title="<%= t('simlets.archived.description', { ns: 'SIMLETs' }) %>">
+					<span><%= t('simlets.archived.title', { ns: 'SIMLETs' }) %></span>
 				</a>
 			</li>
 		<% } %>
-		<li id="navbar_scheduler">
-			<a href="/scheduler/" title="<%= t('scheduler.description', { ns : 'SIMLETs' }) %>">
-				<img src="/images/icons/play-button-outline.png" style="filter: invert(100%);">
-				<span><%= t('scheduler.title', { ns : 'SIMLETs' }) %></span>
+		<li>
+			<a class="text-with-icon" id="sidebar_scheduler" href="/scheduler/" title="<%= t('scheduler.description', { ns: 'SIMLETs' }) %>">
+				<span><%= t('scheduler.title', { ns: 'SIMLETs' }) %></span>
 			</a>
 		</li>
-		<% if(user.data.role === 'teacher' || user.data.role === 'administrator') { %>
-			<% if(config.lti.enabled == 'true'){ %>
-				<li>
-					<a href="/lti-platform/" title="<%= t('LTIPlatfrom') %>">
-						<img src="/images/icons/survey.png">
-						<span><%= t('LTIPlatfrom') %></span>
-					</a>
-				</li>
-			<% } %>
+		<% if ((user.data.role === "teacher" || user.data.role === "administrator") && config.lti.enabled == "true") { %>
+			<li>
+				<a href="/lti-platform/" title="<%= t('LTIPlatfrom') %>">
+					<img src="/images/icons/survey.png">
+					<span><%= t('LTIPlatfrom') %></span>
+				</a>
+			</li>
 		<% } %>
-		<li id="navbar_about">
-			<a href="/about" title="<%= t('about.header_visitors.about.description', { ns : 'about'}) %>">
-				<img src="/images/icons/information.png" style="filter: invert(100%);">
-				<span><%= t('about.title', { ns : 'about'}) %></span>
+		<li>
+			<a class="text-with-icon" id="sidebar_about" href="/about" title="<%= t('about.header_visitors.about.description', { ns: 'about'}) %>">
+				<span><%= t('about.title', { ns: 'about'}) %></span>
 			</a>
 		</li>
 	</ul>

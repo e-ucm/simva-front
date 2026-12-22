@@ -1,43 +1,41 @@
-const OFFSET_X = 20;
-const OFFSET_Y = 20;
+let hoveredElement = null;
+let closeTooltipTimer = null;
 
-// Position the tooltip text correctly regardless of the position of the icon and the amount of scroll
-// (the tooltip needs to have its position as fixed to correctly paint on top of overflow hidden areas)
+// When hovering over any element of the tooltip hierarchy
 $(document).on("mouseenter", ".tooltip", function (e) {
     const tooltip = $(this);
-    const tooltiptext = tooltip.find(".tooltiptext");
+    const tooltipText = tooltip.find(".tooltip-text");
 
-    const tooltipRelativeX = tooltip.offset().left - window.scrollX;
-    const tooltipRelativeY = tooltip.offset().top - window.scrollY;
+    // Adjust the tooltip text position and show it only if the hovered element is the icon
+    if (tooltipText.length) {
+        // Remove the anchor name from every tooltip element to ensure the text doesn't appear next to other icons
+        $(".tooltip").css("anchor-name", "");
+        
+        const anchorName = "--tooltip-anchor";
+        tooltip.css("anchor-name", anchorName);
+        tooltipText.css("position-anchor", anchorName);
 
-    let left = tooltipRelativeX + OFFSET_X;
-    let top = tooltipRelativeY + OFFSET_Y;
+        tooltipText.fadeIn(100);
+    }
 
-    // Position the text on the bottom right of the icon by default
-    setTooltipTextPostion(tooltiptext, top, left);
-    
-    let out = false;
-    
-    // If the text is horizontally out of the window, put it on the left of the icon
-    if (tooltiptext[0].getBoundingClientRect().right > window.innerWidth) {
-        left = tooltipRelativeX - tooltiptext.width() - OFFSET_X;
-        out = true;
+    // Only if the hovered element is in the same hierarchy as the 
+    // last one, stop the close timer to avoid hiding the tooltip text
+    if (hoveredElement == this) {
+        clearTimeout(closeTooltipTimer);
     }
-    // If the text is vertically out of the window, put it on top of the icon
-    if (tooltiptext[0].getBoundingClientRect().bottom > window.innerHeight) {
-        top = tooltipRelativeY - tooltiptext.height() - OFFSET_Y;
-        out = true;
-    }
-    
-    // Reposition the text
-    if (out) {
-        setTooltipTextPostion(tooltiptext, top, left);
-    }
+    hoveredElement = this;
 });
 
-const setTooltipTextPostion = function(tooltiptext, top, left) {
-    tooltiptext.css({
-        top: top,
-        left: left,
-    });
-}
+// When hovering out of any element of the tooltip hierarchy
+$(document).on("mouseleave", ".tooltip", function (e) {
+    // Start a timer just in case the element of is hovered out to hover over another 
+    // element of the same hierarchy, in which case the tooltip text shouldn't hide
+    closeTooltipTimer = setTimeout(() => {
+        const tooltipText = $(this).find(".tooltip-text");
+        tooltipText.css("pointer-events", "none");
+        tooltipText.fadeOut(100, () => {
+            tooltipText.css("pointer-events", "unset");
+            hoveredElement = null;
+        });
+    }, 100);
+});

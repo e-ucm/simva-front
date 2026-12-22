@@ -72,7 +72,7 @@ router.get('/about', function (req, res, next) {
     const isAuthenticated = !!(req.session && req.session.user);
 
     // Read the about.md file
-    const docPath = path.join(__dirname, '/../public', "about.md");
+    const docPath = path.join(__dirname, '/../public', 'about.md');
     fs.readFile(docPath, 'utf8', (err, content) => {
         if (err) {
             return next(err);
@@ -105,7 +105,7 @@ router.get('/', usertools.auth(0), usertools.redirectToLogin(0), function (req, 
         });
     } 
     else {
-        if (config.sso.userCanSelectRole == "true") {
+        if (config.sso.userCanSelectRole == 'true') {
             return res.redirect('/users/role_selection');
         } else {
             return res.redirect('/users/contact_admin?error=no_role');

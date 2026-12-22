@@ -1,93 +1,85 @@
 <% 
-const loggedIn = typeof isLoggedIn !== 'undefined' && isLoggedIn; 
-const schedulerMode = typeof isScheduler !== 'undefined' && isScheduler; 
-const schedulerTestMode = typeof testMode !== 'undefined' && testMode;
+const loggedIn = typeof isLoggedIn !== "undefined" && isLoggedIn; 
+const schedulerMode = typeof isScheduler !== "undefined" && isScheduler; 
+const schedulerTestMode = typeof testMode !== "undefined" && testMode;
 %>
 
-<div class="header<%= schedulerMode ? ' black' : '' %>" <%= !loggedIn ? 'id=logout_header' : '' %>>
+<header class="header<%= schedulerMode ? ' black' : '' %>" <%= !loggedIn ? "id=logout_header" : "" %>>
     <div class="left">
 		<!-- In regular view, show the SIMVA title and make it so clicking it goes to the main page -->
 		<% if (!schedulerMode) { %>
-			<a href="/">
-				<img src="/images/logo.png">
-				<span><%= t('simva.title', { ns: 'commons' }) %></span>
+			<a class="text-with-icon navbar-home" href="/">
+				<%= t('simva.title', { ns: 'commons' }) %>
 			</a>
 
 		<!-- In scheduler view, don't make the title clickable and show the current activity name instead -->
 		<% } else { %>
-			<img class="logo" src="/images/logo.png">
-			<span style="margin: 0.5rem; white-space: nowrap;">
-				<%= t('scheduler.current', { ns : 'SIMLETs' }) %>
+			<span class="text-with-icon navbar-home"> 
+				<span><%= t('scheduler.current', { ns: 'SIMLETs' }) %> </span><span id="current_activity_name">	 </span>
 			</span>
-			<span id="current_activity_name"></span>
-        <% } %>
+			<% } %>
     </div>
 
     <div class="right">
-		<img src="/images/icons/menus.png" id="navbar-open-button" style="display: none;">
+		<button class="text-with-icon" id="navbar_open" style="display: none;"></button>
 
 		<nav>
-			<img src="/images/icons/close.png" id="navbar-close-button" style="display: none;">
-			<select id="language-dropdown" style="margin-right: 0.5rem;" onchange="changeLanguage()"></select>
+			<button class="text-with-icon" id="navbar_close" style="display: none;"></button>
+			<select id="language_dropdown" onchange="changeLanguage()"></select>
 			<ul>
 				<!-- When logged out, show the about, e-ucm and login options -->
 				<% if (!loggedIn) { %>
 				<li>
-					<a href="/about">
-						<img src="/images/icons/information.png"> <%= t('about.title', { ns : 'about'}) %>
+					<a class="text-with-icon navbar-about" href="/about">
+						<%= t('about.title', { ns: 'about'}) %>
 					</a>
 				</li>
 				<li>
-					<a href="https://www.e-ucm.es/es/people/" target="_blank" rel="noopener noreferrer">
-						<img src="/images/icons/eucm_icon.ico"> <%= t('header.contact.title', { ns : 'commons'}) %>
+					<a class="text-with-icon navbar-eucm" href="https://www.e-ucm.es/es/people/" target="_blank" rel="noopener noreferrer">
+						<%= t('header.contact.title', { ns: 'commons'}) %>
 					</a>
 				</li>
 				<li>
-					<a class="login" href="/users/login">
-						<img src="/images/icons/power-button-off.png" style="filter: invert(100%);"> <%= t('header.login.title', { ns: 'commons' }) %>
+					<a class="log-button text-with-icon navbar-log-button" href="/users/login">
+						<%= t('header.login.title', { ns: 'commons' }) %>
 					</a>
 				</li>
+
 				<!-- When logged in, -->
 				<% } else { %>
 					<!-- While in scheduler mode, show the refresh and complete activity buttons -->
 					<% if (schedulerMode) { %>
-						<li>
-							<a id="refresh" style="cursor: pointer;" onclick="location.reload()">
-								<img src="/images/icons/undo.png" style="filter: invert(100%);"> <%= t('scheduler.refresh', { ns : 'SIMLETs' }) %>
-							</a>
+						<li class="text-with-icon navbar-refresh" onclick="location.reload()">
+							<%= t('scheduler.refresh', { ns: 'SIMLETs' }) %>
 						</li>
 						
-						<li id="complete_activity" style="display: none">
-							<a style="cursor: pointer;" onclick="completeActivity()">
-								<img src="/images/icons/check.png" style="filter: invert(100%);"> <%= t('scheduler.complete', { ns : 'SIMLETs' }) %>
-							</a>
+						<li class="text-with-icon" id="navbar_complete_activity" onclick="completeActivity()" style="display: none">
+							<%= t('scheduler.complete', { ns: 'SIMLETs' }) %>
 						</li>
 						
 						<!-- Only if not running the scheduler mode as a tester, show the exit SIMLET button -->
-						<% if(!schedulerTestMode) { %>
-						<li>
-							<a href="/scheduler/">
-								<img src="/images/icons/back.png" style="filter: invert(100%);"> <%= t('scheduler.exit', { ns : 'SIMLETs' }) %></span>
-							</a>
-						</li>
+						<% if (!schedulerTestMode) { %>
+							<li>
+								<a class="text-with-icon navbar-exit-simlet" href="/scheduler">
+									<%= t('scheduler.exit', { ns: 'SIMLETs' }) %>
+								</a>
+							</li>
 						<% } %>
 	
-						<!-- If running the scheduler mode as a tester (in a floating iframe), add margin to the username so it doesn't overlap with the close button -->
-						<li <%= schedulerTestMode ? 'style=margin-right:35px;' : '' %>>
-							<a>
-								<img src="/images/icons/user.png" style="filter: invert(100%);"> <span id="username" style="padding: 0px;">
-							</a>
+						<!-- If running the scheduler mode as a tester (in a floating iframe), add margin to the username so it doesn't overlap with the close button
+						(this can't be done from the css since css doesn't have a way to detect if the page is running on an iframe) -->
+						<li class="text-with-icon" id="navbar_account_username" <%= schedulerTestMode ? "style=margin-right:35px;" : "" %>>
 						</li>
+						
 					<!-- Outside of scheduler mode, show the e-ucm option and the user name with the option to open the account config -->
 					<% } else { %>
 					<li>
-						<a href="https://www.e-ucm.es/es/people/" target="_blank" rel="noopener noreferrer">
-							<img src="/images/icons/eucm_icon.ico"> <%= t('header.contact.title', { ns: 'commons' }) %>
+						<a class="text-with-icon navbar-eucm" href="https://www.e-ucm.es/es/people/" target="_blank" rel="noopener noreferrer">
+							<%= t('header.contact.title', { ns: 'commons'}) %>
 						</a>
 					</li>
 					<li>
-						<a id="account_username" href="<%= config.sso.accountUrl%>">
-							<img src="/images/icons/user.png"> <span id="username" style="padding: 0px;">
+						<a class="text-with-icon" id="navbar_account_username" href="<%= config.sso.accountUrl%>" rel="noopener noreferrer">
 						</a>
 					</li>
 					<% } %>
@@ -95,8 +87,8 @@ const schedulerTestMode = typeof testMode !== 'undefined' && testMode;
 					<!-- Only if not running the scheduler mode as a tester, show the logout button -->
 					<% if (!schedulerTestMode) { %>
 					<li>
-						<a class="logout" href="/users/logout">
-							<img src="/images/icons/power-button-off.png" style="filter: invert(100%);"> <%= t('header.logout.title', { ns: 'commons' }) %>
+						<a class="text-with-icon navbar-log-button" href="/users/logout">
+							<%= t('header.logout.title', { ns: 'commons' }) %>
 						</a>
 					</li>
 					<% } %>
@@ -105,74 +97,72 @@ const schedulerTestMode = typeof testMode !== 'undefined' && testMode;
 			</ul>
 		</nav>
 
-		<div id="navbar-backdrop" class="backdrop" style="display: none;"></div>
+		<div class="backdrop" id="navbar_backdrop" style="display: none;"></div>
 
     </div>
-</div>
+</header>
 
 <!-- Language selector -->
 <script>
 	const currentUrl = window.location.href;
 	let currentlanguageCode = null;
 
-	$(document).ready(function () {
-		Simva.getLanguage(function (error, result) {
-			if (error) return;
+	Simva.getLanguage(function (error, result) {
+		if (error) return;
 
-			// No language selected
-			if (!result.current) {
-				let newLangCode;
+		// No language selected
+		if (!result.current) {
+			let newLangCode;
 
-				const preferredLangs = navigator.languages;
-				console.log(`The Preferred languages are: ${preferredLangs}.`);
+			const preferredLangs = navigator.languages;
+			console.log(`The Preferred languages are: ${preferredLangs}.`);
 
-				// Set the newLangCode to the first language of the preferred 
-				// navigator languages that is included in the available languages
-				if (Array.isArray(result.languages)) {
-					preferredLangs.forEach((lang) => {
-						if (!newLangCode && result.languages.find(language => language.code === lang)) {
-							newLangCode = lang;
-						}
-					});
-				}
-				// If none of the preferred navigator languages is in the 
-				// available languages, set newLangCode to the default one
-				if (!newLangCode && result.default) {
-					newLangCode = result.default;
-				}
-
-				// If no language has been selected before and there's a 
-				// default language to change to, update the language
-				if (!currentUrl.includes("lng=") && newLangCode) {
-					updateLanguage(newLangCode);
-				}
-			}
-			
-			// If there are any available languages
+			// Set the newLangCode to the first language of the preferred 
+			// navigator languages that is included in the available languages
 			if (Array.isArray(result.languages)) {
-				// Get the language whose code matches the current language code
-				const currentlanguage = result.languages.find(language => language.code === result.current);
-				currentlanguageCode = currentlanguage.code;
-
-				// Iterate over all the available languages
-				result.languages.forEach((lang) => {
-					// Add a new option to the dropdown
-					$("#language-dropdown").append($('<option>', {
-						value: lang.code,
-						text: `${result.flags[lang.code] || result.flags["default"]} ${lang.name}`
-					}));
-
-					// Set the current language as the selected option
-					if (lang.code == currentlanguageCode) {
-						$("#language-dropdown").val(lang.code)
+				for (const lang of preferredLangs) {
+					if (!newLangCode && result.languages.find(language => language.code === lang)) {
+						newLangCode = lang;
 					}
-				});
+				}
 			}
-		});
+			// If none of the preferred navigator languages is in the 
+			// available languages, set newLangCode to the default one
+			if (!newLangCode && result.default) {
+				newLangCode = result.default;
+			}
+
+			// If no language has been selected before and there's a 
+			// default language to change to, update the language
+			if (!currentUrl.includes("lng=") && newLangCode) {
+				updateLanguage(newLangCode);
+			}
+		}
+		
+		// If there are any available languages
+		if (Array.isArray(result.languages)) {
+			// Get the language whose code matches the current language code
+			const currentlanguage = result.languages.find(language => language.code === result.current);
+			currentlanguageCode = currentlanguage.code;
+
+			// Iterate over all the available languages
+			for (const lang of result.languages) {
+				// Add a new option to the dropdown
+				$("#language_dropdown").append($("<option>", {
+					value: lang.code,
+					text: `${result.flags[lang.code] || result.flags["default"]} ${lang.name}`
+				}));
+
+				// Set the current language as the selected option
+				if (lang.code == currentlanguageCode) {
+					$("#language_dropdown").val(lang.code)
+				}
+			};
+		}
 	});
 
 	const changeLanguage = function (langCode) {
-		const selectedLang = $("#language-dropdown").val();
+		const selectedLang = $("#language_dropdown").val();
 		updateLanguage(selectedLang);
 	}
 
@@ -202,17 +192,40 @@ const schedulerTestMode = typeof testMode !== 'undefined' && testMode;
 
 <!-- Navbar -->
 <script>
-	$("#navbar-open-button").on("click", function() {
-		$(this).siblings("nav").addClass("shown");
-		$(this).siblings(".backdrop").show();
-	});
-	$("#navbar-close-button").on("click", function() {
-		$(this).closest("nav").removeClass("shown");
-		$(this).closest(".right").find(".backdrop").hide();
+	// Check if the left and right sides of the header collide and if they do, show the right side as a sidebar
+	$(window).on("resize", () => {
+		$(".header").removeClass("side");
+		const left = $(".header").find(".left")[0].getBoundingClientRect();
+		const right = $(".header").find(".right")[0].getBoundingClientRect();
+
+		if (left.right >= right.left) {
+			$(".header").addClass("side");
+		}
+		else {
+			$(".header").find("nav").removeClass("shown");
+			$(".header").find(".backdrop").removeClass("shown");
+		}
 	});
 
-	$("#navbar-backdrop").on("click", function() {
+	$(window).on("load", function() {
+		// Trigger the resize window event to adjust the header for the first time
+		requestAnimationFrame(() => {
+			window.dispatchEvent(new Event("resize"));
+		});
+	});
+	
+
+	$("#navbar_open").on("click", function() {
+		$(this).siblings("nav").addClass("shown");
+		$(this).siblings(".backdrop").addClass("shown");
+	});
+	$("#navbar_close").on("click", function() {
+		$(this).closest("nav").removeClass("shown");
+		$(this).closest(".right").find(".backdrop").removeClass("shown");
+	});
+
+	$("#navbar_backdrop").on("click", function() {
 		$(this).siblings("nav").removeClass("shown");
-		$(this).hide();
+		$(this).removeClass("shown");
 	});
 </script>

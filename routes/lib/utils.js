@@ -1,6 +1,6 @@
-var axios = require('axios');
-const logger = require('../../logger');
-const config = require('../../config');
+var axios = require("axios");
+const logger = require("../../logger");
+const config = require("../../config");
 
 /**
  * @typedef {string} RequestUrl - url to send the request to
@@ -20,10 +20,10 @@ const config = require('../../config');
 const determineHeaders = function(jwt, apikey) {
 	let headers = {};
 	if (jwt) {
-		headers['Authorization'] = `Bearer ${jwt}`;
+		headers["Authorization"] = `Bearer ${jwt}`;
 	}
 	if (apikey) {
-		headers['X-Api-Key'] = `${apikey}`;
+		headers["X-Api-Key"] = `${apikey}`;
 	}
 	return headers;
 }
@@ -59,14 +59,14 @@ module.exports = {
 		let headers = determineHeaders(jwt, apikey);
 		let transferedBody = body;
 		
-		if (req != undefined && req.headers['content-type'] && req.headers['content-type'].includes('multipart/form-data')) {
+		if (req != undefined && req.headers["content-type"] && req.headers["content-type"].includes("multipart/form-data")) {
 			logger.info("Body is form-data, setting Content-Type to multipart/form-data");
 			delete body.formData;
-			headers['Content-Type'] = 'multipart/form-data';
+			headers["Content-Type"] = "multipart/form-data";
 			transferedBody = req;
 		} else {
 			logger.info("post() - Body is not FormData, setting Content-Type to application/json");
-			headers['Content-Type'] = 'application/json';
+			headers["Content-Type"] = "application/json";
 		}
 
 		axios
@@ -101,11 +101,11 @@ module.exports = {
 		if (body.formData != undefined) {
 			logger.info("Body is form-data, setting Content-Type to multipart/form-data");
 			delete body.formData;
-			headers['Content-Type'] = 'multipart/form-data';
+			headers["Content-Type"] = "multipart/form-data";
 			transferedBody = req;
 		} else {
 			logger.info("patch() - Body is not FormData, setting Content-Type to application/json");
-			headers['Content-Type'] = 'application/json';
+			headers["Content-Type"] = "application/json";
 		}
 
 		axios
@@ -136,11 +136,11 @@ module.exports = {
 		if (body.formData != undefined) {
 			logger.info("Body is form-data, setting Content-Type to multipart/form-data");
 			delete body.formData;
-			headers['Content-Type'] = 'multipart/form-data';
+			headers["Content-Type"] = "multipart/form-data";
 			transferedBody = req;
 		} else {
 			logger.info("put() - Body is not FormData, setting Content-Type to application/json");
-			headers['Content-Type'] = 'application/json';
+			headers["Content-Type"] = "application/json";
 		}
 			
 		axios
@@ -179,10 +179,10 @@ module.exports = {
 	 * @returns {object} - body object with all strings trimmed 
 	 */
 	trimBodyStrings(body) {
-		if (typeof body === 'object' && body !== null && !Array.isArray(body)) {
+		if (typeof body === "object" && body !== null && !Array.isArray(body)) {
 			Object.entries(body).forEach(([key, value]) => {
-				if (typeof value === 'string' || value instanceof String) {
-					body[key] = value.replace(/^\s+|\s+$/g, '');
+				if (typeof value === "string" || value instanceof String) {
+					body[key] = value.replace(/^\s+|\s+$/g, "");
 				}
 			});
 		}
@@ -201,7 +201,7 @@ module.exports = {
 		// following the form encoding standard, instead of %20 following the percent encoding, which the api needs  
 		let params = Object.entries(query)
 			.map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
-			.join('&');
+			.join("&");
 
 		// Manually replace !, ', (, ), and * to follow the percent encoding, since the RFC 3986 standard
 		// reserves these characters and doing encodeURIComponent leaves them unencoded

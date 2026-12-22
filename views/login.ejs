@@ -1,23 +1,23 @@
 <%# views/login.ejs %>
  
-<% extend('layout', { isLoggedIn: false }) %>
+<% extend("layout", { isLoggedIn: false }) %>
 
-<iframe id="sso_connect" class="content_filled" src="/users/ssoconnect">
+<iframe id="sso_connect" class="content-filled" src="/users/ssoconnect">
 </iframe>
 
 <script type="text/javascript">
-	document.addEventListener('DOMContentLoaded', () => {
-		const iframe = document.getElementById('sso_connect');
-		const logout_header = document.getElementById('logout_header');
-		iframe.addEventListener('load', () => {
+	document.addEventListener("DOMContentLoaded", () => {
+		const iframe = document.getElementById("sso_connect");
+		const logoutHeader = document.getElementById("logout_header");
+		iframe.addEventListener("load", () => {
 			try {
 				const currentUrl = iframe.contentWindow.location.href;
-				logout_header.remove();
+				logoutHeader.remove();
 				window.location.href=currentUrl;
-        		console.log('Iframe loaded new URL:', currentUrl);	
-				console.log('Detected SSO finished, reloading parent');
+        		console.log("Iframe loaded new URL:", currentUrl);	
+				console.log("Detected SSO finished, reloading parent");
 			} catch(e) {
-				console.log('Cross-origin, cannot access URL');
+				console.log("Cross-origin, cannot access URL");
 			}
 		});
 	});

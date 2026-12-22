@@ -1,33 +1,23 @@
-<div id="iframe_floating" class="iframe_floating new_element floating">
-	<div class="backdrop"></div>
-	<div class="floater">
-		<button class="iframe_floating_close" aria-label="Close">&times;</button>
-		<div class="iframe_content">
-		</div>
+<dialog id="floating_modal" class="floating-modal">
+	<button class="floating-modal-close text-with-icon" onclick="Utils.hideFloatingModal()" aria-label="Close"></button>
+	<div class="floating-modal-content">
+		
 	</div>
-</div>
+</dialog>
 
 <script>
-	$(document).ready(function () {
-		$('#iframe_floating .iframe_floating_close').on('click', function (e) {
-			Utils.hideIframeFloating($(e).attr("id"));
-		});
-		
-		// Click on backdrop closes modal
-		//$('#iframe_floating .backdrop').on('click', function () {
-		//	Utils.hideIframeFloating();
-		//});
-		//
-		
-		$(document).on('keydown', function(e) {
-			// Only process the escape press if the current iframe can be closed (the x button is visible)
-			if (e.key === 'Escape') {
-				const currentIframe = $(".iframe_floating:visible").first();
-				if (currentIframe.find(".iframe_floating_close").is(":visible")) {
-					Utils.hideIframeFloating(currentIframe.attr("id"));
-				}
-
-			}
-		});
+	// Prevent the dialog from closing. Both the cancel and keydown events need to be handled since
+	// pressing the escape key twice always closes the modal even when ignoring the cancel event
+	$(".floating-modal").on("cancel keydown", function(e) {
+		// Force focus on the modal, since having the any of its children focused
+		// still allows the escape key to close it when pressing it twice
+		if (e.key === "escape") { 
+			$(this).focus();
+		}
+		const preventClosing = !$(this).find(".floating-modal-close:visible").length;
+		if (preventClosing || (e.key === "escape" && preventClosing)) {
+			e.preventDefault();
+		}
 	});
+
 </script>

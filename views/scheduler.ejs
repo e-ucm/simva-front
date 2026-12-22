@@ -3,59 +3,59 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<%- include('partials/layout_head_assets', { includeSSEManager: true}) %>
-	<%- include('partials/layout_common_script', { includeSimvaBase: true, includeUserToken: false, includeSSEManager: false }) %>
+	<%- include("partials/layout_head_assets", { includeSSEManager: true}) %>
+	<%- include("partials/layout_common_script", { includeSimvaBase: true, includeUserToken: false, includeSSEManager: false }) %>
 	
 	<script type="text/javascript">
-		if(true) {
-			Simva.getScheduleEventsPresignedUrl('<%= study %>', function(error, result){
-				if(!error) {
+		if (true) {
+			Simva.getScheduleEventsPresignedUrl("<%= study %>", function(error, result) {
+				if (!error) {
 					const presignedUrl = result.url;
 					const sseClient = new SSEClientManager(presignedUrl);
 					
 					// Listen for general messages (default "message" event)
-					sseClient.on('message', (data) => {
-						console.debug('New message from server:', data);
+					sseClient.on("message", (data) => {
+						console.debug("New message from server:", data);
 					});
 
 					// Listen for connection open event
-					sseClient.on('open', () => {
-						console.log('Connection to SSE server established.');
+					sseClient.on("open", () => {
+						console.log("Connection to SSE server established.");
 					});
 
 					// Handle custom event types from the server (if applicable)
 					// Example: You might send events like "activity_initialized" from the server
-					sseClient.triggerEvent('activity_initialized');
-					sseClient.on('activity_initialized', (data) => {
-						console.debug('Activity initialized:', data);
+					sseClient.triggerEvent("activity_initialized");
+					sseClient.on("activity_initialized", (data) => {
+						console.debug("Activity initialized:", data);
 					});
 
 					// Handle custom event types from the server (if applicable)
 					// Example: You might send events like "activity_progressed" from the server
-					sseClient.triggerEvent('activity_progressed');
-					sseClient.on('activity_progressed', (data) => {
-						console.debug('Activity progressed:', data);
+					sseClient.triggerEvent("activity_progressed");
+					sseClient.on("activity_progressed", (data) => {
+						console.debug("Activity progressed:", data);
 					});
 
 					// Handle custom event types from the server (if applicable)
 					// Example: You might send events like "activity_completed" from the server
-					sseClient.triggerEvent('activity_completed');
-					sseClient.on('activity_completed', (data) => {
-						console.debug('Activity completed:', data);
+					sseClient.triggerEvent("activity_completed");
+					sseClient.on("activity_completed", (data) => {
+						console.debug("Activity completed:", data);
 						// Refresh the page
 						location.reload();
 					});
 
-					sseClient.triggerEvent('ping');
-					sseClient.on('ping', (data) => {
-						console.debug('ping:', data);
+					sseClient.triggerEvent("ping");
+					sseClient.on("ping", (data) => {
+						console.debug("ping:", data);
 					});
 
-					sseClient.triggerEvent('refresh_auth');
-					sseClient.on('refresh_auth', (data) => {
-						console.debug('refresh_auth:', data);
+					sseClient.triggerEvent("refresh_auth");
+					sseClient.on("refresh_auth", (data) => {
+						console.debug("refresh_auth:", data);
 						Simva.refreshAuth((error, data) => {
-							if(error) {
+							if (error) {
 								console.error(error);
 							} else {
 								console.debug(data);
@@ -63,7 +63,7 @@
 						});
 					});
 
-					window.addEventListener('beforeunload', () => {
+					window.addEventListener("beforeunload", () => {
 						if (sseClient) {
 							sseClient.closeConnection(); // Call closeConnection method
 						}
@@ -93,50 +93,50 @@
 
 		let getIframeSrc = function(event) {
  		 	var el = event.target;
-  			return eventFromIframe(event) ? el.getAttribute('src') : '';
+  			return eventFromIframe(event) ? el.getAttribute("src") : "";
 		}
 
 		function eventFromIframe(event) {
 			var el = event.target;
-			return el && el.tagName && el.tagName.toLowerCase() == 'iframe';
+			return el && el.tagName && el.tagName.toLowerCase() == "iframe";
 		}
 
 		$(document).ready(function() {
 			getUserToken();
 			reloadSchedule();
 
-			document.addEventListener('mouseover', () => {
+			document.addEventListener("mouseover", () => {
 				isUserInteracting.isMouseOver = true;
 				updateUserInteractionState("mouse_over");
 			});
 
-			document.addEventListener('mouseout', (event) => {
+			document.addEventListener("mouseout", (event) => {
 				if (!event.relatedTarget) {
 					isUserInteracting.isMouseOver = false;
 					updateUserInteractionState("mouse_out");
 				}
 			});
 
-			window.addEventListener('focus', () => {
+			window.addEventListener("focus", () => {
 				isUserInteracting.isWindowFocused = true;
-				//console.log('Window lost focus.');
+				//console.log("Window lost focus.");
 				updateUserInteractionState("windows_focus");
 			});
 
-			window.addEventListener('blur', () => {
+			window.addEventListener("blur", () => {
 				isUserInteracting.isWindowFocused = false;
-				//console.log('Window gained focus.');
+				//console.log("Window gained focus.");
 				updateUserInteractionState("windows_focus");
 			});
 
-			document.addEventListener('visibilitychange', () => {
-				isUserInteracting.isDocumentVisible = document.visibilityState === 'visible';
-				//console.log(`Document is ${isUserInteracting.isDocumentVisible ? 'visible' : 'hidden'}.`);
+			document.addEventListener("visibilitychange", () => {
+				isUserInteracting.isDocumentVisible = document.visibilityState === "visible";
+				//console.log(`Document is ${isUserInteracting.isDocumentVisible ? "visible" : "hidden"}.`);
 				updateUserInteractionState("change_tab");
 			});
 
-			window.addEventListener('beforeunload', () => {
-				if(current_activity_id != null) {
+			window.addEventListener("beforeunload", () => {
+				if (current_activity_id != null) {
 					console.log("Suspended");
 					Simva.setActivitySuspension(current_activity_id, currentUserId, true, "unload_page", function() {
 						console.log("Suspended in Simva");
@@ -153,7 +153,7 @@
 		let updateUserInteractionState = function(reason) {
 			const isInteracting = isUserInteractingFunc();
 			if (isInteracting !== previousState) {
-				console.log(`User is ${isInteracting ? 'interacting' : 'not interacting'} with the page.`);
+				console.log(`User is ${isInteracting ? "interacting" : "not interacting"} with the page.`);
 				if (current_activity_id != null) {
 					if (!isInteracting) {
 						// User stopped interacting: start suspend timer
@@ -192,49 +192,49 @@
 			return Object.values(isUserInteracting).every(state => state);
 		}
 
-		let getUserToken = function(){
+		let getUserToken = function() {
 			Simva.getCurrentUser(function(error, result) {
-				if(!error) {
+				if (!error) {
 					currentUserId = result.user_id ?? currentUserId;
-					if(result.token) {
-						document.getElementById('username').innerText = result.token;
+					if (result.token) {
+						document.getElementById("navbar_account_username").innerText = result.token;
 					} else {
-						document.getElementById('username').innerText = result.username;
+						document.getElementById("navbar_account_username").innerText = result.username;
 					}
 				}
 			})
 		}
 		
 		let avoid_refreshing = false;
-		let reloadSchedule = function(){
-			Simva.getSimletScheduler(studyId, function(error, result){
-				if(error){ 
-						$("#complete_activity").hide();
-						$('.underlay').hide();
-						$('#activity_content').hide(10, function(){
-							$('#activity_content').attr('src', 'about:blank');
-							paintCurrentActivity('Error');
-							let errorMessage = error.responseJSON?.message || error.responseJSON?.error || error.statusText || error.message || 'Unknown error';
+		let reloadSchedule = function() {
+			Simva.getSimletScheduler(studyId, function(error, result) {
+				if (error) { 
+						$("#navbar_complete_activity").hide();
+						$(".underlay").hide();
+						$("#activity_content").hide(10, function() {
+							$("#activity_content").attr("src", "about:blank");
+							paintCurrentActivity("Error");
+							let errorMessage = error.responseJSON?.message || error.responseJSON?.error || error.statusText || error.message || "Unknown error";
 							let errorHtml = `<html><body style="display:flex;justify-content:center;align-items:center;height:100vh;margin:0;font-family:sans-serif;"><p style="color:red;font-size:24px;text-align:center;">${errorMessage}</p></body></html>`;
-							document.getElementById('activity_content').src = `data:text/html;charset=utf-8,${encodeURIComponent(errorHtml)}`;
-							$('#activity_content').show();
-							console.log('showing');
+							document.getElementById("activity_content").src = `data:text/html;charset=utf-8,${encodeURIComponent(errorHtml)}`;
+							$("#activity_content").show();
+							console.log("showing");
 						});
 						avoid_refreshing=false;
 				} else {
-					if(!current_activity_id || current_activity_id !== result.next){
+					if (!current_activity_id || current_activity_id !== result.next) {
 						current_activity_id = result.next;
 
-						if(!result.next){
-							if(!avoid_refreshing){
+						if (!result.next) {
+							if (!avoid_refreshing) {
 								avoid_refreshing = true;
-								$("#complete_activity").hide();
-								$('#activity_content').hide(10, function(){
-									$('#activity_content').attr('src', 'about:blank');
-									paintCurrentActivity('Completed');
-									document.getElementById('activity_content').src = `data:text/html;charset=utf-8,${escape(completed)}`;
-									$('#activity_content').show();
-									console.log('showing');
+								$("#navbar_complete_activity").hide();
+								$("#activity_content").hide(10, function() {
+									$("#activity_content").attr("src", "about:blank");
+									paintCurrentActivity("Completed");
+									document.getElementById("activity_content").src = `data:text/html;charset=utf-8,${escape(completed)}`;
+									$("#activity_content").show();
+									console.log("showing");
 								});
 							}
 							return;
@@ -242,28 +242,30 @@
 
 						avoid_refreshing = false;
 
-						if(!error){
+						if (!error) {
 							let activity = result.activities[result.next];
-							Simva.isActivityOpenable(activity.activity_id, function(error, result){
-								if(!error){
-									if(activity.manual_user_managed){
-										$("#complete_activity").show();
-									}else{
-										$("#complete_activity").hide();
+							console.log(activity)
+							
+							Simva.isActivityOpenable(activity.activity_id, function(error, result) {
+								if (!error) {
+									if (activity.manual_user_managed) {
+										$("#navbar_complete_activity").show();
+									}else {
+										$("#navbar_complete_activity").hide();
 									}
 								}
-								if(result.openable){
-										Simva.getActivityTarget(activity.activity_id, function(error, result){
+								if (result.openable) {
+										Simva.getActivityTarget(activity.activity_id, function(error, result) {
 											if (error) {
 												console.error("Error getting the URL of the activity target:", error);
 												return;
 											}
 											try {
 												console.log("Activity target URL:", result);
-												Simva.getCurrentUser(function(error, user){
-													if(!error) {
+												Simva.getCurrentUser(function(error, user) {
+													if (!error) {
 														console.log("Current user:", user);
-														$('#activity_content').attr('src', result[user.user_id]);
+														$("#activity_content").attr("src", result[user.user_id]);
 													}
 												});
 											} catch (error) {
@@ -271,12 +273,12 @@
 												return;
 											}
 										});
-								}else{
-									$('#activity_content').hide(10, function(){
-										$('#activity_content').attr('src', 'about:blank');
-										document.getElementById('activity_content').src = `data:text/html;charset=utf-8,${escape(manual)}`;
-										$('#activity_content').show();
-										console.log('showing');
+								}else {
+									$("#activity_content").hide(10, function() {
+										$("#activity_content").attr("src", "about:blank");
+										document.getElementById("activity_content").src = `data:text/html;charset=utf-8,${escape(manual)}`;
+										$("#activity_content").show();
+										console.log("showing");
 									});
 								}
 							});
@@ -288,12 +290,12 @@
 			});
 		}
 
-		let paintCurrentActivity = function(name){
+		let paintCurrentActivity = function(name) {
 			$("#current_activity_name").text(name);
 		}
 
-		let completeActivity = function(){
-			Simva.setActivityCompletion(current_activity_id, currentUserId, true, function(){
+		let completeActivity = function() {
+			Simva.setActivityCompletion(current_activity_id, currentUserId, true, function() {
 				reloadSchedule();
 			});
 		}
@@ -301,9 +303,9 @@
 </head>
 
 <body class="black">
-	<%- include('partials/header', { isLoggedIn: true, isScheduler: true }) %>
+	<%- include("partials/header", { isLoggedIn: true, isScheduler: true }) %>
 	
-	<iframe id="activity_content" frameBorder="0">
+	<iframe id="activity_content">
 		
 	</iframe>
 	<div class="underlay">

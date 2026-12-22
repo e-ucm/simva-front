@@ -1,8 +1,8 @@
 <%# views/activities_list.ejs %>
  
-<% extend('layout', { isLoggedIn: true, withDeviceAuth: false, withSSE: true, withMenu: true }) %>
+<% extend("layout", { isLoggedIn: true, withDeviceAuth: false, withSSE: true, withMenu: true }) %>
 
 <div class="card">
-	<h1><%= t('title', { ns : 'activities'}) %></h1>
-	<p><%- t('text', { ns : 'activities'}).replace(/\n/g, '<br><br>') %> %></p>
+	<h1><%= t("title", { ns: "activities"}) %></h1>
+	<p><%- t("text", { ns: "activities"}).replace(/\n/g, "<br><br>") %> %></p>
 </div>

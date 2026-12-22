@@ -189,16 +189,27 @@ var Utils = {
 	},
 	
 
-	showIframeFloating: function(iframeId = "iframe_floating") {
-		const $el = $(`#${iframeId}`);
-		$el.addClass('shown');
-		$el.find('.iframe_floating_close').show();
+	showFloatingModal: function(modalId = "floating_modal") {
+		const $modal = $(`#${modalId}`);
+		if ($modal.is("dialog")) {
+			$modal[0].showModal();
+		}
+		else {
+			$modal.show();
+		}
+		$modal.find(".floating-modal-close").show();
 	},
 
-	hideIframeFloating: function(iframeId = "iframe_floating") {
-		const $el = $(`#${iframeId}`);
-		$el.removeClass('shown is-iframe');
-		$el.find('.iframe_content').empty();
+	hideFloatingModal: function(modalId = "floating_modal") {
+		const $modal = $(`#${modalId}`);
+		if ($modal.is("dialog")) {
+			$modal[0].close();
+		}
+		else {
+			$modal.hide();
+		}
+		$modal.removeClass("is-iframe");
+		$modal.find(".floating-modal-content").empty();
 	},
 
 	
@@ -206,35 +217,36 @@ var Utils = {
 	 * Show/hide a floating menu that contains an iframe 
 	 * @param {string} url - url to open in the iframe  
 	 */
-	toggleIframeInFloating: function(url, iframeId = "iframe_floating") {
-		const $el = $(`#${iframeId}`);
-		if ($el.hasClass('shown')) {
-			this.hideIframeFloating(iframeId);
+	toggleFloatingModal: function(url, modalId = "floating_modal") {
+		const $modal = $(`#${modalId}`);
+		if ($modal.is("visible")) {
+			this.hideFloatingModal(modalId);
 		} else {
 			// Remove all previous contents from the floating menu
-			const $content = $el.find('.iframe_content').empty();
+			const $content = $modal.find(".floating-modal-content").empty();
 
 			// Switch to iframe mode
-			$el.addClass('is-iframe');
+			$modal.addClass("is-iframe");
 
 			// Add the iframe and a loader to the floating menu
-			const $iframe = $('<iframe class="iframe" frameborder="0"></iframe>');
+			const $iframe = $("<iframe class='iframe' frameborder=0></iframe>");
 			const $loader = $(`
-				<div class="iframe_loader">
+				<div class="floating-modal-iframe-loader">
 					<div class="lds-roller"><div></div><div></div><div></div>
 					<div></div><div></div><div></div><div></div><div></div></div>
 				</div>
 			`);
 			$content.append($loader).append($iframe);
-
+			$content.find(".iframe").hide();
 			// Set the iframe url
-			$iframe.attr('src', url);
+			$iframe.attr("src", url);
 
-			$iframe.on('load', function() {
+			$iframe.on("load", function() {
 				$loader.remove();
+				$content.find(".iframe").show();
 			});
 
-			this.showIframeFloating(iframeId);
+			this.showFloatingModal(modalId);
 		}
 	},
 
@@ -242,45 +254,42 @@ var Utils = {
 	 * Show/hide html contents in a floating menu 
 	 * @param {string} html - html string to show in the floating menu
 	 */
-	toggleHTMLInFloating: function(html, iframeId = "iframe_floating") {
-		const $el = $(`#${iframeId}`);
-		if ($el.hasClass('shown')) {
-			this.hideIframeFloating(iframeId);
+	toggleHTMLInFloatingModal: function(html, modalId="floating_modal") {
+		const $modal = $(`#${modalId}`);
+		if ($modal.is("visible")) {
+			this.hideFloatingModal(modalId);
 		} else {
 			// Remove all previous contents from the floating menu and append the html contents 
-			 $el.find('.iframe_content')
+			 $modal.find(".floating-modal-content")
 					.empty()
 					.append(html);
-			this.showIframeFloating(iframeId);
+			this.showFloatingModal(modalId);
 		}
 	},
 
 	/**
 	 * Show/hide a form inside a floating menu
-	 * @param {string} id - id attribute of the form 
+	 * @param {string} formId - id attribute of the form 
+	 * @param {string} modalId - id attribute of the modal to open the form in 
 	 */
-	toggleFormInFloating: function(id, iframeId = "iframe_floating") {
-		const $el = $(`#${iframeId}`);
-		if ($el.hasClass('shown')) {
-			this.hideIframeFloating(iframeId);
+	toggleFormInFloatingModal: function(formId, modalId = "floating_modal") {
+		const $modal = $(`#${modalId}`);
+		const $modalContent = $modal.find(".floating-modal-content");
+		$modalContent.empty();
+		
+		if ($modal.is("visible") || $modal.attr("open")) {
+			this.hideFloatingModal(modalId);
 		} else {
-			if (id === iframeId) {
-				this.showIframeFloating(iframeId);
-			} else {
-				$el.find('.iframe_floating_close').show();
-				const form = $(`#${id}`);
-
-				// Grab the deepest .form content, skipping .new_element/.floater wrappers
-				const formContent = form.is('.new_element')
-					? form.find('.form').first().parent() 
-					: form;
-
-				// Remove all previous contents from the floating menu and append the form elements to it
-				$el.find('.iframe_content')
-					.empty()
-					.append(formContent.html());
-
-				this.showIframeFloating(iframeId);
+			if (formId === modalId) {
+				this.showFloatingModal(modalId);
+			} 
+			else {
+				$modal.find(".floating-modal-close").show();
+				const $form = $(`#${formId}`);
+				const $newForm = $form.clone();
+				$modalContent.append($newForm);
+				$newForm.show();
+				this.showFloatingModal(modalId);
 			};
 		}
 	},
@@ -288,47 +297,47 @@ var Utils = {
 	/**
 	 * Hides the submit button of the floating form and shows the loader
 	 */
-	toggleSubmit : function(iframeId = "iframe_floating") {
-		const $el = $(`#${iframeId}`);
-		$el.find('input[type="submit"]').toggle();
-		$el.find('.loader').toggle();
-		$el.find('.iframe_floating_close').toggle();
+	toggleSubmit : function(modalId = "floating_modal") {
+		const $modal = $(`#${modalId}`);
+		$modal.find("input[type='submit']").toggle();
+		$modal.find(".loader").toggle();
+		$modal.find(".floating-modal-close").toggle();
 	},
 
 
 	/**
-	 * Select the chosen tab inside of a "tabs" element inside of a "form" element and show the chosen "subform" 
-	 * @param {string} tab - id / jquery object reference of the tab button that calls this function
-	 * @param {string} form - id / jquery object reference of the "form" (element containing both the tab buttons and each tab's contents) that contains the tab to show
-	 * @param {string} subform - id / jquery object reference of the "subform" (element containing the tab elements) to show
+	 * Select the chosen tab of a tabs group inside of a container and show the chosen tab contents 
+	 * @param {string} tabButton - id / html element reference of the button that calls this function
+	 * @param {string} parentContainer - id / html element reference of the element containing both the tab buttons and each tab's contents to show
+	 * @param {string} tabContents - id / html element reference of the element to show
 	 */
-	changeTab : function(tab, form, subform){
+	changeTab : function(tabButton, parentContainer, tabContents){
 		// Support both string id and direct element reference
-		let $form = typeof form === 'string' ? $(`#${form}`) : $(form);
-		let $tab = typeof tab === 'string' ? $(`#${tab}`) : $(tab);
-		let $subform = typeof subform === 'string' ? $(`#${subform}`) : $(subform);
+		let $parent = typeof parentContainer === "string" ? $(`#${parentContainer}`) : $(parentContainer);
+		let $tabButton = typeof tabButton === "string" ? $(`#${tabButton}`) : $(tabButton);
+		let $tabContents = typeof tabContents === "string" ? $(`#${tabContents}`) : $(tabContents);
 		
-		// Find the first .tabs header inside the form or container
-		const $tabsHeader = $form.find('.tabs').first();
-		$tabsHeader.find('.tab').removeClass('selected');
-		$tab.addClass('selected');
+		// Find the first .tabs header of the parent
+		const $tabsHeader = $parent.find(".tabs").first();
+		$tabsHeader.find(".tab").removeClass("selected");
+		$tabButton.addClass("selected");
 
-		// Hide all .subform elements inside the form/container
-		$form.find('.subform').each(function() {
-			$(this).hide().removeClass('selected');
-			if (this.hasAttribute('hidden')) {
-				this.removeAttribute('hidden');
+		// Hide all .subform elements inside the parent
+		$parent.find(".subform").each(function() {
+			$(this).hide().removeClass("selected");
+			if (this.hasAttribute("hidden")) {
+				this.removeAttribute("hidden");
 			}
-			this.style.display = 'none';
+			this.style.display = "none";
 		});
 
-		// Show and select the requested subform by id (must be inside the form/container)
-		let $targetSubform = $form.find($subform);
-		if ($targetSubform.length === 0) {
-			// fallback: try global if not found inside form
-			$targetSubform = $($subform);
+		// Show and select the requested contents by id (must be inside the parent)
+		let $target = $parent.find($tabContents);
+		if ($target.length === 0) {
+			// fallback: try global if not found inside parent
+			$target = $($tabContents);
 		}
-		$targetSubform.show().addClass('selected');
+		$target.show().addClass("selected");
 	},
 
 

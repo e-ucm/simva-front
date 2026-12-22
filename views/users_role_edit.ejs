@@ -8,7 +8,7 @@
 		// Convert the allowedRoles string to an array
 		var allowedRolesArray = allowedRoles.split(',');
 		// Get all role input elements
-		var roleInputs = document.querySelectorAll('.role_selector input[type="radio"]');
+		var roleInputs = document.querySelectorAll('.role-selector input[type="radio"]');
 		// Disable roles that are not in the allowedRolesArray
 		roleInputs.forEach(function(input) {
 		  	if (!allowedRolesArray.includes(input.value)) {
@@ -22,14 +22,14 @@
 		});
 	});
 	$(document).ready(function() {
-		$(document).on('submit', "#role_selection", function(event){
+		$(document).on('submit', "#role_selection", function(event) {
 			event.preventDefault();
-			let form = Utils.getFormData($(this));
+			const form = Utils.getFormData($(this));
 			username = "<%= user.data.username %>"
-			Simva.setRole(username, form.role, function(error, result){
-				if(error && error.responseJSON){
+			Simva.setRole(username, form.role, function(error, result) {
+				if (error && error.responseJSON) {
 					$("#error").text(error.responseJSON.message);
-				}else{
+				}else {
 					window.location.replace('/users/openid');
 				}
 			});
@@ -39,28 +39,28 @@
 </script>
 <div id="role_selection" class="content">
 	<img id="logo" src="/images/logo_text.png" alt="logo" />
-	<title><%= t('selection.title', { ns : 'roles'}) %></title>
+	<title><%= t('selection.title', { ns: 'roles'}) %></title>
 	<form method="post" id="role_form">
 		<fieldset>
-			<div class="role_selector">
+			<div class="role-selector">
 				<div id="researcher_div">
 					<input id="researcher_role" type="radio" name="role" value="researcher">
-					<label for="researcher_role"><%= t('researcher', { ns : 'roles'}) %></label>
+					<label for="researcher_role"><%= t('researcher', { ns: 'roles'}) %></label>
 				</div>
 				<div id="teacher_div">
 					<input id="teacher_role" type="radio" name="role" value="teacher">
-					<label for="teacher_role"><%= t('teacher', { ns : 'roles'}) %></label>
+					<label for="teacher_role"><%= t('teacher', { ns: 'roles'}) %></label>
 				</div>
 				<div id="teaching_assistant_div">
 					<input id="teaching_assistant_role" type="radio" name="role" value="teaching-assistant">
-					<label for="teaching_assistant_role"><%= t('teachingAssistant', { ns : 'roles'}) %></label>
+					<label for="teaching_assistant_role"><%= t('teachingAssistant', { ns: 'roles'}) %></label>
 				</div>
 				<div id="student_div">
 					<input id="student_role" type="radio" name="role" value="student" checked>
-					<label for="student_role"><%= t('student', { ns : 'roles'}) %></label>
+					<label for="student_role"><%= t('student', { ns: 'roles'}) %></label>
 				</div>
 			</div>
 		</fieldset>
-		<input type="submit" value="<%= t('choose.title', { ns : 'roles'}) %>" />
+		<input type="submit" value="<%= t('choose.title', { ns: 'roles'}) %>" />
 	</form>
 </div>
