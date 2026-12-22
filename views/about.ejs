@@ -1,26 +1,28 @@
 <%# views/about.ejs %>
 
-<% if (!user) { %>
-	<% extend('layout', { isLoggedIn: false }) %>
+<link href="/css/about.css" rel="stylesheet" type="text/css">
 
-	<!-- The logout layout doesn't include the container section -->
-	<div class="content">
-		<div class="card aboutPage">
+<% if (!user) { %>
+	<% extend("layout", { isLoggedIn: false }) %>
+
+	<!-- The logged out layout doesn't include the container section -->
+	<main class="content">
+		<div class="card about-card">
 			<%- aboutContent %>
 		</div>
-	</div>
+	</main>
 <% } else { %>
-	<% extend('layout', { isLoggedIn: true, withDeviceAuth: false, withSSE: true, withMenu: true }) %>
+	<% extend("layout", { isLoggedIn: true, withDeviceAuth: false, withSSE: true, withMenu: true }) %>
 
-	<div class="card aboutPage">
+	<div class="card about-card">
 		<%- aboutContent %>
 	</div>
 <% } %>
 
 		
-<div class="floating_buttons">
-	<div id="scroll_top_button" unselectable="on" class="basic scrollTop" onclick="scrollToTop()" style="opacity: 75%; width: 60px; height: 60px;">
-		<img src="../images/icons/up-arrow.png" style="transform: translate(0%, 0%);">
+<div class="floating-buttons">
+	<div id="scroll_top_button" class="floating-button" onclick="scrollToTop()">
+		<img src="../images/icons/up-arrow.png">
 	</div>
 </div>
 	
@@ -28,33 +30,66 @@
 
 
 <script>
-	$("#navbar_about").addClass("selected");
-	
-	const MIN_SCROLL = 300;
+	$("#sidebar_about").closest("li").addClass("selected");
 
-	$(document).ready(function() {
-		// Move the floating buttons to the content container 
-		$(".content").append($(".floating_buttons"));
-		$(".content").addClass("floating");
+	// Make the links in the credits section open in a new tab
+	$("#credits_section").nextAll("ul").find("a").attr("target", "_blank").attr("rel", "noopener noreferrer");
+	// Nest all elements that are between 2 headers of the same type or between a header and a hr
+	const STARTING = 1;
+	const ENDING = 6;
+	for (let i = STARTING; i <= ENDING; i++) {
+		$(`h${i}`).each(function() {
+			$(this).nextUntil(`h${i}, hr`).wrapAll(`<section class='nested${i}'></section>`);
+			const el = $(this).next();
+			$(this).prependTo(el);
+		});
+	}
 
-		// Make the links in the credits section open in a new tab
-		$(".aboutPage #credits-section").nextAll("ul").find("a").attr("target", "_blank").attr("rel", "noopener noreferrer");
+	// Nest the tables and images that aren't inside an h4 (text with icons) into a scrollable container
+	$(".about-card").find("table, img:not(h4 img)").each(function() {
+		$(this).wrapAll("<div class='scrollable'></div>");
 	});
-
+	
+	
+	let rows = 0;
+	const MIN_SCROLL = 300;
 	
 	$("#scroll_top_button").hide();
 
+	// When resizing the window, check the layout updates
+	$(window).on("resize", () => {
+		requestAnimationFrame(() => {
+			const areas = $("body").css("grid-template-areas");
+			rows = areas.split('" "').length;
+		});
+	});
+	
+	// If the grid template has 2 rows (header and sidebar-content) check the window scroll
 	$(window).scroll(function(e) {
-		if (window.scrollY > MIN_SCROLL) {
+		if (rows === 2) {
+			checkScrolTopButton(window.scrollY);
+		}
+	});
+
+	// If the grid template has 3 rows (header, content and footer) check the content scroll
+	$(".content").scroll(function(e) {
+		if (rows === 3) {
+			checkScrolTopButton($(".content")[0].scrollTop);
+		}
+	});
+
+	const checkScrolTopButton = function(scrollY) {
+		if (scrollY > MIN_SCROLL) {
 			$("#scroll_top_button").fadeIn(100);
 		}
 		else {
 			$("#scroll_top_button").fadeOut(100);
 		}
-	});
+	}
 
 	const scrollToTop = function() {
 		window.scrollTo(0, 0);
+		$(".content")[0].scrollTo(0, 0);
 		history.pushState("", document.title, window.location.pathname + window.location.search);
 	}
 </script>
