@@ -3,65 +3,60 @@
 <!-- Elements for the activities on the sessions tab in the SIMLET view -->
 
 <!-- Add/edit activity menu -->
-<div id="activity_form_menu" class="new_element floating">
-	<div class="floater">
-        <div class="form" id="activity_form">
-			<h1 id="activity_form_title">	</h1>
+<div class="form" id="activities_modal">
+	<h1 id="activity_form_title">	</h1>
 
-			<div class="tabs" id="add_activity_tabs">
-				<span id="activity_name_tab_button" class="tab selected" onclick="Utils.changeTab(this, 'activity_form','activity_name_ab')"><%= t('activities.new.tab', { ns : 'activities' }) %></span>
-				<span class="tab" onclick="Utils.changeTab(this, 'activity_form','import_activity_tab')"><%= t('activities.import.tab', { ns : 'activities' }) %></span>
-			</div>
-
-			<div id="activity_name_ab" class="subform selected">
-				<form id="activity_name_form">
-					<input hidden type="text" name="editingActivityId" id="edit_activity_id">
-
-					<h3 class="activity_form_name"><%= t('forms.name.title', { ns : 'commons' }) %></h3>
-					<input type="text" class="name_field" name="activityName" id="activity_name" placeholder="<%= t('activities.name.placeholder', { ns : 'activities' }) %>" required>
-					
-					<div id="activity_type" style="display: flex; align-items: center; gap: 10px;">
-						<div class="tooltipLine">
-							<h3><%= t('activities.type.title', { ns : 'activities' }) %></h3>
-							<div class="tooltip">
-								&#x1F6C8;
-								<span class="tooltiptext">
-									<ul>
-										<li><b><%= t('activities.gameplay_activity.name', { ns : 'activities' }) %></b>: <%= t('about.activity_types.gameplay.description', { ns : 'about' }) %></li>
-										<li><b><%= t('activities.limeSurvey_activity.name', { ns : 'activities' }) %></b>: <%= t('about.activity_types.limeSurvey.description', { ns : 'about' }) %></li>
-										<li><b><%= t('activities.manual_activity.name', { ns : 'activities' }) %></b>: <%= t('about.activity_types.manual.description', { ns : 'about' }) %></li>
-									</ul>
-								</span>
-							</div>
-						</div>
-						
-						<select class="activityTypeSelector" name="type" id="activity_type_field" onchange="selectActivityType()" required>
-							<!-- Default 'no selected' option -->
-							<option selected disabled hidden value=""><%= t('activities.type.placeholder', { ns : 'activities' }) %>
-	                    </select>
-					</div>
-                    <fieldset id="activity_extras">
-
-                    </fieldset>
-					<input type="submit" id="activity_submit" value="">
-
-				</form>
-			</div>
-
-			<div id="import_activity_tab" class="subform" style="display: none;">
-                <form id="import_activity_form">
-					<h3><%= t('forms.name.title', { ns : 'commons' }) %></h3>
-                    <input type="text" class="name_field" name="activityName" placeholder="<%= t('activities.name.placeholder', { ns : 'activities' }) %>" required>
-                    <h3><%= t('activities.import.input', { ns : 'activities' }) %></h3>
-					<input name="jsonFile" type="file" accept=".json" required>
-                    <input type="submit" value="<%= t('activities.import.submit', { ns : 'activities' }) %>">
-                </form>
-            </div>
-
-			<span class="loader" style="display: none"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></span>
-			<span class="error" id="activity_form_error"></span>
-		</div>
+	<div class="tabs" id="add_activity_tabs">
+		<button class="tab selected" id="activity_name_tab_button" onclick="Utils.changeTab(this, 'activities_modal','activity_name_form')"><%= t('activities.new.tab', { ns: 'activities' }) %></button>
+		<button class="tab" onclick="Utils.changeTab(this, 'activities_modal','import_activity_form')"><%= t('activities.import.tab', { ns: 'activities' }) %></button>
 	</div>
+
+	<form class="subform selected" id="activity_name_form">
+		<input type="text" id="edit_activity_id" name="editingActivityId" hidden>
+
+		<h3><%= t('forms.name.title', { ns: 'commons' }) %></h3>
+		<input type="text" class="name-field" id="activity_name" name="activityName" placeholder="<%= t('activities.name.placeholder', { ns: 'activities' }) %>" required>
+		
+		<div>
+			<div class="tooltip-line">
+				<h3><%= t('activities.type.title', { ns: 'activities' }) %></h3>
+				<div class="tooltip">
+					<div class="tooltip-text">
+						<ul>
+							<li><b><%= t('activities.gameplay_activity.name', { ns: 'activities' }) %></b>: <%= t('about.activity_types.gameplay.description', { ns: 'about' }) %></li>
+							<li><b><%= t('activities.limeSurvey_activity.name', { ns: 'activities' }) %></b>: <%= t('about.activity_types.limeSurvey.description', { ns: 'about' }) %></li>
+							<li><b><%= t('activities.manual_activity.name', { ns: 'activities' }) %></b>: <%= t('about.activity_types.manual.description', { ns: 'about' }) %></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			
+			<select id="activity_type_field" name="type" onchange="selectActivityType()" required>
+				<!-- Default 'no selected' option -->
+				<option selected disabled hidden value=""><%= t('activities.type.placeholder', { ns: 'activities' }) %>
+			</select>
+		</div>
+		<fieldset id="activity_extras" style="display: none;">
+
+		</fieldset>
+		<input type="submit" id="activity_submit" value="">
+
+	</form>
+
+	<form class="subform" id="import_activity_form">
+		<h3><%= t('forms.name.title', { ns: 'commons' }) %></h3>
+		<input type="text" class="name-field" name="activityName" placeholder="<%= t('activities.name.placeholder', { ns: 'activities' }) %>" required>
+		<h3><%= t('activities.import.input', { ns: 'activities' }) %></h3>
+		<input name="jsonFile" type="file" accept=".json" required>
+		<input type="submit" value="<%= t('activities.import.submit', { ns: 'activities' }) %>">
+	</form>
+
+	<span class="loader" style="display: none">
+		<div class="lds-roller">
+			<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+		</div>
+	</span>
+	<span class="error" id="activity_form_error"></span>
 </div>
 
 
@@ -71,27 +66,27 @@
 <script type="text/javascript" src="/src/activities/ltitoolpainter.js"></script>
 <script type="text/javascript" src="/src/activities/imspackagepainter.js"></script> -->
 
-<%- include('activities/base_activity') %>
-<%- include('activities/limeSurvey_activity') %>
-<%- include('activities/gameplay_activity') %>
-<%- include('activities/manual_activity') %>
+<%- include("activities/base_activity") %>
+<%- include("activities/limeSurvey_activity") %>
+<%- include("activities/gameplay_activity") %>
+<%- include("activities/manual_activity") %>
 
 
 <script type="text/javascript">
-	let painters = new Map();  
+	const activityPainters = new Map(); 
 
 	const addPainter = function(painter) {
-        painters.set(painter.supportedType, painter);
-    }
+		activityPainters.set(painter.supportedType, painter);
+	}
 
 	addPainter(new BaseActivityPainter());
-    addPainter(new LimeSurveyPainter());
-    addPainter(new GameplayPainter());
-    addPainter(new ManualPainter());
+	addPainter(new LimeSurveyPainter());
+	addPainter(new GameplayPainter());
+	addPainter(new ManualPainter());
 
 	const getActivityPainterByType = function(activityType) {
-		if (painters.has(activityType)) {
-			return painters.get(activityType);
+		if (activityPainters.has(activityType)) {
+			return activityPainters.get(activityType);
 		}
 		return null;
 	}
@@ -107,33 +102,33 @@
 
 	let prevActivityInfo = null;
 
-	// Menus
+	// --- MENUS --- 
 
-    $(document).ready(function() {
-		$('#activity_extras').empty();
+	$(document).ready(function() {
+		$("#activity_extras").empty();
 
 		// Get all the available activity types, complete the extra info for the 
 		// valid activity painters, and add them as options in the add activity form
 		Simva.getActivityTypes(function(error, result) {
 			if (error) return;
 			
-			result.forEach((activityTypeInfo) => {
+			for (const activityTypeInfo of result) {
 				const painter = getActivityPainterByType(activityTypeInfo.activity_type);
 				if (painter != null) {
 					painter.setupAfterCreation(activityTypeInfo);
 
-					$('#activity_type_field').append($("<option>", {
+					$("#activity_type_field").append($("<option>", {
 						value: activityTypeInfo.activity_type,
 						text: painter.simple_name
 					}));
 				}
-			});
+			};
 		});
 
 		// When submitting the add/edit activity form
-        $(document).on('submit','#activity_name_form', function(event) {
-			let form = Utils.getFormData($(this));
-			let errorbox = $('#activity_form_error');
+		$(document).on("submit","#activity_name_form", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#activity_form_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 			
@@ -143,7 +138,7 @@
 			// selectable options are only added if their names match with the existing painters supportedType)
 			if (painter == null) {
 				Utils.toggleSubmit();
-				errorbox.text("<%- t('activities.type.error.invalid_type', { ns : 'activities' }) %>");
+				errorbox.text("<%- t('activities.type.error.invalid_type', { ns: 'activities' }) %>");
 				return false;
 			}
 			
@@ -153,41 +148,41 @@
 			}
 			// Editing activity
 			else {
-				painter.submitEditActivityForm(form, errorbox);
+				painter.submitEditActivityForm(form.editingActivityId, painter.getActivityInfoFromForm(form), errorbox);
 			}
 			
 			return false;
 		});
 
 		// When submitting the import activity form
-		$(document).on('submit', "#import_activity_form", function(event) {
-			let form = Utils.getFormData($(this));
-			let errorbox = $('#activity_form_error');
+		$(document).on("submit", "#import_activity_form", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#activity_form_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 
 			// Only process the input if a file has been uploaded
-			const fileInput = $(this).find('input[name="jsonFile"]').get(0);
-			if(fileInput && fileInput.files[0]){
-				let reader = new FileReader();
-				reader.onload = function(){
+			const fileInput = $(this).find("input[name='jsonFile']").get(0);
+			if (fileInput && fileInput.files[0]) {
+				const reader = new FileReader();
+				reader.onload = function() {
 					try {
 						let raw = reader.result;
-						raw = raw.substr(raw.indexOf(',') + 1);
+						raw = raw.substr(raw.indexOf(",") + 1);
 						const newActivity = raw;
 						Simva.importActivity(simletId, currSessionId, {file: newActivity, activity_name: form.activityName}, function(error, result) {
 							Utils.toggleSubmit();
 							if (error) {
-								errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+								errorbox.text(Utils.getErrorMessage(error));
 								return false;
 							}
-							Utils.toggleFormInFloating();
+							Utils.toggleFormInFloatingModal();
 							onEditSessionActivities(currSessionId);
 						});
 					} catch (parseError) {
 						Utils.toggleSubmit();
-						console.error('Import error:', parseError);
-						errorbox.text("<%- t('activities.import.error.invalid_file', { ns : 'activities' }) %> " + (parseError.message ? (': ' + parseError.message) : ''));
+						console.error("Import error:", parseError);
+						errorbox.text(`<%- t('activities.import.error.invalid_file', { ns: 'activities' }) %>: ${Utils.getErrorMessage(parseError)}`);
 						return false;
 					}
 				};
@@ -196,42 +191,45 @@
 			// If no file has been uploaded (shouldn't happen unless the html gets altered since the file field has the required attribute)
 			else {
 				Utils.toggleSubmit();
-				errorbox.text("<%- t('forms.import.error.no_file', { ns : 'commons' }) %>");
+				errorbox.text("<%- t('forms.import.error.no_file', { ns: 'commons' }) %>");
 				return false;
 			}
 
 			return false;
 		});
 
-    });
+	});
 
 
-    const openActivityForm = function(sessionId, activityId) {
+	const openActivityForm = function(sessionId, activityId) {
 		// Always open form in the create/edit common tab
-		Utils.changeTab($('#activity_name_tab_button'), 'activity_form','activity_name_ab');
+		Utils.changeTab($("#activity_name_tab_button"), "activities_modal","activity_name_form");
+		$("#activities_modal").find("form").each(function() {
+			this.reset();
+		});
+		Utils.toggleFormInFloatingModal("activities_modal");
 
-		Utils.toggleFormInFloating('activity_form_menu');
+		$("#activity_extras").hide();
+		$("#activity_form_error").text("");
 
-		$('#activity_form_error').text("");
-
-		$('#edit_activity_id').val(activityId);
+		$("#edit_activity_id").val(activityId);
 		currSessionId = sessionId;
 
 		// Creating new activity
 		if (activityId == null) {
 			// Show the add new/import tabs and unlock the activity type selector
 			$("#add_activity_tabs").show();
-			$("#activity_type option:not(:selected)").prop("disabled", false);
+			$("#activity_type_field").find("option:not(:selected)").prop("disabled", false);
 
-			$("#activity_form_title").text("<%- t('activities.form.add.title', { ns : 'activities' }) %>");
-			$("#activity_submit").val("<%- t('activities.new.submit', { ns : 'activities' }) %>");
+			$("#activity_form_title").text("<%- t('activities.form.add.title', { ns: 'activities' }) %>");
+			$("#activity_submit").val("<%- t('activities.new.submit', { ns: 'activities' }) %>");
 
-			$('#prev_activity_name').val("");
-			$('#prev_activity_type').val("");
-			$('#activity_name').val("");
+			$("#prev_activity_name").val("");
+			$("#prev_activity_type").val("");
+			$("#activity_name").val("");
 
 			// Select the placeholder option
-			$("#activity_type_field option").eq(0).prop("selected", true);
+			$("#activity_type_field").find("option").eq(0).prop("selected", true);
 			selectActivityType();
 		}
 		// Editing activity
@@ -241,155 +239,147 @@
 			// Hide the add new/import tabs (only the name/description/tags tab is needed when editing session)
 			$("#add_activity_tabs").hide();
 
-			$("#activity_form_title").text("<%- t('activities.form.edit.title', { ns : 'activities' }) %>");
-			$("#activity_submit").val("<%- t('activities.form.edit.submit', { ns : 'activities' }) %>");
+			$("#activity_form_title").text("<%- t('activities.form.edit.title', { ns: 'activities' }) %>");
+			$("#activity_submit").val("<%- t('activities.form.edit.submit', { ns: 'activities' }) %>");
 
-			$('#prev_activity_name').val(activity.activity_name);
-			$('#prev_activity_type').val(activity.activity_type);
+			$("#prev_activity_name").val(activity.activity_name);
+			$("#prev_activity_type").val(activity.activity_type);
 			
-			$('#activity_name').val(activity.activity_name);
-			$('#activity_type_field').val(activity.activity_type);
+			$("#activity_name").val(activity.activity_name);
+			$("#activity_type_field").val(activity.activity_type);
 
 			// Paint the extra form depending on the activity type
 			selectActivityType(activity);
 
 			// Lock the activity type selector once the extra form has been updated to avoid changing the activity type
-			$("#activity_type option:not(:selected)").prop("disabled", true);
+			$("#activity_type_field option:not(:selected)").prop("disabled", true);
 
 			// Save the activity info before editing to compare it with the info after submitting the form
-			const painter = getActivityPainterByType(activity.activity_type);
-			if (painter != null) {
-				prevActivityInfo = painter.getActivityInfoFromForm(Utils.getFormData($("#activity_name_form")));
-			}
+			prevActivityInfo = activity;
 		}
 	}
 
 	const openActivityDownloadForm = function(activityId) {
-		Utils.toggleFormInFloating('download_data_menu');
-		Utils.changeTab(null, 'download_data_form','download_activity_data');
+		Utils.toggleFormInFloatingModal("download_modal");
+		Utils.changeTab(null, "download_modal","download_activity_data");
 
 		showActivityDownloadFormButtons(activityId);
 
-        downloadActivityId = activityId;
+		downloadActivityId = activityId;
 		const activity = getActivityFromId(activityId);
 
-		$("#downloadFormTitle").text(`<%- t('activities.title.single', { ns : 'activities' }) %>: ${activity.activity_name}`);
+		$("#download_form_title").text(`<%- t('activities.title.single', { ns: 'activities' }) %>: ${activity.activity_name}`);
 	}
 
 	const showActivityDownloadFormButtons = function(activityId) {
 		$("#download_activity_loader").hide();
-		$("#activity_data_download").show();
-		$("#activity_test_data_download").hide();
-		$("#global_backup_download").show();
-		$("#backup_download").show();
-
-		// Show test download button only if the current user is participant of the session
-		$("#session_test_data_download").hide();
-
-		$("#global_backup_download").val("");
+		$("#download_activity_data").find("button").show();
+		$(".floating-modal-close").show();
+		$("#download_form_error").text("");
 		
 		const activity = getActivityFromId(activityId);
-		if (activity == null) {
-			return;
+		
+		$("#activity_test_data_download").hide();
+		$("#global_backup_download").val("");
+
+		if (activity == null) return;
+
+		// Show test data download button only if the current user is participant of the session
+		if (isUserIdInSession(activity.session_id, currentUser.user_id)) {
+			$("#activity_test_data_download").show();
 		}
 
+		// Set the global backup download button text based on the activity type
 		const painter = getActivityPainterByType(activity.activity_type);
 		if (painter != null) {
 			$("#global_backup_download").val(painter.backupDownloadText);
 		}
-		
-		if (isUserIdInSession(activity.session_id, currentUser.user_id)) {
-			$("#activity_test_data_download").show();
-		}
-		$(".iframe_floating_close").prop("disabled", false);
 	}
 
 	const showActivityDownloadFormLoader = function() {
 		$("#download_activity_loader").show();
-		$("#activity_data_download").hide();
-		$("#activity_test_data_download").hide();
-		$("#global_backup_download").hide();
-		$("#backup_download").hide();
-		$(".iframe_floating_close").prop("disabled", true);
+		$("#download_activity_data").find("button").hide();
+		$(".floating-modal-close").hide();
 	}
 	
 	// Expand/hide activity participants table
 	const toggleActivityTable = function(activityId) {
-		$(`#activity_${activityId} .activityTopActions .expandButton`).toggleClass('collapsed');
-		$(`#activity_${activityId} table`).toggle();
+		$(`#activity_${activityId}`).find(".activity-top").find(".expand-button").toggleClass("collapsed");
+		$(`#activity_${activityId}`).toggleClass("collapsed");
 	}
 
 	// Sync add activity and import activity name input 
-	$(document).on("input", $(`#activity_form .${NAME_FIELD_CLASS}`), function(e) {
-		$(`#activity_form .${NAME_FIELD_CLASS}`).each(function() {
+	$(document).on("input", $(`#activities_modal .${NAME_FIELD_CLASS}`), function(e) {
+		$("#activities_modal").find(`.${NAME_FIELD_CLASS}`).each(function() {
 			if (this != e.target && $(e.target).is("input:text") && $(e.target).is(`.${NAME_FIELD_CLASS}`)) {
 				$(this).val($(e.target).val());
 			} 
 		});
 	});
 
+
 	// Activities buttons shared listeners using event delegation to ensure 
 	// the handler works even if element is added after the document ready event
 
-	$(document).on('click', ".activityTopActions .activityDownload", function(e) {
+	$(document).on("click", ".activity-top .activity-download", function(e) {
 		const data = $(this).closest(".activity").data();
 		openActivityDownloadForm(data[ACTIVITY_DATA_ID_KEY])
 	});
-
-    $(document).on('click', ".activityTopActions .expandButton", function(e) {
+	
+	$(document).on("click", ".activity-top .expand-button", function(e) {
 		const data = $(this).closest(".activity").data();
 		toggleActivityTable(data[ACTIVITY_DATA_ID_KEY]);
 	});
 	
-	$(document).on('click', ".activityTopActions .icon-edit", function(e) {
+	$(document).on("click", ".activity-top .kebab .icon-edit", function(e) {
 		const data = $(this).closest(".activity").data();
-		const sessionData = $(this).closest(".test").data();
+		const sessionData = $(this).closest(".session").data();
 		openActivityForm(sessionData[SESSION_DATA_ID_KEY], data[ACTIVITY_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".activityTopActions .icon-export", function(e) {
+	$(document).on("click", ".activity-top .kebab .icon-export", function(e) {
 		const data = $(this).closest(".activity").data();
-		const sessionData = $(this).closest(".test").data();
+		const sessionData = $(this).closest(".session").data();
 		exportActivity(data[ACTIVITY_DATA_ID_KEY]);
 	});
 
 	// Open a floating window with the Tmon page of the selected activity
-	$(document).on('click', ".activityTopActions .icon-url", function(e) {
+	$(document).on("click", ".activity-top .kebab .icon-url", function(e) {
 		const data = $(this).closest(".activity").data();
-		const sessionData = $(this).closest(".test").data();
+		const sessionData = $(this).closest(".session").data();
 		const url = `${Simva.tmonUrl}/${simletId}/${sessionData[SESSION_DATA_ID_KEY]}/${data[ACTIVITY_DATA_ID_KEY]}/${Simva.TMonFile}/dashboard/`;
-       	Utils.toggleIframeInFloating(url); 
+	  	Utils.toggleFloatingModal(url); 
 	});
 
 	// Set completion for all participants
-	$(document).on('click', ".activityTopActions .icon-activate", function(e) {
+	$(document).on("click", ".activity-top .kebab .icon-activate", function(e) {
 		const data = $(this).closest(".activity").data();
 		setCompletionForAllParticipants(data[ACTIVITY_DATA_ID_KEY], true);
 	});
 	
 	// Unset completion for all participants
-	$(document).on('click', ".activityTopActions .icon-pause", function(e) {
+	$(document).on("click", ".activity-top .kebab .icon-pause", function(e) {
 		const data = $(this).closest(".activity").data();
 		setCompletionForAllParticipants(data[ACTIVITY_DATA_ID_KEY], false);
 	});
 
-	$(document).on('click', ".activityTopActions .icon-delete", function(e) {
+	$(document).on("click", ".activity-top .kebab .icon-delete", function(e) {
 		const data = $(this).closest(".activity").data();
-		const sessionData = $(this).closest(".test").data();
+		const sessionData = $(this).closest(".session").data();
 		deleteActivity(data[ACTIVITY_DATA_ID_KEY], data[ACTIVITY_DATA_NAME_KEY], sessionData[SESSION_DATA_ID_KEY])
 	});
-	
+
 	// Checkbox to set/unset completion for user
-	$(document).on('change', ".compProgress input[type='checkbox']", function (e) {
-        const data = $(this).closest("tr").data();
-        const activityData = $(this).closest(".activity").data();
+	$(document).on("change", ".completion-col input[type='checkbox']", function (e) {
+		const data = $(this).closest("tr").data();
+		const activityData = $(this).closest(".activity").data();
 		Simva.setActivityCompletion(activityData[ACTIVITY_DATA_ID_KEY], data[USER_DATA_ID_KEY], $(this).is(":checked"), function() {
-			console.log('saved');
+			console.log("saved");
 		});
-    });
+	});
 	
 	// Open results of user in floating menu 
-	$(document).on('click', ".activity table .showResult", function(e) {
+	$(document).on("click", ".activity table .backup-col .icon-show", function(e) {
 		const data = $(this).closest("tr").data();
 		const activityData = $(this).closest(".activity").data();
 
@@ -403,7 +393,7 @@
 	});
 
 	// Download results for user
-	$(document).on('click', ".activity table .downloadResult", function(e) {
+	$(document).on("click", ".activity table .backup-col .icon-download", function(e) {
 		const data = $(this).closest("tr").data();
 		const activityData = $(this).closest(".activity").data();
 
@@ -417,7 +407,7 @@
 	});
 
 	// Open the LRS data of user in floating menu
-	$(document).on('click', ".activity table .showLRSData", function(e) {
+	$(document).on("click", ".activity table .lrs-col .icon-show", function(e) {
 		const data = $(this).closest("tr").data();
 		const activityData = $(this).closest(".activity").data();
 
@@ -431,7 +421,7 @@
 	});
 
 	// Download the LRS data for user
-	$(document).on('click', ".activity table .downloadLRSData", function(e) {
+	$(document).on("click", ".activity table .lrs-col .icon-download", function(e) {
 		const data = $(this).closest("tr").data();
 		const activityData = $(this).closest(".activity").data();
 
@@ -445,16 +435,16 @@
 	});
 
 
-	// Functionality
+	// --- FUNCTIONALITY ---
 
 	const createActivity = function(activityInfo, errorbox) {
 		Simva.addActivityToSession(simletId, currSessionId, activityInfo, function(error, result) {
 			Utils.toggleSubmit();
 			if (error) {
-				errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+				errorbox.text(Utils.getErrorMessage(error));
 				return false;
 			}
-			Utils.toggleFormInFloating();
+			Utils.toggleFormInFloatingModal();
 			onEditSessionActivities(currSessionId);
 		});
 	}
@@ -463,27 +453,22 @@
 		Simva.updateActivity(simletId, currSessionId, activityId, activityInfo, function(error, result) {
 			Utils.toggleSubmit();
 			if (error) {
-				errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+				errorbox.text(Utils.getErrorMessage(error));
 				return false;
 			}
-			Utils.toggleFormInFloating();
+			Utils.toggleFormInFloatingModal();
 			onEditSessionActivities(currSessionId);
 		});
 	}
 	
-    const deleteActivity = function(activityId, activityName, sessionId) {
-		let session = getSessionFromId(sessionId);
-		let sessionName = session && session.session_name ? session.session_name : sessionId;
-		if (confirm(`<%- t('activities.delete.confirm', { ns : 'activities', activity : '${activityName}', session: '${sessionName}' , SIMLET : '${simlet.simlet_name}' }) %>`)) {
+	const deleteActivity = function(activityId, activityName, sessionId) {
+		const session = getSessionFromId(sessionId);
+		const sessionName = session && session.session_name ? session.session_name : sessionId;
+
+		if (confirm(`<%- t('activities.delete.confirm', { ns: 'activities', activity: '${activityName}', session: '${sessionName}', SIMLET: '${simlet.simlet_name}' }) %>`)) {
 			Simva.deleteActivity(simletId, sessionId, activityId, function(response) {
 				if (response.status !== 200) {
-					$.toast({
-						heading: `<%- t('activities.delete.error_toast.heading', { ns : 'activities', activity : '${activityName}', session: '${sessionName}' }) %>`,
-						text: response.responseJSON ? response.responseJSON.message : response.message || response,
-						position: 'top-right',
-						icon: 'error',
-						stack: false
-					});
+					Utils.showToast(`<%- t('activities.delete.error_toast.heading', { ns: 'activities', activity: '${activityName}', session: '${sessionName}' }) %>`, Utils.getErrorMessage(response), "error");
 					return;
 				}
 				onEditSessionActivities(sessionId);
@@ -498,13 +483,7 @@
 	const exportActivity = function(activityId) {
 		Simva.exportActivity(activityId, true, (error, result) => {
 			if (error) {
-				$.toast({
-					heading: "<%- t('export.error_toast.heading', { ns : 'commons' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
+				Utils.showToast("<%- t('export.error_toast.heading', { ns: 'commons' }) %>", Utils.getErrorMessage(error), "error");
 				return;
 			}
 
@@ -521,21 +500,15 @@
 		Simva.getActivityLRSData(downloadActivityId, null, { simletId: simletId, sessionId: activity.session_id }, (error, result) => {
 			showActivityDownloadFormButtons(downloadActivityId);
 
-            let errorMsg = "<%- t('activities.download.data.error_toast.heading', { ns : 'activities' }) %>";
-			if(error){
-				$.toast({
-					heading: errorMsg,
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
-				return;
+			const errorHeading = "<%- t('activities.download.data.error_toast.heading', { ns: 'activities' }) %>";
+			if (error) {
+				$("#download_form_error").text(`${errorHeading}: ${Utils.getErrorMessage(error)}`);
+				return false;
 			}
 
 			const session = getSessionFromId(activity.session_id);
 			const filename = `${getActivityFilenamePrefix(session, activity)}-full_xapi_data_.ndjson`;
-			Utils.downloadContent(result.data, filename, errorMsg);
+			Utils.downloadContent(result.data, filename, errorHeading);
 		});
 	}
 
@@ -545,22 +518,16 @@
 		Simva.getActivityTestLRSData(downloadActivityId, (error, result) => {
 			showActivityDownloadFormButtons(downloadActivityId);
 
-            let errorMsg = "<%- t('activities.download.test_data.error_toast.heading', { ns : 'activities' }) %>";
-			if(error){
-				$.toast({
-					heading: errorMsg,
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
-				return;
+			const errorHeading = "<%- t('activities.download.test_data.error_toast.heading', { ns: 'activities' }) %>";
+			if (error) {
+				$("#download_form_error").text(`${errorHeading}: ${Utils.getErrorMessage(error)}`);
+				return false;
 			}
 
 			const activity = getActivityFromId(downloadActivityId);
 			const session = getSessionFromId(activity.session_id);
 			const filename = `${getActivityFilenamePrefix(session, activity)}-test_xapi_data_.ndjson`;
-			Utils.downloadContent(result.data, filename, errorMsg);
+			Utils.downloadContent(result.data, filename, errorHeading);
 		});
 	}
 
@@ -587,19 +554,13 @@
 	const setCompletionForAllParticipants = function(activityId, status) {
 		Simva.setMultiActivityCompletion(activityId, status, (error, result) => {
 			if (error) {
-				$.toast({
-					heading: "<%- t('activities.set_completion.error_toast.heading', { ns : 'activities' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
+				Utils.showToast("<%- t('activities.set_completion.error_toast.heading', { ns: 'activities' }) %>", Utils.getErrorMessage(error), "error");
 			}
 		})
 	}
 
 
-	// Render
+	// --- RENDER ---
 
 	/**
 	 * Paint all the activities cards of a session
@@ -607,23 +568,30 @@
 	 * @param {Array} activities - Array of objects containing the activities info
 	 * @param {object} sessionCard - jquery object reference of the session card element
 	 */
-    const paintSessionActivities = async function(session, activities, sessionCard) {
-		sessionCard.find(".activities").empty();
-		sessionCard.find(".activities_loader").show();
+	const paintSessionActivities = async function(session, activities, sessionCard) {
+		sessionCard.find(".activities").hide();
+		sessionCard.find(".no-activities-msg").hide();
 
 		if (activities.length === 0) {
-			$(`#session_${session.session_id} .activities`).text("<%- t('activities.no_activities.message', { ns : 'activities' }) %>");
-			sessionCard.find(".activities_loader").hide();
+			sessionCard.find(".no-activities-msg").show();
 		} 
 		else {
-			activities.forEach((activity) => {
+			sessionCard.find(".activities").show();
+
+			// Ensure all the tables show the same participants even if any activity doesn't have data of any of them
+			// (just in case an activity gets created after removing a participant from the session). Only the first
+			// activity is actually needed since all the following activities could have been created without past
+			// participants, while all new participants that get added are also added to the first activity
+			const allParticipantsIds = Object.keys(activities[0].data.init).map(Number);
+			
+			for (const activity of activities) {
 				const painter = getActivityPainterByType(activity.activity_type);
 				if (painter != null) {
-                    painter.addActivityCard(session, activity, sessionCard);
-                }
-			});
-			sessionCard.find(".activities_loader").hide();
+					painter.addActivityCard(session, activity, sessionCard, allParticipantsIds);
+				}
+			};
 		}
+		sessionCard.find(".activities-loader").hide();
 	}
 
 	
@@ -632,9 +600,10 @@
 	 * @param {object} activity - object containing the activity info
 	 */
 	const selectActivityType = function(activity) {
-		$('#activity_extras').empty();
+		$("#activity_extras").empty();
 		const painter = getActivityPainterByType($("#activity_type_field").val());
 		if (painter != null) {
+			$("#activity_extras").show();
 			painter.paintExtraForm(activity);
 		}
 	}

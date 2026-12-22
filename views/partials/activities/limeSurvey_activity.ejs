@@ -4,60 +4,54 @@
  
 <!-- Template for the 3-dot menu of the activity  -->
 <div id="limesurvey_extra_kebab_template" style="display: none;">
-    <li class="text-with-icon icon-edit-survey"><%= t('activities.kebab.edit_survey.title', { ns : 'activities' }) %></li>
+    <li class="text-with-icon icon-edit-survey"><%= t('activities.kebab.edit_survey.title', { ns: 'activities' }) %></li>
 </div>
 
 <!-- Template for the meta section of the activity -->
 <div id="limesurvey_meta_template" style="display: none;">
-    <div class="limesurveyMeta">
-        <p style="padding: 0px; margin-top: 5px;">
-            <b><%= t('activities.limeSurvey_activity.survey.title', { ns : 'activities' }) %>: </b><i><a class="surveyId"></a></i>
-        </p>
-         <p style="padding: 0px; margin-top: 5px;">
-            <b><%= t('activities.limeSurvey_activity.language.title', { ns : 'activities' }) %>: </b><i class="surveyLang"></i>
-        </p>
-        
-    </div>
+    <span><b><%= t('activities.limeSurvey_activity.survey.title', { ns: 'activities' }) %>: </b><i class="survey-id"></i></span>
+    <span><b><%= t('activities.limeSurvey_activity.language.title', { ns: 'activities' }) %>: </b><i class="survey-lang"></i></span>
 </div>
 
 <!-- Template for the extra add/edit form of the activity -->
-<div id="limesurvey_extra_form" style="display: none; margin-top:15px;">
-    <div id="limesurvey_extra_form_tabs" class="tabs" style="margin-bottom: 10px;">
-        <span class="tab selected" id="limesurvey_id_tab_button" method="byid" onclick="openByIdTab()"><%= t('activities.limeSurvey_activity.survey_id.title', { ns : 'activities' }) %></span>
-        <span class="tab" id="limesurvey_existing_tab_button" method="byexisting" onclick="openByExistingTab()"><%= t('activities.limeSurvey_activity.existing.title', { ns : 'activities' }) %></span>
-        <span class="tab" id="limesurvey_upload_tab_button" method="byupload" onclick="openImportTab()"><%= t('activities.limeSurvey_activity.import.title', { ns : 'activities' }) %></span>
+ <!--  margin-top:15px; -->
+<div id="limesurvey_extra_form" style="display: none;">
+    <div class="tabs" id="limesurvey_extra_form_tabs">
+        <button type="button" class="tab selected" id="limesurvey_id_tab_button" method="byid" onclick="openByIdTab()"><%= t('activities.limeSurvey_activity.survey_id.title', { ns: 'activities' }) %></button>
+        <button type="button" class="tab" id="limesurvey_existing_tab_button" method="byexisting" onclick="openByExistingTab()"><%= t('activities.limeSurvey_activity.existing.title', { ns: 'activities' }) %></button>
+        <button type="button" class="tab" id="limesurvey_upload_tab_button" method="byupload" onclick="openImportTab()"><%= t('activities.limeSurvey_activity.import.title', { ns: 'activities' }) %></button>
     </div>
 
-    <div id="limesurvey_byid" class="subform selected">
-        <h3><%= t('activities.limeSurvey_activity.survey_id.title', { ns : 'activities' }) %></h3>
-        <input id="survey_id_field" type="number" name="surveyid" placeholder="<%= t('activities.limeSurvey_activity.survey_id.placeholder', { ns : 'activities' }) %>">
+    <div class="subform selected" id="limesurvey_byid">
+        <h3><%= t('activities.limeSurvey_activity.survey_id.title', { ns: 'activities' }) %></h3>
+        <input type="number" id="survey_id_field" name="surveyid" placeholder="<%= t('activities.limeSurvey_activity.survey_id.placeholder', { ns: 'activities' }) %>">
 
     </div>
-    <div id="limesurvey_byexisting" class="subform" style="display: flex; flex-direction: column;">
-        <h3><%= t('activities.limeSurvey_activity.survey.title', { ns : 'activities' }) %></h3>
-        <select name="existingid" id="existing_survey_field" onchange="loadSurveyLanguages()">
+    <div class="subform" id="limesurvey_byexisting">
+        <h3><%= t('activities.limeSurvey_activity.survey.title', { ns: 'activities' }) %></h3>
+        <select id="existing_survey_field" name="existingid" onchange="loadSurveyLanguages()">
+            <option selected disabled hidden value=""><%- t('activities.limeSurvey_activity.existing.no_surveys.message', { ns: 'activities' }) %></option>
         </select>
-        <input type="button" class="openLimeSurveyButton" value="<%= t('activities.limeSurvey_activity.existing.open_limseSurvey', { ns : 'activities' }) %>" onclick="openNewLimeSurvey()"></input>
+        <button type="button" class="open-limeSurvey-button" onclick="openNewLimeSurvey()"><%= t('activities.limeSurvey_activity.existing.open_limseSurvey', { ns: 'activities' }) %></button>
 
-        <h3><%= t('activities.limeSurvey_activity.language.title', { ns : 'activities' }) %></h3>
-        <select name="language" id="survey_language_field">
+        <h3><%= t('activities.limeSurvey_activity.language.title', { ns: 'activities' }) %></h3>
+        <select id="survey_language_field" name="language">
+            <option selected disabled hidden value=""><%- t('activities.limeSurvey_activity.existing.no_languages.message', { ns: 'activities' }) %></option>
         </select>
     </div>
-    <div id="limesurvey_byupload" class="subform">
-        <h3><%= t('activities.limeSurvey_activity.import.message', { ns : 'activities' }) %></h3>
-        <input type="file" accept=".lss"  id="lss_field" name="lss">
+    <div class="subform" id="limesurvey_byupload">
+        <h3><%= t('activities.limeSurvey_activity.import.message', { ns: 'activities' }) %></h3>
+        <input type="file" id="lss_input" accept=".lss">
     </div>
 </div>
 
 
-<div id="limesurvey_iframe" class="iframe_floating new_element floating">
-	<div class="backdrop"></div>
-	<div class="floater">
-		<button class="iframe_floating_close" aria-label="Close">&times;</button>
-		<div class="iframe_content">
-		</div>
+<dialog id="limesurvey_iframe" class="floating-modal">
+	<button class="floating-modal-close" aria-label="Close" onclick="Utils.hideFloatingModal('limesurvey_iframe')">&times;</button>
+	<div class="floating-modal-content">
+
 	</div>
-</div>
+</dialog>
 
 
 <script type="text/javascript">
@@ -70,20 +64,19 @@
         constructor() {
             super();
 
-            $("#iframe_floating").after($("#limesurvey_iframe"));
+            $("#floating_modal").after($("#limesurvey_iframe"));
 
             this.supportedType = "limesurvey";
-        	this.simple_name = "<%- t('activities.limeSurvey_activity.name', { ns : 'activities' }) %>";
-            this.description = "<%- t('about.activity_types.limeSurvey.description', { ns : 'about' }) %>";
+        	this.simple_name = "<%- t('activities.limeSurvey_activity.name', { ns: 'activities' }) %>";
+            this.description = "<%- t('about.activity_types.limeSurvey.description', { ns: 'about' }) %>";
 
-            this.backupDownloadText = "<%- t('activities.download.limeSurvey_backup.title', { ns : 'activities' }) %>";
+            this.backupDownloadText = "<%- t('activities.download.limeSurvey_backup.title', { ns: 'activities' }) %>";
 
             // this.limesurveyurl = "https://limesurvey-dev.external.test/";
-
+            this.islimesurveyadmin = true;
             Simva.islimesurveyadmin((error, result) => {
                 if (error || (!error && !result.isAdmin)) {
-                    Utils.changeTab("limesurvey_existing_tab_button", 'limesurvey_extra_form','limesurvey_byexisting');
-                    $("#limesurvey_extra_form_tabs").hide();
+                    this.islimesurveyadmin = false;
                 }
             });
         }
@@ -91,25 +84,34 @@
         setupAfterCreation(activityTypeInfo) {
             super.setupAfterCreation();
 
-            if (activityTypeInfo.activity_utils.newurl && typeof newLimeSurveyUrl !== 'undefined') {
+            if (activityTypeInfo.activity_utils.newurl && typeof newLimeSurveyUrl !== "undefined") {
             	newLimeSurveyUrl = activityTypeInfo.activity_utils.newurl;
             }
-            if (activityTypeInfo.activity_utils.editurl && typeof editLimeSurveyUrl !== 'undefined') {
+            if (activityTypeInfo.activity_utils.editurl && typeof editLimeSurveyUrl !== "undefined") {
             	editLimeSurveyUrl = activityTypeInfo.activity_utils.editurl;
             }
         }
 
 
-        // Menus
+        // --- MENUS --- 
 
         paintExtraForm(activity) { 
-            $('#activity_extras').append($("#limesurvey_extra_form").clone());
+            $("#activity_extras").append($("#limesurvey_extra_form").clone());
             $("#limesurvey_extra_form").show();
+
+            // By default disable every field that could modify the behavior of the activity
+            $("#limesurvey_extra_form").find("select").prop("disabled", true);
+            $("#limesurvey_extra_form").find(".open-limeSurvey-button").hide();
+            
+            let canEdit = true;
 
             // When editing an existing activity, hide the survey method tabs and open the existing survey tab
             if (activity != null) {
                 $("#limesurvey_extra_form_tabs").hide();
                 openByExistingTab();
+
+                const session = getSessionFromId(activity.session_id);
+                canEdit = session.session_status != SESSION_FINISHED_STATUS;
             }
             // Otherwise, show the tabs and open the survey id tab
             else {
@@ -117,40 +119,57 @@
                 openByIdTab();
             }
 
+            // If the current user doesn't have limesurvey permissions, hide the tabs an show only the by existing tab
+            if (!this.islimesurveyadmin) {
+                $("#limesurvey_extra_form_tabs").hide();
+                openByExistingTab();
+            }
+
             paintSurveysList(activity);
+
+            // Only enable the fields if the activity is new or if the session isn't finished
+            if (canEdit) {
+                $("#limesurvey_extra_form").find("select").prop("disabled", false);
+                $("#limesurvey_extra_form").find(".open-limeSurvey-button").show();
+            }
         }
         
         getActivityInfoFromForm(form) {
-            let activity = super.getActivityInfoFromForm(form);
+            const activity = super.getActivityInfoFromForm(form);
             
-            const method = $('#limesurvey_extra_form .tab.selected').attr('method');
+            const method = $("#limesurvey_extra_form").find(".tab.selected").attr("method");
             
             activity.activity_trace_storage = true;         // Always enable trace storage for limesurvey activities
 		    activity.activity_can_be_restarted = false;     // LimeSurvey activities cannot be restarted
             
             switch(method) {
-                case 'byid':
-                    // console.log('[limesurveypainter] byid case');
+                case "byid":
+                    // console.log("[limesurveypainter] byid case");
                     activity.copysurvey = parseInt(form.surveyid);
                     break;
-                case 'byexisting':
-                    // console.log('[limesurveypainter] byexisting case');
+                case "byexisting":
+                    // console.log("[limesurveypainter] byexisting case");
                     activity.copysurvey = parseInt(form.existingid);
-                    activity.survey_language = $("#existing_survey_field").val();
+                    activity.survey_language = form.language;
                     break;
-                case 'byupload':
-                    // console.log('[limesurveypainter] byupload case');
-                    let fileInput = $("#lss_field").get(0);
+                case "byupload":
+                    // console.log("[limesurveypainter] byupload case");
+                    const fileInput = $("#lss_input").get(0);
                     if (fileInput && fileInput.files[0]) {
-                        console.log('[limesurveypainter] File selected for upload:', fileInput.files[0]);
+                        console.log("[limesurveypainter] File selected for upload:", fileInput.files[0]);
                         return new Promise((resolve, reject) => {
                             const reader = new FileReader();
                             reader.onload = function() {
-                                let raw = reader.result;
-                                raw = raw.substr(raw.indexOf(',') + 1);
-                                activity.rawsurvey = raw;
-                                console.log('[limesurveypainter] File loaded and encoded');
-                                resolve(activity);
+                                try {
+                                    let raw = reader.result;
+                                    raw = raw.substr(raw.indexOf(",") + 1);
+                                    activity.rawsurvey = raw;
+                                    console.log("[limesurveypainter] File loaded and encoded");
+                                    resolve(activity);
+                                }
+                                catch(parseError) {
+                                    reject(parseError);
+                                }
                             };
                             reader.readAsDataURL(fileInput.files[0]);
                         });
@@ -160,7 +179,7 @@
                     }
                     break;
                 default:
-                    console.log('[limesurveypainter] default/no_method case');
+                    console.log("[limesurveypainter] default/no_method case");
                     break;
             }
             
@@ -168,58 +187,75 @@
         }     
 
         submitCreateActivityForm(form, errorbox) {
-            let activityInfo = this.getActivityInfoFromForm(form);
+            const activityInfo = this.getActivityInfoFromForm(form);
 
 			// If the activity info returns a promise, wait for it to complete before submitting the info 
-            if (typeof activityInfo.then === 'function') {
-				activityInfo.then((activity) => {
-					activityInfo = activity;
-					createActivity(activityInfo, errorbox);
-				});
+            if (typeof activityInfo.then === "function") {
+				activityInfo
+                    .then((activity) => {
+                        activityInfo = activity;
+                        // Defined on the simlet_activities partial
+                        createActivity(activityInfo, errorbox);
+                    })
+                    .catch((error) => {
+                        Utils.toggleSubmit();
+                        errorbox.text(`<%- t('activities.limeSurvey_activity.error.invalid_file', { ns: 'activities' }) %> ${Utils.getErrorMessage(error)}` );
+                        return false;
+                    });
 			}
 			else {
+                // Defined on the simlet_activities partial
 				createActivity(activityInfo, errorbox);
 			}
         }
         
+        submitEditActivityForm(activityId, activityInfo, errorbox) {
+            // If the survey id is the same, delete the copysurvey property to avoid creating a new survey
+            if (activityInfo.copysurvey == prevActivityInfo.survey_id) {
+                delete activityInfo.copysurvey;
+            }
+            super.submitEditActivityForm(activityId, activityInfo, errorbox);
+        }
 
-        // Functionality 
+        // --- FUNCTIONALITY --- 
         
 
-        // Render
+    	// --- RENDER ---
         
-        // Basic activity card rendering
+        // --- BASIC ACTIVITY CARD RENDERING ---
         
-        async fillActivityCard(session, activity, card) {
+        async fillActivityCard(session, activity, card, allParticipantsIds) {
             // Add the type icon next to the activity name
-            card.find(".activityName").addClass("text-with-icon").addClass("icon-survey");
+            card.find(".activity-type").addClass("icon-survey");
             
             // Add the extra buttons to the 3-dot menu after the Tmon button
-            const extraKebab = $("#limesurvey_extra_kebab_template li").clone();
-            $(`#activity_${activity.activity_id} .kebab-dropdown .icon-url`).after(extraKebab);
+            const extraKebab = $("#limesurvey_extra_kebab_template").find("li").clone();
+            $(`#activity_${activity.activity_id}`).find(".kebab-dropdown").find(".icon-url").after(extraKebab);
 
             if (simlet.simlet_archived || simlet.current_user_permission == "READ") {
                 extraKebab.find(".icon-edit-survey").hide();
             }
             
-            const meta = $("#limesurvey_meta_template .limesurveyMeta").clone();
-            card.find(".activity-meta").append(meta);
+            const meta = $("#limesurvey_meta_template").clone();
+            meta.find(".survey-id").text(activity.survey_id);
+            meta.find(".survey-lang").text(activity.survey_language);
 
-            meta.find(".surveyId").text(activity.survey_id);
-            meta.find(".surveyLang").text(activity.survey_language);
+            card.find(".activity-info").append(meta.children());
 
-            super.fillActivityCard(session, activity, card);
+            super.fillActivityCard(session, activity, card, allParticipantsIds);
         }
 
         async paintActivitySessionStatusAndPermissions(session, card) {
             super.paintActivitySessionStatusAndPermissions(session, card);
 
             // By default, hide every button that can modify the activity info 
-		    card.find(".icon-edit-survey").hide();
-
-            // Only the users with permissions other than read can use the hidden buttons,
-            if (simlet.current_user_permission !== "READ") { 
-                card.find(".icon-edit-survey").show();
+		    card.find(".kebab").find(".icon-edit-survey").hide();
+		    card.find(".survey-id").css("pointer-events", "none");
+            
+            // The hidden buttons can only be used if the session isn't finished and the user has permissions other than read
+            if (simlet.current_user_permission !== "READ" && session.session_status != SESSION_FINISHED_STATUS) { 
+                card.find(".kebab").find(".icon-edit-survey").show();
+    		    card.find(".survey-id").css("pointer-events", "unset");
             }
         }
 
@@ -229,33 +265,23 @@
 	 * Fill the existing surveys select field and select one (+ its language)
 	 */
     const paintSurveysList = function(activity, autoSelectSurveyId) {
-        $("#existing_survey_field").empty();
-
         Simva.getSurveyList(function(error, result) {
-            // Add a default no surveys option
-            $("#existing_survey_field").append($("<option>", {
-                selected: true,
-                disabled: true,
-                hidden: true,
-                text: "<%- t('activities.limeSurvey_activity.existing.no_surveys.message', { ns : 'activities' }) %>",
-            }));
-
             if (error) {
-                console.error('Error fetching survey list:', error);
+                console.error("Error fetching survey list:", error);
                 return;
             }
             if (result.length == 0) {
                 return;
             }
 
-            // If there are any surveys, remove the default no surveys option and fill the dropdown
+            // If there are any surveys, remove the default option and fill the dropdown
             $("#existing_survey_field").empty();                
-            result.forEach((survey) => {
+            for (const survey of result) {
                 $("#existing_survey_field").append($("<option>", {
                     value: survey.sid,
                     text: `${survey.surveyls_title} - ${survey.sid}`,
                 }));
-            });
+            }
 
             // Select the first returned survey by default. If a survey has been selected by default, select it. 
             // Otherwise, if the activity has info about the associated survey, select it 
@@ -276,18 +302,19 @@
 	 */
     const loadSurveyLanguages = function(activity) {
         // Get the survey id from either the currently selected survey or from the activity info
-        let surveyId = activity == null ? $("#existing_survey_field").val() : activity.survey_id;
+        const surveyId = activity == null ? $("#existing_survey_field").val() : activity.survey_id;
         
-        $("#survey_language_field").empty();
         Simva.getSurveyLanguages(surveyId, function(error, result) {
             if (error) return;
-            
-            result.list.forEach((language) => {
-                $("#survey_language_field").append($("<option>", {
+
+            // If there are any languages, remove the default no option and fill the dropdown
+            $("#survey_language_field").empty();
+            for (const language of result.list) {
+                 $("#survey_language_field").append($("<option>", {
                     value: language,
                     text: language,
                 }));
-            });
+            }
             $("#survey_language_field").val(result.default);
 
             if (activity != null) {
@@ -303,45 +330,32 @@
     // fields required even if they're not being used, so they have to be manually set
 
     const openByIdTab = function() {
-        Utils.changeTab('limesurvey_id_tab_button', 'limesurvey_extra_form','limesurvey_byid');
+        Utils.changeTab("limesurvey_id_tab_button", "limesurvey_extra_form","limesurvey_byid");
         $("#survey_id_field").prop("required", true);
         $("#existing_survey_field").prop("required", false);
         $("#survey_language_field").prop("required", false);
-        $("#lss_field").prop("required", false);
+        $("#lss_input").prop("required", false);
     }
 
     const openByExistingTab = function() {
-        Utils.changeTab('limesurvey_existing_tab_button', 'limesurvey_extra_form','limesurvey_byexisting');
+        Utils.changeTab("limesurvey_existing_tab_button", "limesurvey_extra_form","limesurvey_byexisting");
         $("#survey_id_field").prop("required", false);
         $("#existing_survey_field").prop("required", true);
         $("#survey_language_field").prop("required", true);
-        $("#lss_field").prop("required", false);
+        $("#lss_input").prop("required", false);
     }
 
     const openImportTab = function() {
-        Utils.changeTab('limesurvey_upload_tab_button', 'limesurvey_extra_form','limesurvey_byupload');
+        Utils.changeTab("limesurvey_upload_tab_button", "limesurvey_extra_form","limesurvey_byupload");
         $("#survey_id_field").prop("required", false);
         $("#existing_survey_field").prop("required", false);
         $("#survey_language_field").prop("required", false);
-        $("#lss_field").prop("required", true);
+        $("#lss_input").prop("required", true);
     }
 
 
-    $(document).ready(function () {
-		$('#limesurvey_iframe .iframe_floating_close').on('click', function (e) {
-			Utils.hideIframeFloating("limesurvey_iframe");
-		});
-
-		$(document).on('keydown', function(e) {
-			if (e.key === 'Escape') {
-				Utils.hideIframeFloating("limesurvey_iframe");
-			}
-		});
-	});
-    
-
 	// Edit limesurvey by pressing either the survey id or the edit button 
-	$(document).on('click', ".activity-meta .limesurveyMeta a, .activityTopActions .icon-edit-survey", function(e) {
+	$(document).on("click", ".activity-info .survey-id, .activity-top .kebab .icon-edit-survey", function(e) {
 		openEditLimeSurvey($(this).closest(".activity").data());
 	});
 
@@ -349,8 +363,8 @@
 	 * Open a floating window with the limesurvey page to create a new activity
 	 */
 	const openNewLimeSurvey = function() {
-        Utils.hideIframeFloating("limesurvey_iframe");
-        Utils.toggleIframeInFloating(newLimeSurveyUrl, "limesurvey_iframe");
+        Utils.hideFloatingModal("limesurvey_iframe");
+        Utils.toggleFloatingModal(newLimeSurveyUrl, "limesurvey_iframe");
     }
 
 	/**
@@ -361,16 +375,10 @@
 		if (activity != null && activity.survey_id != null) {
 			Simva.setSurveyOwner(activity.survey_id, (error, result) => {
                 if (error) {
-                    $.toast({
-                        heading: "<%- t('activities.limeSurvey_activity.edit_survey.error_toast.heading', { ns : 'activities' }) %>",
-                        text: Utils.getErrorMessage(error),
-                        position: 'top-right',
-                        icon: 'error',
-                        stack: false
-                    });
+                    Utils.showToast("<%- t('activities.limeSurvey_activity.edit_survey.error_toast.heading', { ns: 'activities' }) %>", Utils.getErrorMessage(error), "error");
                     return;
                 }
-                Utils.toggleIframeInFloating(`${editLimeSurveyUrl.replace('{{surveyId}}', activity.survey_id)}`);
+                Utils.toggleFloatingModal(`${editLimeSurveyUrl.replace("{{surveyId}}", activity.survey_id)}`);
 			});
 		}
     }

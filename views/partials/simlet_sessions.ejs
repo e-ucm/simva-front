@@ -4,192 +4,209 @@
 
 <% 
 	const FILTERING_PAGINATION_ID = "sessions_filtering"
-	const SEARCH_BAR_PLACEHOLDER = t('sessions.search_bar.placeholder', { ns : 'sessions' }); 
-	let nestedPartialsResources = partialsResources;
+	const SEARCH_BAR_PLACEHOLDER = t('sessions.search_bar.placeholder', { ns: 'sessions' }); 
+	const nestedPartialsResources = partialsResources;
 %>
 <!-- Section where all sessions will be painted -->
 <div class="card">
-	<div class="top">
-		<div class="tooltipLine">
-			<h2><%= t('sessions.title', { ns : 'sessions' }) %></h2>
-			<div class="tooltip">
-				&#x1F6C8;
-				<span class="tooltiptext">
-					<%= t('about.session.description', { ns : 'about' }) %>
-				</span>
+	<div class="tooltip-line">
+		<h2><%= t('sessions.title', { ns: 'sessions' }) %></h2>
+		<div class="tooltip">
+			<div class="tooltip-text">
+				<%= t('about.session.description', { ns: 'about' }) %>
 			</div>
 		</div>
 	</div>
 
-	<%- include('filtering_pagination_commons', { id: FILTERING_PAGINATION_ID, partialsResources: nestedPartialsResources, searchBarPlaceholderText: SEARCH_BAR_PLACEHOLDER }) %>
+	<%- include("filtering_pagination_commons", { id: FILTERING_PAGINATION_ID, partialsResources: nestedPartialsResources, searchBarPlaceholderText: SEARCH_BAR_PLACEHOLDER }) %>
 
 	<!-- Container for all the session cards -->
-	<span id="no_sessions_msg"></span>
-	<div id="sessions" class="tests">
+	<p id="no_sessions_msg"></p>
+	<div id="sessions">
 		
 	</div>
 
-	<div id="sessions_loader" class="loader" style="margin-bottom: 20px;"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+	<div id="sessions_loader">
+		<div class="loader">
+			<div class="lds-roller">
+				<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+			</div>
+		</div>
+	</div>
 	
 </div>
 
 <!-- Template for each element of the sessions list -->
 <div id="session_template" style="display: none;">
-	<div class="test">
-		<div class="sessionTop" >
-			<h2 class="sessionTitle">-</h2>
-			<div class="tooltipLine">
-				<div class="tooltip">
-					&#x1F6C8;
-					<span class="tooltiptext">
-						<%= t('sessions.status.description', { ns : 'sessions' }) %>
-						<ul>
-							<li><%= t('sessions.status.active.description', { ns : 'sessions' }) %></li>
-							<li><%= t('sessions.status.paused.description', { ns : 'sessions' }) %></li>
-							<li><%= t('sessions.status.finished.description', { ns : 'sessions' }) %></li>
-						</ul>
-					</span>
+	<div class="card session">
+		<div class="card-top session-top">
+			<h2 class="session-title">-</h2>
+			<div class="card-top-options">
+				<div class="tooltip-line">
+					<div class="tooltip">
+						<div class="tooltip-text">
+							<%= t('sessions.status.description', { ns: 'sessions' }) %>
+							<ul>
+								<li><%= t('sessions.status.active.description', { ns: 'sessions' }) %></li>
+								<li><%= t('sessions.status.paused.description', { ns: 'sessions' }) %></li>
+								<li><%= t('sessions.status.finished.description', { ns: 'sessions' }) %></li>
+							</ul>
+						</div>
+					</div>
+					<span class="session-status">	</span>
 				</div>
-				<div class="sessionStatusLabel">	</div>
+				<span class="expand-button"></span>
+				<div class="kebab">
+					<ul class="kebab-dropdown" style="display: none;">
+						<li class="text-with-icon icon-edit"><%= t('sessions.kebab.edit.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-add"><%= t('sessions.kebab.add_activity.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-export"><%= t('sessions.kebab.export.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-activate"><%= t('sessions.kebab.activate.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-pause"><%= t('sessions.kebab.pause.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-finish"><%= t('sessions.kebab.finish.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-tester"><%= t('sessions.kebab.set_tester.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-reset-tester"><%= t('sessions.kebab.reset_tester.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-unset-tester"><%= t('sessions.kebab.unset_tester.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-show"><%= t('sessions.kebab.hide_inactive_participants.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-hide"><%= t('sessions.kebab.show_inactive_participants.title', { ns: 'sessions' }) %></li>
+						<li class="text-with-icon icon-delete"><%= t('sessions.kebab.delete.title', { ns: 'sessions' }) %></li>
+					</ul>
+				</div>
 			</div>
-			<div class="expandButton"></div>
-			<div class="kebab">
-				<ul class="kebab-dropdown">
-                    <li class="text-with-icon icon-edit"><%= t('sessions.kebab.edit.title', { ns : 'sessions' }) %></li>
-                    <li class="text-with-icon icon-add"><%= t('sessions.kebab.add_activity.title', { ns : 'sessions' }) %></li>
-                    <li class="text-with-icon icon-export"><%= t('sessions.kebab.export.title', { ns : 'sessions' }) %></li>
-                    <li class="text-with-icon icon-activate"><%= t('sessions.kebab.activate.title', { ns : 'sessions' }) %></li>
-                    <li class="text-with-icon icon-pause"><%= t('sessions.kebab.pause.title', { ns : 'sessions' }) %></li>
-                    <li class="text-with-icon icon-finish"><%= t('sessions.kebab.finish.title', { ns : 'sessions' }) %></li>
-					<li class="text-with-icon icon-tester"><%= t('sessions.kebab.set_tester.title', { ns : 'sessions' }) %></li>
-					<li class="text-with-icon icon-reset-tester"><%= t('sessions.kebab.reset_tester.title', { ns : 'sessions' }) %></li>
-					<li class="text-with-icon icon-untester"><%= t('sessions.kebab.unset_tester.title', { ns : 'sessions' }) %></li>
-					<li class="text-with-icon icon-show"><%= t('sessions.kebab.hide_inactive_participants.title', { ns : 'sessions' }) %></li>
-					<li class="text-with-icon icon-hide"><%= t('sessions.kebab.show_inactive_participants.title', { ns : 'sessions' }) %></li>
-                    <li class="text-with-icon icon-delete"><%= t('sessions.kebab.delete.title', { ns : 'sessions' }) %></li>
-                </ul>
-            </div>
         </div>
-        <div class="sessionDescription">	 </div>
-        <div class="sessionSummary">
-            <div class="sessionInfo">
-                <strong><%= t('info.created_at', { ns : 'commons' }) %>: </strong><span class="sessionCreateDate">-</span>
-                <br>
-                <strong><%= t('activities.title', { ns : 'activities' }) %>: </strong><span class="sessionActivities">-</span>  
-					&nbsp; 
-				<strong><%= t('participants.title', { ns : 'groups' }) %>: </strong><span class="sessionUsers">-</span>
+
+        <p class="card-description session-description">	 </p>
+
+        <div class="card-summary session-summary">
+            <div class="card-info session-info">
+               	<span><b><%= t('info.created_at', { ns: 'commons' }) %>: </b><span class="session-create-date">-</span></span>
+				<span><b><%= t('activities.title', { ns: 'activities' }) %>: </b><span class="session-activities">-</span> </span> 
+				<span><b><%= t('participants.title', { ns: 'groups' }) %>: </b><span class="session-participants">-</span></span>
             </div>
-            <div class="sessionProgress progress">
-                <div class="done">	</div>
+
+            <div class="progress-bar init">
+                <div class="progress-bar-completion done">	</div>
                 <span>
-                    <%= t('activities.table.completed.title', { ns : 'activities' }) %>: 
-                    <done class="completionPercentage">		</done>% [ <doneres class="completedUsers">		</doneres> / <total class="completedTotalUsers">		</total> ]
+                    <%= t('activities.table.completed.title', { ns: 'activities' }) %>: 
+					<span class="completed-percentage">-</span>% [ <span class="completed-users">-</span> / <span class="total-users">-</span> ]
                 </span>
-            </div>
-			<div>
-				<div class="text-with-icon icon-download sessionDownload" title="<%= t('sessions.download.description', { ns : 'sessions' }) %>" style="margin-bottom: 10px;">
-					<b><%= t('sessions.download.title', { ns : 'sessions' }) %></b>
-				</div>
-				<div class="text-with-icon icon-play sessionTestLauch" title="<%= t('scheduler.play_as_tester.description', { ns : 'sessions' }) %>" style="margin-top: 10px;">
-					<b><%= t('scheduler.title', { ns : 'SIMLETs' }) %></b>
-				</div>
+            </div> 
+			
+			<div class="card-buttons session-buttons">
+				<b class="text-with-icon icon-download session-download" title="<%= t('sessions.download.description', { ns: 'sessions' }) %>"><%= t('sessions.download.title', { ns: 'sessions' }) %></b>
+				<b class="text-with-icon icon-play session-test-launch" title="<%= t('scheduler.play_as_tester.description', { ns: 'sessions' }) %>"><%= t('scheduler.title', { ns: 'SIMLETs' }) %></b>
 			</div>
         </div>
-        <div class="sessionTags" style="margin-top: 8px;">	</div>
-		<div class="tooltipLine activitiesTitle" style="margin-bottom: 10px;">
-			<h3><%= t('activities.title', { ns : 'activities' }) %></h3>
+
+		<div class="card-tags">
+			<b><%= t('filters.tags.title', { ns: 'commons' }) %>: </b>
+			<div class="session-tags">	</div>
+		</div>
+
+		<div class="tooltip-line activities-title">
+			<h3><%= t('activities.title', { ns: 'activities' }) %></h3>
 			<div class="tooltip">
-				&#x1F6C8;
-				<span class="tooltiptext">
-					<p><%= t('about.activity.description', { ns : 'about' }) %></p>
-					<p><%= t('about.session_management.dashboard.description', { ns : 'about' }) %></p>
-				</span>
+				<div class="tooltip-text">
+					<p><%= t('about.activity.description', { ns: 'about' }) %></p>
+					<p><%= t('about.session_management.dashboard.description', { ns: 'about' }) %></p>
+				</div>
 			</div>
 		</div>
-        <div class="activities">
+
+        <div class="activities-container">
+			<p class="no-activities-msg" style="display: none;"><%- t('activities.no_activities.message', { ns: 'activities' }) %></p>
+			<div class="activities">
+
+			</div>
 		</div>
-		<div class="loader activities_loader" style="margin-bottom: 20px;"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+		
+		<div class="loader activities-loader">
+			<div class="loader">
+				<div class="lds-roller">
+					<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+				</div>
+			</div>
+		</div>
     </div>
 </div>
 
 <!-- Add/edit session menu -->
-<div id ="session_form_menu" class="new_element floating">
-	<div class="floater">
-		<div class="form" id="session_form">
-			<h1 id="session_form_title">	</h1>
-			<div class="tabs" id="add_session_tabs">
-				<span id="session_name_desc_tab_button" class="tab selected" onclick="Utils.changeTab(this, 'session_form','session_name_desc_tab')"><%= t('sessions.new.tab', { ns : 'sessions' }) %></span>
-				<span class="tab" onclick="Utils.changeTab(this, 'session_form','import_session_tab')"><%= t('sessions.import.tab', { ns : 'sessions' }) %></span>
-			</div>
-
-			<!-- Create/edit session -->
-			<div id="session_name_desc_tab" class="subform selected">
-				<form id="session_form">
-					<input hidden type="text" name="editingSessionId" id="edit_session_id">
-					<input hidden type="text" name="prevSessionName" id="prev_session_name">
-					<input hidden type="text" name="prevSessionDescription" id="prev_session_description">
-
-					<h3><%= t('forms.name.title', { ns : 'commons' }) %></h3>
-					<input class="session_form_name name_field" type="text" name="sessionName" id="session_name" placeholder="<%= t('sessions.name.placeholder', { ns : 'sessions' }) %>" required>
-
-					<h3 id="session_description_label"><%= t('forms.description.title', { ns : 'commons' }) %></h3>
-					<textarea class="description_field" type="text" name="sessionDescription" id="session_description" placeholder="<%= t('sessions.description.placeholder', { ns : 'sessions' }) %>"></textarea>
-					
-					<h3 id="session_status_title"><%= t('sessions.status.title', { ns : 'sessions' }) %></h3>
-					<select id="session_status_selector" name="sessionStatus">
-						<option value="active"><%= t('sessions.status.active.title', { ns : 'sessions' }) %></option>
-						<option value="inactive"><%= t('sessions.status.paused.title', { ns : 'sessions' }) %></option>
-					</select>
-					
-					<h3 style="margin-top:15px;"><%= t('filters.tags.title', { ns : 'commons' }) %></h3>
-					<div style="display: flex; gap: 10px; align-items: center;" >
-						<%- include('dropdowns/tags_multi_select_dropdown', { partialsResources: nestedPartialsResources }) %>
-						<button type="button" class="tagPlusButton" onclick="openTagForm()" title="<%= t('tags.create.title', { ns : 'sessions' }) %>">+</button>
-					</div>
-					<div id="session_tag_form" class="tagForm" style="display:none;">
-						<input hidden type="text" id="edit_tag_id">
-						<input hidden type="text" id="prev_tag_name">
-						<input hidden type="color" id="prev_tag_color">
-						
-						<input type="text" class="tag_name_field" id="tag_name_field" placeholder="<%= t('tags.name.placeholder', { ns : 'sessions' }) %>" style="flex: 1;">
-						<input type="color" id="tag_color_field" value="#3b82f6" style="width: 44px; padding: 0;">
-						<button type="button" id="tag_create_button" onclick="createAndSelectTag()"><%= t('tags.create.title', { ns : 'sessions' }) %></button>
-						<button type="button" id="tag_edit_button" onclick="editTag()"><%= t('tags.edit.title', { ns : 'sessions' }) %></button>
-						<button type="button" onclick="closeTagForm()"><%= t('tags.cancel.title', { ns : 'sessions' }) %></button>
-					</div>
-					<span class="error" id="session_tags_error"></span>
-
-					<!--
-					<div id="can_be_manually_activated" >
-						<h3><%= t('can_be_manually_activated', { ns : 'sessions' }) %></h3>
-						<input type="checkbox" name="can_be_manually_activated" checked>
-					</div>
-					-->
-					<br>
-					<input type="submit" id="session_submit" value="">
-				</form>
-			</div>
-
-			<!-- Import session -->
-			<div id="import_session_tab" class="subform" style="display: none;">
-				<form id="import_session_form">
-					<h3 class="session_form_name"><%= t('forms.name.title', { ns : 'commons' }) %></h3>
-					<input class="import_session_form_name name_field" type="text" name="sessionName" id="import_session_name" placeholder="<%= t('sessions.name.placeholder', { ns : 'sessions' }) %>" required>
-					<h3><%= t('sessions.import.input', { ns : 'sessions' }) %></h3>
-					<input type="file" name="jsonFile" accept=".json" required>
-					<input type="submit" id="import_session_submit" value="<%= t('sessions.import.submit', { ns : 'sessions' }) %>">
-				</form>
-			</div>
-
-			<span class="loader" style="display: none"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></span>
-			<span class="error" id="session_form_error"></span>
-		</div>
+<div class="form" id ="sessions_modal">
+	<h1 id="session_form_title">	</h1>
+	<div class="tabs" id="add_session_tabs">
+		<button class="tab selected" id="session_name_desc_tab_button" onclick="Utils.changeTab(this, 'sessions_modal','session_name_desc_tab')"><%= t('sessions.new.tab', { ns: 'sessions' }) %></button>
+		<button class="tab" onclick="Utils.changeTab(this, 'sessions_modal','import_session_tab')"><%= t('sessions.import.tab', { ns: 'sessions' }) %></button>
 	</div>
+
+	<!-- Create/edit session -->
+	<form class="subform selected" id="session_name_desc_tab">
+		<input type="text" id="edit_session_id" name="editingSessionId" hidden>
+		<input type="text" id="prev_session_name" name="prevSessionName" hidden>
+		<input type="text" id="prev_session_description" name="prevSessionDescription" hidden>
+
+		<h3><%= t('forms.name.title', { ns: 'commons' }) %></h3>
+		<input type="text" class="name-field" id="session_name" name="sessionName" placeholder="<%= t('sessions.name.placeholder', { ns: 'sessions' }) %>" required>
+
+		<h3><%= t('forms.description.title', { ns: 'commons' }) %></h3>
+		<textarea type="text" class="description-field" id="session_description" name="sessionDescription" placeholder="<%= t('sessions.description.placeholder', { ns: 'sessions' }) %>"></textarea>
+		
+		<div id="session_status_section">
+			<h3><%= t('sessions.status.title', { ns: 'sessions' }) %></h3>
+			<select name="sessionStatus">
+				<option value="active"><%= t('sessions.status.active.title', { ns: 'sessions' }) %></option>
+				<option value="inactive"><%= t('sessions.status.paused.title', { ns: 'sessions' }) %></option>
+			</select>
+		</div>
+		
+		<h3><%= t('filters.tags.title', { ns: 'commons' }) %></h3>
+		<div class="session-form-tags">
+			<%- include("dropdowns/tags_multi_select_dropdown", { partialsResources: nestedPartialsResources }) %>
+			<button type="button" class="add-tags-button" onclick="openTagForm()" title="<%= t('tags.create.title', { ns: 'sessions' }) %>"></button>
+		</div>
+		<div class="session-form-tags-form" id="session_tag_form" style="display:none;">
+			<input type="text" id="edit_tag_id" hidden>
+			<input type="text" id="prev_tag_name" hidden>
+			<input type="color" id="prev_tag_color" hidden>
+			
+			<input type="text" id="tag_name_field" placeholder="<%= t('tags.name.placeholder', { ns: 'sessions' }) %>">
+			<input type="color" id="tag_color_field" value="#3b82f6">
+			<div class="tags-form-buttons">
+				<button type="button" id="tag_create_button" onclick="createAndSelectTag()"><%= t('tags.create.title', { ns: 'sessions' }) %></button>
+				<button type="button" id="tag_edit_button" onclick="editTag()"><%= t('tags.edit.title', { ns: 'sessions' }) %></button>
+				<button type="button" onclick="closeTagForm()"><%= t('tags.cancel.title', { ns: 'sessions' }) %></button>
+			</div>
+		</div>
+		<span class="error" id="session_tags_error"></span>
+
+		<!--
+		<div id="can_be_manually_activated" >
+			<h3><%= t('can_be_manually_activated', { ns: 'sessions' }) %></h3>
+			<input type="checkbox" name="can_be_manually_activated" checked>
+		</div>
+		-->
+		<input type="submit" id="session_submit" value="">
+	</form>
+
+	<!-- Import session -->
+	<form class="subform" id="import_session_tab">
+		<h3><%= t('forms.name.title', { ns: 'commons' }) %></h3>
+		<input type="text" class="name-field" name="sessionName" placeholder="<%= t('sessions.name.placeholder', { ns: 'sessions' }) %>" required>
+		<h3><%= t('sessions.import.input', { ns: 'sessions' }) %></h3>
+		<input type="file" name="jsonFile" accept=".json" required>
+		<input type="submit" value="<%= t('sessions.import.submit', { ns: 'sessions' }) %>">
+	</form>
+
+	<span class="loader" style="display: none">
+		<div class="lds-roller">
+			<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+		</div>
+	</span>
+	<span class="error" id="session_form_error"></span>
 </div>
 
 <!-- Add session floating button -->
-<div class="floating_buttons">
-    <div unselectable="on" class="basic" onclick="openSessionForm()">
+<div class="floating-buttons">
+    <div class="floating-button floating-button_simlet" onclick="openSessionForm()">
 		<img src="../images/icons/study.png">
 		<span>+</span>
 	</div>
@@ -210,40 +227,40 @@
 	let downloadSessionId = null;
 	let currentUserTesterSessionId = null;
 	
-    // Menus
+    // --- MENUS --- 
 
     $(document).ready(function() {
 		
 		// When submitting the import session form
-		$(document).on('submit','#import_session_form', function(event) {
-			let form = Utils.getFormData($(this));
-			let errorbox = $('#session_form_error');
+		$(document).on("submit","#import_session_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#session_form_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 
 			// Only process the input if a file has been uploaded
-			const fileInput = $(this).find('input[name="jsonFile"]').get(0);
-			if(fileInput && fileInput.files[0]){
+			const fileInput = $(this).find("input[name='jsonFile']").get(0);
+			if (fileInput && fileInput.files[0]) {
 				const reader = new FileReader();
-				reader.onload = function(){
+				reader.onload = function() {
 					try {
 						let raw = reader.result;
 						// Always extract base64 payload from data URL
-						raw = raw.substr(raw.indexOf(',') + 1);
+						raw = raw.substr(raw.indexOf(",") + 1);
 						const newTest = raw;
 						Simva.importSession(simletId, {file: newTest, session_name: form.sessionName}, function(error, result) {
 							Utils.toggleSubmit();
 							if (error) {
-								errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+								errorbox.text(Utils.getErrorMessage(error));
 								return false;
 							}
-							Utils.toggleFormInFloating();
+							Utils.toggleFormInFloatingModal();
 							onCreateOrEditSession(result);
 						});
 					} catch (parseError) {
 						Utils.toggleSubmit();
-						console.error('Import error:', parseError);
-						errorbox.text("<%- t('sessions.import.error.invalid_file', { ns : 'sessions' }) %> " + (parseError.message ? (': ' + parseError.message) : ''));
+						console.error("Import error:", parseError);
+						errorbox.text(`<%- t('sessions.import.error.invalid_file', { ns: 'sessions' }) %>: ${Utils.getErrorMessage(parseError)}`);
 						return false;
 					}
 				};
@@ -252,7 +269,7 @@
 			// If no file has been uploaded (shouldn't happen unless the html gets altered since the file field has the required attribute)
 			else {
 				Utils.toggleSubmit();
-				errorbox.text("<%- t('forms.import.error.no_file', { ns : 'commons' }) %>");
+				errorbox.text("<%- t('forms.import.error.no_file', { ns: 'commons' }) %>");
 				return;
 			}
 
@@ -260,9 +277,9 @@
 		});
 
 		// When submitting the add/edit SIMLET form
-        $(document).on('submit','#session_form', function(event) {
-			let errorbox = $('#session_form_error');
-			let form = Utils.getFormData($(this));
+        $(document).on("submit","#session_name_desc_tab", function(event) {
+			const errorbox = $("#session_form_error");
+			const form = Utils.getFormData($(this));
 			errorbox.text("");
 			Utils.toggleSubmit();
 			
@@ -270,22 +287,22 @@
 
 			// Creating new session
 			if (form.editingSessionId == null || form.editingSessionId == "") {
-				Simva.addSessionToSimlet(simletId, { session_name: form.sessionName, session_description: form.sessionDescription, 
+				Simva.addSession(simletId, { session_name: form.sessionName, session_description: form.sessionDescription, 
 					session_can_be_manually_activated: true, session_status: form.sessionStatus }, function(error, result) 
 				{
 					if (error) {
 						Utils.toggleSubmit();
-						errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+						errorbox.text(Utils.getErrorMessage(error));
 						return false;
 					}
 					
 					const createSession = function(resultTags) {
 						Utils.toggleSubmit();
-						Utils.toggleFormInFloating();
+						Utils.toggleFormInFloatingModal();
 
 						// Since the sesion needs to be created before adding the tags, add them manually to the result info
 						if (resultTags != null) {
-							result.tags = resultTags;
+							result.tags = resultTags.flat();
 						}
 						onCreateOrEditSession(result);
 					}
@@ -297,10 +314,10 @@
 						syncSessionTags(simletId, result.session_id, [], selectedTagIds, function(syncError, resultTags) {
 							if (syncError) {
 								Utils.toggleSubmit();
-								errorbox.text(syncError.responseJSON ? syncError.responseJSON.message : syncError.message || syncError);
+								errorbox.text(Utils.getErrorMessage(syncError));
 								return false;
 							}
-							createSession(resultTags);	
+							createSession(resultTags);
 						});
 					
 					}
@@ -322,19 +339,19 @@
 
 				if (!nameChanged && !descriptionChanged && !tagsChanged) {
 					Utils.toggleSubmit();
-					errorbox.text("<%- t('forms.edit.error.no_changes', { ns : 'commons' }) %>");
+					errorbox.text("<%- t('forms.edit.error.no_changes', { ns: 'commons' }) %>");
 					return false;
 				}
 				
 				const updateSession = () => {
-					Simva.updateSession(simletId, Number(sessionId), { session_name : form.sessionName, session_description : form.sessionDescription }, function(error, result) {
+					Simva.updateSession(simletId, Number(sessionId), { session_name: form.sessionName, session_description: form.sessionDescription }, function(error, result) {
 						Utils.toggleSubmit();
 						if (error) {
-							errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+							errorbox.text(Utils.getErrorMessage(error));
 							return false;
 						}
 						onCreateOrEditSession(result);
-						Utils.toggleFormInFloating();
+						Utils.toggleFormInFloatingModal();
 					});
 				}
 
@@ -343,7 +360,7 @@
 					syncSessionTags(simletId, Number(sessionId), originalTagsIds, selectedTagIds, function(syncError) {
 						if (syncError) {
 							Utils.toggleSubmit();
-							errorbox.text(syncError.responseJSON ? syncError.responseJSON.message : syncError.message || syncError);
+							errorbox.text(Utils.getErrorMessage(syncError));
 							return false;
 						}
 						updateSession();
@@ -360,64 +377,64 @@
 
     const openSessionForm = function(sessionId) {
 		// Always open form in the create/edit common tab
-		Utils.changeTab($('#session_name_desc_tab_button'), 'session_form','session_name_desc_tab');
-
-		const session = getSessionFromId(sessionId);
+		Utils.changeTab($("#session_name_desc_tab_button"), "sessions_modal","session_name_desc_tab");
+		$("#sessions_modal").find("form").each(function() {
+			this.reset();
+		});
 		
 		// Open form always
-		Utils.toggleFormInFloating('session_form_menu');
+		Utils.toggleFormInFloatingModal("sessions_modal");
 
-		$('#session_form_error').text("");
-		$('#session_tags_error').text("");
+		$("#session_form_error").text("");
+		$("#session_tags_error").text("");
 		$("#session_selected_tags").empty();
 		
-		$('#edit_session_id').val(sessionId);
+		$("#edit_session_id").val(sessionId);
 
 		// Creating new session
 		if (sessionId == null) {
 			// Show the add new/import tabs
 			$("#add_session_tabs").show();
 
-			$("#session_form_title").text("<%- t('sessions.form.add.title', { ns : 'sessions' }) %>");
-			$("#session_status_title").show();
-			$("#session_status_selector").show();
-			$("#session_submit").val("<%- t('sessions.new.submit', { ns : 'sessions' }) %>");
+			$("#session_form_title").text("<%- t('sessions.form.add.title', { ns: 'sessions' }) %>");
+			$("#session_status_section").show();
+			$("#session_submit").val("<%- t('sessions.new.submit', { ns: 'sessions' }) %>");
 			$("#can_be_manually_activated").show();
 
-			$('#prev_session_name').val("");
-			$('#prev_session_description').val("");
+			$("#prev_session_name").val("");
+			$("#prev_session_description").val("");
 
-			$('#session_name').val("");
-			$('#session_description').val("");
+			$("#session_name").val("");
+			$("#session_description").val("");
 			
 			fillSessionFormTagsDropdown([]);
 		}
 		// Editing session
 		else {
+			const session = getSessionFromId(sessionId);
+
 			// Hide the add new/import tabs (only the name/description/tags tab is needed when editing session)
 			$("#add_session_tabs").hide();
 
-			$("#session_form_title").text("<%- t('sessions.form.edit.title', { ns : 'sessions' }) %>");
-			$("#session_status_title").hide();
-			$("#session_status_selector").hide();
-			$("#session_submit").val("<%- t('sessions.form.edit.submit', { ns : 'sessions' }) %>");
+			$("#session_form_title").text("<%- t('sessions.form.edit.title', { ns: 'sessions' }) %>");
+			$("#session_status_section").hide();
+			$("#session_submit").val("<%- t('sessions.form.edit.submit', { ns: 'sessions' }) %>");
 			$("#can_be_manually_activated").hide();
 
-			$('#prev_session_name').val(session.session_name);
-			$('#prev_session_description').val(session.session_description);
+			$("#prev_session_name").val(session.session_name);
+			$("#prev_session_description").val(session.session_description);
 
 			// Must manually trigger the input event when changing input values programatically to update the remaining count
-			$('#session_name').val(session.session_name);
-			$('#session_description').val(session.session_description);
+			$("#session_name").val(session.session_name);
+			$("#session_description").val(session.session_description);
 			
 			fillSessionFormTagsDropdown(session.tags);
 		}
 	}
-
 	
 	const openSessionDownloadForm = function(sessionId) {
-		Utils.toggleFormInFloating('download_data_menu');
-		Utils.changeTab(null, 'download_data_form','download_session_data');
+		Utils.toggleFormInFloatingModal("download_modal");
+		Utils.changeTab(null, "download_modal","download_session_data");
         
 		showSessionDownloadFormButtons(sessionId);
 		
@@ -425,16 +442,17 @@
 		const session = getSessionFromId(sessionId);
 
 		if (session != null) {
-			$("#downloadFormTitle").text(`<%- t('sessions.title.single', { ns : 'sessions' }) %>: ${session.session_name}`);
+			$("#download_form_title").text(`<%- t('sessions.title.single', { ns: 'sessions' }) %>: ${session.session_name}`);
 		}
 	}
 
 	const showSessionDownloadFormButtons = function(sessionId) {
 		$("#download_session_loader").hide();
-		$("#session_data_download").show();
-		$(".iframe_floating_close").prop("disabled", false);
+		$("#download_session_data").find("button").show();
+		$(".floating-modal-close").show();
+		$("#download_form_error").text("");
 		
-		// Show session download button based on participant status
+		// Show test data download button only if the current user is participant of the session
 		$("#session_test_data_download").hide();
 		if (isUserIdInSession(sessionId, currentUser.user_id)) {
 			$("#session_test_data_download").show();
@@ -443,28 +461,28 @@
 
 	const showSessionDownloadFormLoader = function() {
 		$("#download_session_loader").show();
-		$("#session_data_download").hide();
-		$("#session_test_data_download").hide();
-		$(".iframe_floating_close").prop("disabled", true);
+		$("#download_session_data").find("button").hide();
+		$(".floating-modal-close").hide();
 	}
 
     // Expand/hide session info
 	const toggleSession = function(sessionId) {
-		$(`#session_${sessionId} .sessionTop .expandButton`).toggleClass('collapsed');
-		$(`#session_${sessionId} .tooltipLine.activitiesTitle`).toggle();
-		$(`#session_${sessionId} .activities`).toggle();
+		const card = $(`#session_${sessionId}`);
+		card.find(".session-top").find(".expand-button").toggleClass("collapsed");
+		card.find(".activities-title").toggle();
+		card.find(".activities-container").toggle();
 	}
     
 	// Show/hide inactive participants in the activities tables
 	const toggleInactiveParticipants = function(sessionId) {
-		$(`#session_${sessionId} .activities`).toggleClass('hideInactiveParticipants');
-		$(`#session_${sessionId} .sessionTop .icon-show`).toggle();
-		$(`#session_${sessionId} .sessionTop .icon-hide`).toggle();
+		$(`#session_${sessionId}`).find(".activities").toggleClass("hide-inactive-participants");
+		$(`#session_${sessionId}`).find(".session-top").find(".icon-show").toggle();
+		$(`#session_${sessionId}`).find(".session-top").find(".icon-hide").toggle();
 	}
 
 	// Sync add session and import session name input 
-	$(document).on("input", $(`#session_form .${NAME_FIELD_CLASS}`), function(e) {
-		$(`#session_form .${NAME_FIELD_CLASS}`).each(function() {
+	$(document).on("input", $(`#sessions_modal .${NAME_FIELD_CLASS}`), function(e) {
+		$("#sessions_modal").find(`.${NAME_FIELD_CLASS}`).each(function() {
 			if (this != e.target && $(e.target).is("input:text") && $(e.target).is(`.${NAME_FIELD_CLASS}`)) {
 				$(this).val($(e.target).val());
 			} 
@@ -475,83 +493,83 @@
 	// Sessions buttons shared listeners using event delegation to ensure 
 	// the handler works even if element is added after the document ready event
 	
-	$(document).on('click', ".sessionTop .expandButton", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .expand-button", function(e) {
+		const data = $(this).closest(".session").data();
 		toggleSession(data[SESSION_DATA_ID_KEY]);
 	});
 	
-	$(document).on('click', ".sessionTop .icon-edit", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-edit", function(e) {
+		const data = $(this).closest(".session").data();
 		openSessionForm(data[SESSION_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".sessionTop .icon-add", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-add", function(e) {
+		const data = $(this).closest(".session").data();
 		openActivityForm(data[SESSION_DATA_ID_KEY], null);
 	});
 
-	$(document).on('click', ".sessionTop .icon-export", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-export", function(e) {
+		const data = $(this).closest(".session").data();
 		exportSession(data[SESSION_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".sessionTop .icon-activate", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-activate", function(e) {
+		const data = $(this).closest(".session").data();
 		changeSessionStatus(data[SESSION_DATA_ID_KEY], "active");
 	});
 	
-	$(document).on('click', ".sessionTop .icon-pause", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-pause", function(e) {
+		const data = $(this).closest(".session").data();
 		changeSessionStatus(data[SESSION_DATA_ID_KEY], "inactive");
 	});
 
-	$(document).on('click', ".sessionTop .icon-finish", function(e) {
-		const data = $(this).closest(".test").data();
-		const sessionName = data[SESSION_DATA_NAME_KEY] || '';
-		if (confirm(`<%- t('sessions.finish.confirm', { ns : 'sessions', session: '${sessionName}' }) %>`)) {
+	$(document).on("click", ".session-top .kebab .icon-finish", function(e) {
+		const data = $(this).closest(".session").data();
+		const sessionName = data[SESSION_DATA_NAME_KEY] || "";
+		if (confirm(`<%- t('sessions.finish.confirm', { ns: 'sessions', session: '${sessionName}' }) %>`)) {
 			changeSessionStatus(data[SESSION_DATA_ID_KEY], "terminated");
 		}
 	});
 
-	$(document).on('click', ".sessionTop .icon-delete", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-delete", function(e) {
+		const data = $(this).closest(".session").data();
 		deleteSession(data[SESSION_DATA_ID_KEY], data[SESSION_DATA_NAME_KEY]);
 	});
 
-	$(document).on('click', ".sessionTop .icon-tester", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-tester", function(e) {
+		const data = $(this).closest(".session").data();
 		console.log("setting tester for session id:", data[SESSION_DATA_ID_KEY]);
 		setTesterForSession(data[SESSION_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".sessionTop .icon-untester", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-unset-tester", function(e) {
+		const data = $(this).closest(".session").data();
 		unsetTesterForSession(data[SESSION_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".sessionTop .icon-reset-tester", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-reset-tester", function(e) {
+		const data = $(this).closest(".session").data();
 		resetTesterForSession(data[SESSION_DATA_ID_KEY]);
 	});
 	
-	$(document).on('click', ".sessionTop .icon-show, .sessionTop .icon-hide", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-top .kebab .icon-show, .session-top .kebab .icon-hide", function(e) {
+		const data = $(this).closest(".session").data();
 		toggleInactiveParticipants(data[SESSION_DATA_ID_KEY]);
 	});
 
 
-	$(document).on('click', ".sessionSummary .icon-download", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".session-summary .icon-download", function(e) {
+		const data = $(this).closest(".session").data();
 		openSessionDownloadForm(data[SESSION_DATA_ID_KEY]);
 	});
 	
-	$(document).on('click', ".sessionSummary .icon-play", function(e) {
-		const data = $(this).closest(".test").data();
-		Utils.toggleIframeInFloating(`/scheduler/${simlet.simlet_id}?testMode=true`)
+	$(document).on("click", ".session-summary .icon-play", function(e) {
+		const data = $(this).closest(".session").data();
+		Utils.toggleFloatingModal(`/scheduler/${simlet.simlet_id}?testMode=true`)
 	});
 	
 
-	// Functionality
+	// --- FUNCTIONALITY ---
 
 	/**
 	 * Check if a user is still allocated to the session: the users that aren't (they were moved
@@ -561,32 +579,32 @@
 	 * @param {number} userId - id of the user to check
 	 */
 	const isUserIdInSession = function(sessionId, userId) {
-		// If the user is a tester of any session, return if its sandbox group is allocated to the session
-		if (sandboxGroupsByOwnerId.has(userId)) {
-			const group = sandboxGroupsByOwnerId.get(userId);
-			return group.allocations != null && Object.values(group.allocations).includes(sessionId);
+		let groupId = null;
+
+		// If the user isn't a tester of any session, get the group id from its user id
+		if (!sandboxGroupsByOwnerId.has(Number(userId))) {
+			const user = getUserFromId(Number(userId));
+			if (user != null) {
+				groupId = user.group_id;
+			}
 		}
-		
-		// Otherwise, return if the participant belongs to the session
-		const participant = getUserFromId(userId);
-		return participant.session_id != null && participant.session_id == sessionId;
+		// Otherwise, do nothing, since getCurrentAllocation will check the sandbox group using the userId 
+
+		const allocation = getCurrentAllocation(groupId, Number(userId));
+		return allocation != null && sessionId != null && allocation == sessionId;
 	}
 
 	const isUsernameInSession = function(sessionId, username) {
-		return isUserIdInSession(sessionId, getUserFromUsername(username).user_id);
+		const user = getUserFromUsername(username);
+		if (user == null) return false;
+		return isUserIdInSession(sessionId, user.user_id);
 	}
 	
 	const deleteSession = function(sessionId, sessionName) {
-		if (confirm(`<%- t('sessions.delete.confirm', { ns : 'sessions', session : '${sessionName}', SIMLET : '${simlet.simlet_name}' }) %>`)) {
+		if (confirm(`<%- t('sessions.delete.confirm', { ns: 'sessions', session: '${sessionName}', SIMLET: '${simlet.simlet_name}' }) %>`)) {
 			Simva.deleteSession(simletId, sessionId, function(response) {
 				if (response.status !== 200) {
-					$.toast({
-						heading: `<%- t('sessions.delete.error_toast.heading', { ns : 'sessions', session : '${sessionName}', SIMLET : '${simlet.simlet_name}' }) %>`,
-						text: response.responseJSON ? response.responseJSON.message : response.message || response,
-						position: 'top-right',
-						icon: 'error',
-						stack: false
-					});
+					Utils.showToast(`<%- t('sessions.delete.error_toast.heading', { ns: 'sessions', session: '${sessionName}', SIMLET: '${simlet.simlet_name}' }) %>`, Utils.getErrorMessage("response"), "error");
 					return;
 				}
 				onDeleteSession(sessionId);
@@ -615,13 +633,7 @@
 	const exportSession = function(sessionId) {
 		Simva.exportSession(simletId, sessionId, function(error, result) {
 			if (error) {
-				$.toast({
-					heading: "<%- t('export.error_toast.heading', { ns : 'commons' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
+				Utils.showToast("<%- t('export.error_toast.heading', { ns: 'commons' }) %>", Utils.getErrorMessage(error), "error");
 				return;
 			}
 			
@@ -635,23 +647,17 @@
 		showSessionDownloadFormLoader(downloadSessionId);
 		
 		console.log("downloading data for session id:", downloadSessionId);
-		Simva.getSessionLRSData(simletId, null, downloadSessionId, function(error, result){
+		Simva.getSessionLRSData(simletId, null, downloadSessionId, function(error, result) {
 			showSessionDownloadFormButtons(downloadSessionId);
 
-			let errorMsg = "<%- t('sessions.download.data.error_toast.heading', { ns : 'sessions' }) %>"
-			if(error) {
-				$.toast({
-					heading: errorMsg,
-					text: error.responseJSON ? error.responseJSON.message : error.message,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
-				return;
+			const errorHeading = "<%- t('sessions.download.data.error_toast.heading', { ns: 'sessions' }) %>"
+			if (error) {
+				$("#download_form_error").text(`${errorHeading}: ${Utils.getErrorMessage(error)}`);
+				return false;
 			}
 			const content = result.data;
 			const filename = `${getSessionFilenamePrefix(getSessionFromId(downloadSessionId))}-data.ndjson`;
-			Utils.downloadContent(content, filename, errorMsg);
+			Utils.downloadContent(content, filename, errorHeading);
 		});
 	}
 
@@ -659,23 +665,17 @@
 		showSessionDownloadFormLoader();
 		
 		console.log("downloading test data for session id:", downloadSessionId);
-		Simva.getSessionTestLRSData(simletId, downloadSessionId, function(error, result){
+		Simva.getSessionTestLRSData(simletId, downloadSessionId, function(error, result) {
 			showSessionDownloadFormButtons(downloadSessionId);
 			
-			let errorMsg = "<%- t('sessions.download.test_data.error_toast.heading', { ns : 'sessions' }) %>"
+			const errorHeading = "<%- t('sessions.download.test_data.error_toast.heading', { ns: 'sessions' }) %>"
 			if (error) {
-				$.toast({
-					heading: errorMsg,
-					text: error.responseJSON ? error.responseJSON.message : error.message,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
-				return;
+				$("#download_form_error").text(`${errorHeading}: ${Utils.getErrorMessage(error)}`);
+				return false;
 			}
 			const content = result.data;
 			const filename = `${getSessionFilenamePrefix(getSessionFromId(downloadSessionId))}-test_data.ndjson`;
-			Utils.downloadContent(content, filename, errorMsg);
+			Utils.downloadContent(content, filename, errorHeading);
 		});
 	}
 
@@ -685,22 +685,11 @@
 	const setTesterForSession = function (sessionId) {
         Simva.setTesterForSession(simletId, sessionId, function(error, result) {
             if (error) {
-				$.toast({
-					heading: "<%- t('sessions.set_tester.error_toast.heading', { ns : 'sessions' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
+				Utils.showToast("<%- t('sessions.set_tester.error_toast.heading', { ns: 'sessions' }) %>", Utils.getErrorMessage(error), "error");
 				return;
             }
 
-			$.toast({
-				heading: "<%- t('sessions.set_tester.toast.heading', { ns : 'sessions' }) %>",
-				position: 'top-right',
-				icon: 'success',
-				stack: false
-			});
+			Utils.showToast("<%- t('sessions.set_tester.toast.heading', { ns: 'sessions' }) %>", "", "success");
 			onSessionUsersChange(sessionId);
         });
     }
@@ -711,22 +700,11 @@
 	const unsetTesterForSession = function(sessionId) {
 		Simva.unsetTesterForSession(simletId, sessionId, function(error, result) {
 			if (error) {
-				$.toast({
-					heading: "<%- t('sessions.unset_tester.error_toast.heading', { ns : 'sessions' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
+				Utils.showToast("<%- t('sessions.unset_tester.error_toast.heading', { ns: 'sessions' }) %>", Utils.getErrorMessage(error), "error");
 				return;
             }
 
-			$.toast({
-				heading: "<%- t('sessions.unset_tester.toast.heading', { ns : 'sessions' }) %>",
-				position: 'top-right',
-				icon: 'success',
-				stack: false
-			});
+			Utils.showToast("<%- t('sessions.unset_tester.toast.heading', { ns: 'sessions' }) %>", "", "success");
 			onSessionUsersChange(sessionId);
 		});
 	}
@@ -737,30 +715,35 @@
 	const resetTesterForSession = function(sessionId) {
 		Simva.resetTesterForSession(simletId, sessionId, function(error, result) {
 			if (error) {
-				$.toast({
-					heading: "<%- t('sessions.reset_tester.error_toast.heading', { ns : 'sessions' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
+				Utils.showToast("<%- t('sessions.reset_tester.error_toast.heading', { ns: 'sessions' }) %>", Utils.getErrorMessage(error), "error");
 				return;
             }
 
-			$.toast({
-				heading: "<%- t('sessions.reset_tester.toast.heading', { ns : 'sessions' }) %>",
-				position: 'top-right',
-				icon: 'success',
-				stack: false
-			});
+			Utils.showToast("<%- t('sessions.reset_tester.toast.heading', { ns: 'sessions' }) %>", "", "success");
+
+			// Reset the activity info for the current user on all the session activities
+			for (const activity of getSessionFromId(sessionId).completeActivities) {
+				const painter = getActivityPainterByType(activity.activity_type);
+				if (painter != null) {
+					const eventData = { 
+						session_id: sessionId,
+						activity_id: activity.activity_id, 
+						participant_id: currentUser.user_id, 
+						username: currentUser.username
+					};
+					// Reset activity completion first so it can be uncounted from the total progress, then reset the progress 
+					painter.updateActivityCompletion(activity.activity_id, eventData, false);
+					painter.updateActivityProgress(activity.activity_id, eventData, NaN);
+				}
+			}
 		});
 	}
 
 
-    // Render + filtering + pagination
+    // --- RENDER + FILTERING + PAGINATION ---
 
 	const SESSIONS_SHOW_AT_ONCE = 4;
-	let sessionsFilteringPagination = $("#<%= FILTERING_PAGINATION_ID %>").data()[FILTERS_PAGINATION_DATA_KEY];
+	const sessionsFilteringPagination = $("#<%= FILTERING_PAGINATION_ID %>").data()[FILTERS_PAGINATION_DATA_KEY];
 
 	$(document).ready(function() {
 		// Set properties of filtering_pagination_commons partial
@@ -778,12 +761,11 @@
 	 * (called by updateSearch in filtering_pagination_commons)
 	 */
 	const onSessionSearch = function() {
-		$('#sessions').empty();
+		$("#sessions").empty();
 
-		// Recalculate the total count of matching results
+		// Recalculate the total count of matching results and number of pages
 		Simva.getSimletSessionsCount(simletId, sessionsFilteringPagination.searchParams, function(error, result) {
 			if (!error) {
-				// Update the total results and recalculate the number of pages (but don't perform the search again)
 				sessionsFilteringPagination.totalResults = result.count;
 				sessionsFilteringPagination.updateSearchOptions();
 				loadSessionBatch();
@@ -798,7 +780,7 @@
 	const loadSessionBatch = function() {
 		$("#sessions_loader").show();
 		
-		Simva.getSimletSessions(simletId, sessionsFilteringPagination.searchParams, function(error, result){
+		Simva.getSimletSessions(simletId, sessionsFilteringPagination.searchParams, function(error, result) {
 			if (!error) {
 				paintSessionBatch(result);
 				$("#sessions_loader").hide();
@@ -816,7 +798,7 @@
 	 * @param {Array} batch - Array of objects containing the sessions info
 	 */
 	const paintSessionBatch = function(batch) {
-		batch.forEach((session) => {
+		for (let session of batch) {
 			// Provisionally store the incomplete info (which will be replaced later)  
 			completeSessionsById.set(session.session_id, session);
 			sessionsById.set(session.session_id, session);
@@ -826,9 +808,8 @@
 
 			// If the session card is not already painted, add it synchronously to ensure it appears in order
 			if (card.length == 0) {
-				card = $("#session_template .test").clone();
-				$('#sessions').append(card);
-				card.find(".kebab-dropdown").hide();
+				card = $("#session_template").find(".session").clone();
+				$("#sessions").append(card);
 				card.find(".icon-show").hide();
 
 				card.data(SESSION_DATA_ID_KEY, session.session_id);
@@ -840,28 +821,32 @@
 			
 			paintSessionStatusAndPermissions(session, card);
 
+			// Since the activities info gets fetched with the session, the activities 
+			// need to show the loader before the session info starts getting fetched
+			card.find(".activities").empty();
+			card.find(".activities-loader").show();
+
 			// Then, update and fill the card info asynchronously since the order of execution doesn't matter once it's been added
-			Simva.getSimletSessionComplete(simletId, session.session_id, (error, result) => {
+			Simva.getSessionComplete(simletId, session.session_id, (error, result) => {
 				if (error) return;
 
 				session = result;
 				completeSessionsById.set(session.session_id, session);
 				// Store the complete activities info
-				session.completeActivities.forEach((activity) => {
+				for (const activity of session.completeActivities) {
 					completeActivitiesById.set(activity.activity_id, activity);
-				})
+				}
 				
 				fillSessionCard(session, card);
 			});
-		
-		});
+		}
 
 		paintNoSessionsMessage();
 		
 		// Automatically expand the first session card
 		if (batch.length > 0 && $("#sessions").length > 0) {
 			const firstSessionCard = $("#sessions").children().first();
-			if (firstSessionCard.find(".expandButton").hasClass("collapsed")) {
+			if (firstSessionCard.find(".expand-button").hasClass("collapsed")) {
 				toggleSession(firstSessionCard.data()[SESSION_DATA_ID_KEY]);
 			}
 		}
@@ -873,53 +858,61 @@
 	 * @param {object} session - object containing the session info
 	 */
 	const paintSessionStatusAndPermissions = async function(session, card) {
+		const kebabButton = card.find(".kebab");
+		const kebabDropdown = kebabButton.find(".kebab-dropdown");
+
+		const anchorName = `--kebab-button-session-${session.session_id}`;
+		kebabButton.css("anchor-name", anchorName);
+		kebabDropdown.css("position-anchor", anchorName);
+		
 		// By default, hide every button that can modify the session info 
-		card.find(".icon-edit").hide();
-		card.find(".icon-add").hide();
-		card.find(".icon-activate").hide();
-		card.find(".icon-pause").hide();
-		card.find(".icon-finish").hide();
-		card.find(".icon-tester").hide();
-		card.find(".icon-reset-tester").hide();
-		card.find(".icon-untester").hide();
-		card.find(".icon-delete").hide();
-		card.find(".sessionTestLauch").hide();
+		kebabDropdown.find(".icon-edit").hide();
+		kebabDropdown.find(".icon-add").hide();
+		kebabDropdown.find(".icon-activate").hide();
+		kebabDropdown.find(".icon-pause").hide();
+		kebabDropdown.find(".icon-finish").hide();
+		kebabDropdown.find(".icon-tester").hide();
+		kebabDropdown.find(".icon-reset-tester").hide();
+		kebabDropdown.find(".icon-unset-tester").hide();
+		kebabDropdown.find(".icon-delete").hide();
+		card.find(".session-test-launch").hide();
 		
 		const isTester = isUserIdInSession(session.session_id, currentUser.user_id);
 		currentUserTesterSessionId = isTester ? session.session_id : null;
 
 		// If the current user is set as tester of the session, show the play button regardless of permissions
 		if (isTester) {
-			card.find(".sessionTestLauch").show();
+			card.find(".session-test-launch").show();
 		}
 
-		let statusClass = session.session_status;
+		const statusClass = session.session_status;
 		let statusLabelText = "";
 
 		// Determine the status label text (can't be done via string interpolation because the
 		// i18n instance processes text before js runs, so passing '${statusClass}.title' as 
 		// the translation key does nothing)
 		if (statusClass === SESSION_ACTIVE_STATUS) {
-			statusLabelText = `<%- t('sessions.status.active.title', { ns : 'sessions' }) %>`;
+			statusLabelText = "<%- t('sessions.status.active.title', { ns: 'sessions' }) %>";
 		} 
 		else if (statusClass == SESSION_PAUSED_STATUS) {
-			statusLabelText = `<%- t('sessions.status.paused.title', { ns : 'sessions' }) %>`;
+			statusLabelText = "<%- t('sessions.status.paused.title', { ns: 'sessions' }) %>";
 		}
 		else if (statusClass == SESSION_FINISHED_STATUS) {
-			statusLabelText = `<%- t('sessions.status.finished.title', { ns : 'sessions' }) %>`;
+			statusLabelText = "<%- t('sessions.status.finished.title', { ns: 'sessions' }) %>";
 
 			// Hide the play button regardless of permissions
-			card.find(".sessionTestLauch").hide();
+			card.find(".session-test-launch").hide();
 		}
 		
-		card.find(".sessionStatusLabel").removeClass(`${SESSION_ACTIVE_STATUS} ${SESSION_PAUSED_STATUS} ${SESSION_FINISHED_STATUS}`);
-		card.find(".sessionStatusLabel").addClass(statusClass);
-		card.find(".sessionStatusLabel").text(statusLabelText);
+		card.find(".session-status").removeClass(`${SESSION_ACTIVE_STATUS} ${SESSION_PAUSED_STATUS} ${SESSION_FINISHED_STATUS}`);
+		card.find(".session-status").addClass(statusClass);
+		card.find(".session-status").text(statusLabelText);
 
 		// Only the users with permissions other than read can use the hidden buttons,
 		if (simlet.current_user_permission !== "READ") { 
 			card.find(".icon-edit").show();
 			card.find(".icon-add").show();
+			
 			// Only show the delete button if the SIMLET is active
 			if (!simlet.simlet_archived) {
 				card.find(".icon-delete").show();
@@ -929,12 +922,12 @@
 			if (isTester) {
 				card.find(".icon-tester").hide();
 				card.find(".icon-reset-tester").show();
-				card.find(".icon-untester").show();
+				card.find(".icon-unset-tester").show();
 			}
 			else {
 				card.find(".icon-tester").show();
 				card.find(".icon-reset-tester").hide();
-				card.find(".icon-untester").hide();
+				card.find(".icon-unset-tester").hide();
 			}
 
 			// When the session is active, show pause and finalize
@@ -954,7 +947,7 @@
 				card.find(".icon-add").hide();
 				card.find(".icon-tester").hide();
 				card.find(".icon-reset-tester").hide();
-				card.find(".icon-untester").hide();
+				card.find(".icon-unset-tester").hide();
 			}
 		}
 	}
@@ -965,16 +958,16 @@
 	 * @param {object} card - jquery object reference of the card element
 	 */
 	const fillSessionCard = async function(session, card) {
-		card.find(".sessionTitle").text(session.session_name);
-		card.find(".sessionDescription").text(session.session_description);
-		card.find(".sessionCreateDate").text(getFormattedDate(session.createdAt, currentlanguageCode));
+		card.find(".session-title").text(session.session_name);
+		card.find(".session-description").text(session.session_description);
+		card.find(".session-create-date").text(getFormattedDate(session.createdAt, currentlanguageCode));
 		
 		const activities = session.completeActivities;
-		card.find(".sessionActivities").text(activities.length);
+		card.find(".session-activities").text(activities.length);
 
 		const participants = session.completeParticipants;
 		let userCount = participants.length;
-		card.find(".sessionUsers").text(userCount);
+		card.find(".session-participants").text(userCount);
 
 		// If the session has any activities and the last activity is not null, iterate 
 		// over its data.completion property and get how many users have completed it.
@@ -983,7 +976,7 @@
 		let completeUserCount = 0;
 		if (activities.length > 0 && activities[activities.length - 1] != null) {
 			for (const [userId, completed] of Object.entries(activities[activities.length - 1].data.completion)) {
-				if (completed && isUserIdInSession(session, userId)) {
+				if (completed && isUserIdInSession(session.session_id, Number(userId))) {
 					completeUserCount++;
 				}
 			}
@@ -996,13 +989,13 @@
 		}
 		lastActivityCompletion = lastActivityCompletion.toFixed(2);
 
-		card.find(".sessionSummary .done").css('width', `${lastActivityCompletion}%`);
-		card.find(".sessionSummary .completionPercentage").text(lastActivityCompletion);
-		card.find(".sessionSummary .completedUsers").text(completeUserCount);
-		card.find(".sessionSummary .completedTotalUsers").text(userCount);
+		card.find(".session-summary").find(".progress-bar-completion").css("width", `${lastActivityCompletion}%`);
+		card.find(".session-summary").find(".completed-percentage").text(lastActivityCompletion);
+		card.find(".session-summary").find(".completed-users").text(completeUserCount);
+		card.find(".session-summary").find(".total-users").text(userCount);
 
-		card.find(".sessionTags").empty();
-		card.find(".sessionTags").append(createTagsList(session.tags));
+		card.find(".session-tags").empty();
+		card.find(".session-tags").append(createTagsList(session.tags));
 
 		// Paint all the activities in this session (defined at simlet_activities)
 		paintSessionActivities(session, activities, card);
@@ -1012,108 +1005,57 @@
 	 * Update the no sessions message depending on the search result
 	 */
 	const paintNoSessionsMessage = async function() {
+		$("#no_sessions_msg").show();
+		$("#sessions").hide();
+		
 		// No results
 		if (sessionsFilteringPagination.totalResults == 0) {
 			// No sessions
 			if (simlet.sessions.length == 0) {
-				$('#no_sessions_msg').text("<%- t('sessions.no_sessions.message', { ns : 'sessions' }) %>");
+				$("#no_sessions_msg").text("<%- t('sessions.no_sessions.message', { ns: 'sessions' }) %>");
 			}
 			// There are sessions, but none of them matched the search parameters
 			else {
-				$('#no_sessions_msg').text("<%- t('filters.search.no_matches.message', { ns : 'commons' }) %>");
+				$("#no_sessions_msg").text("<%- t('filters.search.no_matches.message', { ns: 'commons' }) %>");
 			}
 		}
 		else {
-			$('#no_sessions_msg').text("");
+			$("#no_sessions_msg").hide();
+			$("#sessions").show();
 		}
 	}
 	
 	
-	// Functions to call to avoid reloading the whole view when updating info of any session 
+	// --- FUNCTIONS TO CALL TO AVOID RELOADING THE WHOLE VIEW WHEN UPDATING INFO OF ANY SESSION ---
 
 	const onCreateOrEditSession = function(newSessionInfo) {
-		updateAssignedTags();
-
 		const prevInfo = getSessionFromId(newSessionInfo.session_id);
 
 		// Update the basic SIMLET info without repainting everything to get the new session and tags
 		updateSimletInfo(false, () => {
-			// Paint/repaint the session card (which also updates the sessionsById and completeSessionsById)
-			paintSessionBatch([newSessionInfo]);
-
-			// If the session is new, update the searching parameters
-			if (prevInfo == null) {
-				sessionsFilteringPagination.totalResults++;
-				sessionsFilteringPagination.updateSearchOptions();
-			}
-
-			// If the session is new or its name changed, update it in the allocators dropdowns
+			// If the session is new or its name changed, update the allocators dropdowns
 			if (prevInfo == null || prevInfo.session_name != newSessionInfo.session_name) {
 				allocatorsOnSessionsChanged(newSessionInfo.session_id);
 			}
 
-			// Determine the sort order callback
-			let sortOrder = (a, b) => a.session_id - b.session_id;
-			// From lower to higher
-			if (sessionsFilteringPagination.searchParams.order.toLowerCase() == "asc") {
-				if (sessionsFilteringPagination.searchParams.orderBy.toLowerCase() == "id") {
-					sortOrder = (a, b) => a.session_id - b.session_id;
-				}
-				else if (sessionsFilteringPagination.searchParams.orderBy.toLowerCase() == "name") {
-					sortOrder = (a, b) => a.session_name.localeCompare(b.session_name);
-				}
-				else if (sessionsFilteringPagination.searchParams.orderBy.toLowerCase() == "createdAt") {
-					sortOrder = (a, b) => a.createdAt - b.createdAt;
-				}
-				else if (sessionsFilteringPagination.searchParams.orderBy.toLowerCase() == "updatedAt") {
-					sortOrder = (a, b) => a.updatedAt - b.updatedAt;
-				} 
-			}
-			// From higher to lower
-			else {
-				if (sessionsFilteringPagination.searchParams.orderBy.toLowerCase() == "id") {
-					sortOrder = (a, b) => b.session_id - a.session_id;
-				}
-				else if (sessionsFilteringPagination.searchParams.orderBy.toLowerCase() == "name") {
-					sortOrder = (a, b) => b.session_name.localeCompare(a.session_name);
-				}
-				else if (sessionsFilteringPagination.searchParams.orderBy.toLowerCase() == "createdAt") {
-					sortOrder = (a, b) => b.createdAt - a.createdAt;
-				}
-				else if (sessionsFilteringPagination.searchParams.orderBy.toLowerCase() == "updatedAt") {
-					sortOrder = (a, b) => b.updatedAt - a.updatedAt;
-				} 
-			}
+			// Recalculate the total count of matching results and number of pages
+			Simva.getSimletSessionsCount(simletId, sessionsFilteringPagination.searchParams, function(error, result) {
+				if (!error) {
+					sessionsFilteringPagination.totalResults = result.count;
+					sessionsFilteringPagination.updateSearchOptions();
 
-			// Sort sessionsById and get an array of only the sorted ids
-			const sorted = Array.from(sessionsById.values()).sort(sortOrder);
-			const sortedIds = sorted.map(obj => obj.session_id);
-
-			// Determine what position will take the new card 
-			const cardPosition = sortedIds.indexOf(newSessionInfo.session_id);
-			const currentMaxVisible = sessionsFilteringPagination.searchParams.limit;
-
-			// If the card should be visible after being added/edited
-			if (cardPosition < currentMaxVisible) {
-				// If all the cards that should be visible are painted, remove the last one
-				if ($("#sessions").children().length == currentMaxVisible) {
-					$("#sessions").children().last().remove();
+					// Refetch all the results of the already fetched pages to check for changes
+					const refetchParams = { ...sessionsFilteringPagination.searchParams };
+					refetchParams.skip = 0;
+					refetchParams.limit = sessionsFilteringPagination.searchParams.limit * sessionsFilteringPagination.currentPage;
+					Simva.getSimletSessions(simletId, sessionsFilteringPagination.searchParams, function(error, result) {
+						if (!error) {
+							// Declared on the simlet_commons partial
+							afterElementCreationOrEdition(result, newSessionInfo, "session_id", "session", paintSessionBatch, "sessions", refetchParams);
+						}
+					});
 				}
-
-				// If the new card should take the first place, move it before the first card of the list
-				if (cardPosition == 0) {
-					$("#sessions").children().first().before($(`#session_${newSessionInfo.session_id}`));
-				}
-				// Otherwise, move it after the card that goes before 
-				else if (cardPosition < currentMaxVisible) {
-					const prevId = sortedIds[cardPosition - 1];
-					$(`#session_${prevId}`).after($(`#session_${newSessionInfo.session_id}`));
-				}
-			}
-			// Otherwise, remove it 
-			else {
-				$(`#session_${newSessionInfo.session_id}`).remove();
-			}
+			});
 		});
 	}
 
@@ -1121,37 +1063,30 @@
 		// Delete the session from the stored sessions
 		if (sessionsById.delete(sessionId)) {
 			completeSessionsById.delete(sessionId);
-
-			// Update the pagination parameters
-			sessionsFilteringPagination.totalResults--;
-			sessionsFilteringPagination.updateSearchOptions();
-
+			
 			updateSimletInfo(false, () => {
-				// If the session card was painted, remove it and potentially paint the one that will take the free space or the no sessions message
-				const card = $(`#session_${sessionId}`);
-				if (card.length > 0) {
-					card.remove();
+				// Declared on the simlet_commons partial
+				afterElementDeletion(sessionsFilteringPagination, "session", sessionId, "sessions", () => {
+					return new Promise((resolve) => {
+						Simva.getSimletSessions(simletId, sessionsFilteringPagination.searchParams, function(error, result) {
+							if (!error) resolve(result);
+						});
+					});
+				}, "session_id", paintSessionBatch, paintNoSessionsMessage);
 
-					const currentMaxVisible = sessionsFilteringPagination.searchParams.limit;
-
-					// If there could be more cards painted after removing the session AND there are at least enough total results to fill the maximum, 
-					// load a new batch of sessions (the page will be the same as the current one, but the already painted sessions will be omitted and 
-					// only the new ones will be added to the page)
-					if ($("#sessions").find(".test").length < currentMaxVisible && sessionsFilteringPagination.totalResults >= currentMaxVisible) {
-						loadSessionBatch();
-					}
-					// Otherwise, the already existing cards will just move to take the removed one position
-
-					paintNoSessionsMessage();
-				}
 				
 				// Update the allocators to remove the session from the dropdowns
 				allocatorsOnSessionsChanged(sessionId);
+				paintCoordinators();
 			});
 		}
 	}
 
-	const updateEntireSession = function(sessionId) {
+	const onEditSessionActivities = function(sessionId) {
+		const card = $(`#session_${sessionId}`);
+		card.find(".activities").empty();
+		card.find(".activities-loader").show();
+		
 		// Repaint the entire session if it exists
 		const session = getSessionFromId(sessionId); 
 		if (session != null) {
@@ -1159,12 +1094,25 @@
 		}
 	}
 
-	const onEditSessionActivities = function(sessionId) {
-		const card = $(`#session_${sessionId}`);
-		card.find(".activities").empty();
-		card.find(".activities_loader").show();
-		
-		updateEntireSession(sessionId);
+	// Update the session completion bar when receiving any updates from the activities completion
+	const onUpdateSessionActivityCompletion = function(activityId, newCompletedCount) {
+		const activity = getActivityFromId(activityId);
+		if (activity == null) return;
+
+		const session = getSessionFromId(activity.session_id);
+		if (session == null) return;
+
+		// Only update the bar if the updated activity is the last activity of the session
+		const activities = session.completeActivities;
+		if (activities.length > 0 && activities[activities.length - 1].activity_id == activityId) {
+			const card = $(`#session_${session.session_id}`);
+			let lastActivityCompletion = newCompletedCount / parseInt(card.find(".session-summary").find(".progress-bar").find(".total-users").text()) * 100;
+			lastActivityCompletion = lastActivityCompletion.toFixed(2);
+			
+			card.find(".session-summary").find(".progress-bar-completion").css("width", `${lastActivityCompletion}%`);
+			card.find(".session-summary").find(".completed-percentage").text(lastActivityCompletion);
+			card.find(".session-summary").find(".completed-users").text(newCompletedCount);
+		}
 	}
 	
 	const onSessionUsersChange = function(sessionId) {
@@ -1176,25 +1124,32 @@
 
 <!-- TAGS -->
 <div id="tags_buttons_template" style="display: none;">
-	<div class="tagsButtons">
-		<img src="/images/icons/pencil.png" class="editTagButton" title="<%= t('tags.edit.title', { ns : 'sessions' }) %>">
-		<img src="/images/icons/trash-bin.png" class="deleteTagButton" title="<%= t('tags.delete.title', { ns : 'sessions' }) %>">
+	<div class="tags-options-buttons">
+		<span class="text-with-icon icon-edit" title="<%= t('tags.edit.title', { ns: 'sessions' }) %>"></span>
+		<span class="text-with-icon icon-delete" title="<%= t('tags.delete.title', { ns: 'sessions' }) %>"></span>
 	</div>
 </div>
 
 <script type="text/javascript">
 
+	// Update the tags list of the filters to only show the tags assigned to
+	// this SIMLET sessions instead of showing the tags assigned to all SIMLETs
+	const updateFiltersTags = function() {
+		// Declared on the filters_pagination_commons partial
+		filteringPaginationTagsMultiSelectInstance.updateTotalOptions(Array.from(simlet.tags.map(tag => tag.tag_id)));
+	}
+
 	class SessionFormTagsMultiSelectDropdown extends TagsMultiSelectDropdown {
 		constructor($rootElem) {
 			super($rootElem);
 
-			this.$noOptionsMessage.text("<%- t('tags.search.no_tags.message', { ns : 'sessions' }) %>");
-			this.$allMatchingMessage.text("<%- t('tags.search.all_matches', { ns : 'sessions' }) %>");
+			this.$noOptionsMessage.text("<%- t('tags.search.no_tags.message', { ns: 'sessions' }) %>");
+			this.$allMatchingMessage.text("<%- t('tags.search.all_matches', { ns: 'sessions' }) %>");
 		}
 		
 		createOption(tagId) {
 			const listOption = super.createOption(tagId);
-			listOption.append($("#tags_buttons_template div").clone());
+			listOption.append($("#tags_buttons_template").find("div").clone());
 			return listOption;
 		}
 
@@ -1204,15 +1159,15 @@
 	}
 	
     // Store the tags multi select dropdown instance instance using the original form as root object
-	let sessionTagsMultiSelect = $("#session_form").find(".multiSelect");
+	let sessionTagsMultiSelect = $("#session_name_desc_tab").find(".multi-select");
 	const sessionTagsMultiSelectInstance = new SessionFormTagsMultiSelectDropdown(sessionTagsMultiSelect);
 	sessionTagsMultiSelectInstance.updateSelectorPlaceholder();
 
     // Change the search bar placeholder text
-	sessionTagsMultiSelect.find(".searchBar").attr("placeholder", "<%- t('filters.tags.search_bar.placeholder', { ns : 'commons' }) %>");
+	sessionTagsMultiSelect.find(".search-bar").attr("placeholder", "<%- t('filters.tags.search_bar.placeholder', { ns: 'commons' }) %>");
 	
 
-	let originalSelectedTagsIds = new Set();
+	const originalSelectedTagsIds = new Set();
 
 	const fillSessionFormTagsDropdown = function(tags) {
 		originalSelectedTagsIds.clear();
@@ -1223,19 +1178,17 @@
 			onTagsUpdate(error, result);
 			
 			// Reassign the root object of the tags multi select dropdown instance
-			sessionTagsMultiSelect = $("#session_form").find(".multiSelect");
+			sessionTagsMultiSelect = $("#session_name_desc_tab").find(".multi-select");
 			sessionTagsMultiSelectInstance.assignElems(sessionTagsMultiSelect);
 
 			// Update the multi select dropdown instance instance to select the tags passed in the parameters
 			sessionTagsMultiSelectInstance.selectedOptions.clear();
-			tags.forEach((tag) => {
+			for (const tag of tags) {
 				// Store the currently selected tags ids
 				originalSelectedTagsIds.add(tag.tag_id);
 				sessionTagsMultiSelectInstance.selectedOptions.add(tag.tag_id);
-			});
-
+			}
 			sessionTagsMultiSelectInstance.updateTotalOptions(Array.from(result.map(tag => tag.tag_id)));
-
 			sessionTagsMultiSelectInstance.updateSelectorPlaceholder();
 		});
 	}
@@ -1249,25 +1202,25 @@
 		addInputCharCountToClass(TAG_NAME_FIELD_CLASS, MAX_TAG_NAME_LENGTH);
 	});
 
-	$(document).on('input', `.${TAG_NAME_FIELD_CLASS}`, function(e) {
+	$(document).on("input", `.${TAG_NAME_FIELD_CLASS}`, function(e) {
 		processAllowedCharacters(e);
 	});	
 	
 
-	// Menus
+	// --- MENUS --- 
 	
-	$(document).on("click", ".tagsButtons", (e) => {
+	$(document).on("click", ".tags-options-buttons", (e) => {
 		e.stopPropagation();
 	});
 
-	$(document).on("click", ".tagsButtons .editTagButton", (e) => {
-		const tagData = $(e.target).closest(".searchTag").data();
-		$(".multiSelectDropdown:visible").fadeOut(100);
+	$(document).on("click", ".tags-options-buttons .icon-edit", (e) => {
+		const tagData = $(e.target).closest(".search-tag").data();
+		$(".multi-select-dropdown:visible").fadeOut(100);
 		openTagForm(tagData[LIST_ELEM_DATA_ID_KEY]);
 	});
 
-	$(document).on("click", ".tagsButtons .deleteTagButton", (e) => {
-		const tagData = $(e.target).closest(".searchTag").data();
+	$(document).on("click", ".tags-options-buttons .icon-delete", (e) => {
+		const tagData = $(e.target).closest(".search-tag").data();
 		deleteTag(tagData[LIST_ELEM_DATA_ID_KEY], tagsById.get(tagData[LIST_ELEM_DATA_ID_KEY]).tag_name);
 	});
 
@@ -1305,28 +1258,29 @@
 
 	const closeTagForm = function() {
 		$("#session_tag_form").hide();
+		$("#session_tags_error").text("");
 	}
 
 
-	// Functionality
+	// --- FUNCTIONALITY ---
 
 	const createAndSelectTag = function() {
 		const tagName = $("#tag_name_field").val().trim();
 		const tagColor = $("#tag_color_field").val();
-		const errorBox = $('#session_tags_error');
+		const errorBox = $("#session_tags_error");
 		errorBox.text("");
 		Utils.toggleSubmit();
 
 		if (!tagName) {
 			Utils.toggleSubmit();
-			errorBox.text("<%- t('tags.error.required_name', { ns : 'sessions' }) %>");
+			errorBox.text("<%- t('tags.error.required_name', { ns: 'sessions' }) %>");
 			return;
 		}
 
 		Simva.createTag({ tag_name: tagName, tag_color: tagColor }, function(error, createdTag) {
 			Utils.toggleSubmit();
 			if (error) {
-				errorBox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+				errorBox.text(Utils.getErrorMessage(error));
 				return;
 			}
 
@@ -1357,12 +1311,12 @@
 
 		if (!nameChanged && !colorChanged) {
 			Utils.toggleSubmit();
-			errorBox.text("<%- t('forms.edit.error.no_changes', { ns : 'commons' }) %>");
+			errorBox.text("<%- t('forms.edit.error.no_changes', { ns: 'commons' }) %>");
 			return;
 		}
 		else if ($("#tag_name_field").val() == "" || $("#tag_name_field").val() == null) {
 			Utils.toggleSubmit();
-			errorBox.text("<%- t('tags.error.required_name', { ns : 'sessions' }) %>");
+			errorBox.text("<%- t('tags.error.required_name', { ns: 'sessions' }) %>");
 			return;
 		}
 		else {
@@ -1370,8 +1324,29 @@
 				Utils.toggleSubmit();
 				
 				if (error) {
-					errorBox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+					errorBox.text(Utils.getErrorMessage(error));
 					return;
+				}
+				
+				// Get all the sessions affected by the tag change
+				const affectedSessions = [];
+				for (const [sessionId, session] of sessionsById) {
+					const tagFound = session.tags.find(tag => tag.tag_id === Number(tagId)) || null;
+					if (tagFound) {
+						affectedSessions.push(session.session_id);
+					}
+				}
+
+				// If there are any affected sessions, update the SIMLET info and the affected sessions to repaint the tags
+				if (affectedSessions.length > 0) {
+					const onUpdateInfo = () => { 
+						for (const sessionId of affectedSessions) {
+							onCreateOrEditSession(sessionsById.get(sessionId));
+						}
+					}
+					updateSimletInfo(false, () => {
+						onUpdateInfo();
+					});
 				}
 
 				closeTagForm();
@@ -1391,16 +1366,14 @@
 
 		// If the tag is being used by other SIMLET or session, show an alert and do nothing
 		if (assignedTagsIds.has(tagId)) {
-			alert(`<%- t('tags.delete.error.other_using', { ns : 'sessions', tagName : '${tagName}' }) %>`)
+			alert(`<%- t('tags.delete.error.other_using', { ns: 'sessions', tagName: '${tagName}' }) %>`)
 			return;
 		}
 
-		if (confirm(`<%- t('tags.delete.confirm', { ns : 'sessions', tagName : '${tagName}' }) %>`)) {
+		if (confirm(`<%- t('tags.delete.confirm', { ns: 'sessions', tagName: '${tagName}' }) %>`)) {
 			Simva.deleteTag(tagId, function(error, result) {
 				if (error) {
-					// TODO: show error correctly when tag cant be deleted due to being used in other session
-					// (only error has content but it shows [object Object])
-					errorBox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+					errorBox.text(Utils.getErrorMessage(error));
 					return;
 				}
 

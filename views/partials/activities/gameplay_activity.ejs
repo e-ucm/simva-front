@@ -4,128 +4,119 @@
 
 <!-- Template for the 3-dot menu of the activity  -->
 <div id="gameplay_extra_kebab_template" style="display: none;">
-    <li class="text-with-icon icon-download"><%= t('activities.kebab.download_tracker_config.title', { ns : 'activities' }) %></li>
-    <li class="text-with-icon icon-activate"><%= t('activities.kebab.set_completion.title', { ns : 'activities' }) %></li>
-    <li class="text-with-icon icon-pause"><%= t('activities.kebab.unset_completion.title', { ns : 'activities' }) %></li>
+    <li class="text-with-icon icon-download"><%= t('activities.kebab.download_tracker_config.title', { ns: 'activities' }) %></li>
+    <li class="text-with-icon icon-activate"><%= t('activities.kebab.set_completion.title', { ns: 'activities' }) %></li>
+    <li class="text-with-icon icon-pause"><%= t('activities.kebab.unset_completion.title', { ns: 'activities' }) %></li>
 </div>
 
 <!-- Template for the meta section of the activity -->
 <div id="gameplay_meta_template" style="display: none;">
-    <div class="gameplayMeta">
-        <i class="text-with-icon icon-url" style="margin-top: 5px;">   </i>
-        <ul>
-            <li class="storage"><%= t('activities.gameplay_activity.storage.title', { ns : 'activities' }) %><input type="checkbox" style="pointer-events: none;"></li> 
-            <li class="backup"><%= t('activities.gameplay_activity.backup.title', { ns : 'activities' }) %><input type="checkbox" style="pointer-events: none;"></li> 
-            <li class="restarted"><%= t('activities.gameplay_activity.restarted.title', { ns : 'activities' }) %><input type="checkbox" style="pointer-events: none;"></li> 
-        </ul>
-    </div>
+    <span class="text-with-icon icon-url"><i>   </i></span>
+    <ul>
+        <li class="storage"><%= t('activities.gameplay_activity.storage.title', { ns: 'activities' }) %><input type="checkbox"></li> 
+        <li class="backup"><%= t('activities.gameplay_activity.backup.title', { ns: 'activities' }) %><input type="checkbox"></li> 
+        <li class="restarted"><%= t('activities.gameplay_activity.restarted.title', { ns: 'activities' }) %><input type="checkbox"></li> 
+    </ul>
 </div>
 
 <!-- Template for the extra add/edit form of the activity -->
 <div id="gameplay_extra_form" style="display: none;">
-    <div class="activitySettingsCheckboxes">
-        <div class="activitySettigsCheckbox">
+    <div class="activity-form-activity-settings">
+        <div class="activity-settings-option">
             <input type="checkbox" id="gameplay_trace_storage" name="trace_storage" checked>
-            <div class="tooltipLine">
-                <label for="gameplay_trace_storage"><b><%= t('activities.gameplay_activity.storage.title', { ns : 'activities' }) %></b></label>
+            <div class="tooltip-line">
+                <label for="gameplay_trace_storage"><b><%= t('activities.gameplay_activity.storage.title', { ns: 'activities' }) %></b></label>
                 <div class="tooltip">
-                    &#x1F6C8;
-                    <span class="tooltiptext">
-                        <%= t('activities.gameplay_activity.storage.description', { ns : 'activities' }) %>
-                    </span>
+                    <div class="tooltip-text">
+                        <%= t('activities.gameplay_activity.storage.description', { ns: 'activities' }) %>
+                    </div>
                 </div>
             </div>
         </div>
         
-        <div class="activitySettigsCheckbox">
+        <div class="activity-settings-option">
             <input type="checkbox" id="gameplay_backup" name="backup" checked>
-            <div class="tooltipLine">
-                <label for="gameplay_backup"><b><%= t('activities.gameplay_activity.backup.title', { ns : 'activities' }) %></b></label>
+            <div class="tooltip-line">
+                <label for="gameplay_backup"><b><%= t('activities.gameplay_activity.backup.title', { ns: 'activities' }) %></b></label>
                 <div class="tooltip">
-                    &#x1F6C8;
-                    <span class="tooltiptext">
-                        <%= t('activities.gameplay_activity.backup.description', { ns : 'activities' }) %>
-                    </span>
+                    <div class="tooltip-text">
+                        <%= t('activities.gameplay_activity.backup.description', { ns: 'activities' }) %>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="activitySettigsCheckbox">
+        <div class="activity-settings-option">
             <input type="checkbox" id="gameplay_restarted" name="restarted">
-            <div class="tooltipLine">
-                <label for="gameplay_restarted"><b><%= t('activities.gameplay_activity.restarted.title', { ns : 'activities' }) %></b></label>
+            <div class="tooltip-line">
+                <label for="gameplay_restarted"><b><%= t('activities.gameplay_activity.restarted.title', { ns: 'activities' }) %></b></label>
                 <div class="tooltip">
-                    &#x1F6C8;
-                    <span class="tooltiptext">
-                        <%= t('activities.gameplay_activity.restarted.description', { ns : 'activities' }) %>
-                    </span>
+                    <div class="tooltip-text">
+                        <%= t('activities.gameplay_activity.restarted.description', { ns: 'activities' }) %>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="tooltipLine">
-        <h3><%= t('activities.gameplay_activity.platform.title', { ns : 'activities' }) %></h3>
+    <div class="tooltip-line">
+        <h3><%= t('activities.gameplay_activity.platform.title', { ns: 'activities' }) %></h3>
         <div class="tooltip">
-            &#x1F6C8;
-            <span class="tooltiptext">
+            <div class="tooltip-text">
                 <ul>
-                    <li><b><%= t('activities.gameplay_activity.platform.web.title', { ns : 'activities' }) %></b>: <%= t('activities.gameplay_activity.platform.web.description', { ns : 'activities' }) %></li>
-                    <li><b><%= t('activities.gameplay_activity.platform.desktop.title', { ns : 'activities' }) %></b>: <%= t('activities.gameplay_activity.platform.desktop.description', { ns : 'activities' }) %></li>
+                    <li><b><%= t('activities.gameplay_activity.platform.web.title', { ns: 'activities' }) %></b>: <%= t('activities.gameplay_activity.platform.web.description', { ns: 'activities' }) %></li>
+                    <li><b><%= t('activities.gameplay_activity.platform.desktop.title', { ns: 'activities' }) %></b>: <%= t('activities.gameplay_activity.platform.desktop.description', { ns: 'activities' }) %></li>
                 </ul>
-            </span>
+            </div>
         </div>
     </div>
     
     <div class="tabs">
-        <span class="tab selected text-with-icon icon-gameplay-web" id="gameplay_web_tab_button" method="WEB" onclick="Utils.changeTab(this, 'gameplay_extra_form','gameplay_web')">
-            <%= t('activities.gameplay_activity.platform.web.title', { ns : 'activities' }) %>
-        </span>
-        <span class="tab text-with-icon icon-gameplay-desktop" id="gameplay_desktop_tab_button" method="DESKTOP" onclick="Utils.changeTab(this, 'gameplay_extra_form','gameplay_desktop')">
-            <%= t('activities.gameplay_activity.platform.desktop.title', { ns : 'activities' }) %>
-        </span>
+        <button type="button" class="tab selected text-with-icon icon-gameplay-web" id="gameplay_web_tab_button" method="WEB" onclick="Utils.changeTab(this, 'gameplay_extra_form','gameplay_web')">
+            <%= t('activities.gameplay_activity.platform.web.title', { ns: 'activities' }) %>
+        </button>
+        <button type="button" class="tab text-with-icon icon-gameplay-desktop" id="gameplay_desktop_tab_button" method="DESKTOP" onclick="Utils.changeTab(this, 'gameplay_extra_form','gameplay_desktop')">
+            <%= t('activities.gameplay_activity.platform.desktop.title', { ns: 'activities' }) %>
+        </button>
     </div>
     
-    <div id="gameplay_web" class="subform selected">
-        <div class="tooltipLine">
-            <h3><%= t('activities.gameplay_activity.platform.web.game_uri.title', { ns : 'activities' }) %></h3>
+    <div class="subform selected" id="gameplay_web">
+        <div class="tooltip-line">
+            <h3><%= t('activities.gameplay_activity.platform.web.game_uri.title', { ns: 'activities' }) %></h3>
             <div class="tooltip">
-                &#x1F6C8;
-                <span class="tooltiptext">
-                    <%= t('activities.gameplay_activity.platform.web.game_uri.description', { ns : 'activities' }) %>
-                </span>
+                <div class="tooltip-text">
+                    <%= t('activities.gameplay_activity.platform.web.game_uri.description', { ns: 'activities' }) %>
+                </div>
             </div>
         </div>
-        <input id="gameplay_game_uri" type="text" name="game_uri">
+        <input type="text" id="gameplay_game_uri" name="game_uri">
     </div>
-    <div id="gameplay_desktop" class="subform" style="display: none;">
-        <div class="activitySettigsCheckbox" style="grid-column: span 2; margin-top: 15px;">
+
+    <div class="subform" id="gameplay_desktop">
+        <div class="activity-settings-option">
             <input type="checkbox" id="gameplay_scorm_xAPI" name="scorm_xapi">
-            <div class="tooltipLine">
-                <label for="gameplay_scorm_xAPI"><b><%= t('activities.gameplay_activity.platform.desktop.xapi_by_game.title', { ns : 'activities' }) %></b></label>
+            <div class="tooltip-line">
+                <label for="gameplay_scorm_xAPI"><b><%= t('activities.gameplay_activity.platform.desktop.xapi_by_game.title', { ns: 'activities' }) %></b></label>
                 <div class="tooltip">
-                    &#x1F6C8;
-                    <span class="tooltiptext">
-                        <%= t('activities.gameplay_activity.platform.desktop.xapi_by_game.description', { ns : 'activities' }) %>
-                    </span>
+                    <div class="tooltip-text">
+                        <%= t('activities.gameplay_activity.platform.desktop.xapi_by_game.description', { ns: 'activities' }) %>
+                    </div>
                 </div>
             </div>
         </div>
         
-        <!-- <input type="checkbox" id="gameplay_use_simvaUnity" name="use_simvaUnity"> -->
-        <div class="tooltipLine">
-            <h3><%= t('activities.gameplay_activity.platform.desktop.tracker_type.title', { ns : 'activities' }) %></h3>
+        <div class="tooltip-line">
+            <h3><%= t('activities.gameplay_activity.platform.desktop.tracker_type.title', { ns: 'activities' }) %></h3>
             <div class="tooltip">
-                &#x1F6C8;
-                <span class="tooltiptext">
-                    <%= t('activities.gameplay_activity.platform.desktop.tracker_type.description', { ns : 'activities' }) %>
-                </span>
+                <div class="tooltip-text">
+                    <%= t('activities.gameplay_activity.platform.desktop.tracker_type.description', { ns: 'activities' }) %>
+                </div>
             </div>
         </div>
-        <select  id="gameplay_tracker_settings" name="tracker_settings">
-            <option value="Xasu"><%= t('activities.gameplay_activity.platform.desktop.tracker_type.xasu.title', { ns : 'activities' }) %></option>
-            <option value="Xasu+Simva_Plugin"><%= t('activities.gameplay_activity.platform.desktop.tracker_type.simva_unity.title', { ns : 'activities' }) %></option>
-            <option value="None"><%= t('activities.gameplay_activity.platform.desktop.tracker_type.other.title', { ns : 'activities' }) %></option>
+        <select id="gameplay_tracker_settings" name="tracker_settings">
+            <option value="Xasu"><%= t('activities.gameplay_activity.platform.desktop.tracker_type.xasu.title', { ns: 'activities' }) %></option>
+            <option value="Xasu+Simva_Plugin"><%= t('activities.gameplay_activity.platform.desktop.tracker_type.simva_unity.title', { ns: 'activities' }) %></option>
+            <option value="None"><%= t('activities.gameplay_activity.platform.desktop.tracker_type.other.title', { ns: 'activities' }) %></option>
         </select>
     </div>
 </div>
@@ -138,20 +129,28 @@
             super();
             
             this.supportedType = "gameplay";
-        	this.simple_name = "<%- t('activities.gameplay_activity.name', { ns : 'activities' }) %>";
-            this.description = "<%- t('about.activity_types.gameplay.description', { ns : 'about' }) %>";
+        	this.simple_name = "<%- t('activities.gameplay_activity.name', { ns: 'activities' }) %>";
+            this.description = "<%- t('about.activity_types.gameplay.description', { ns: 'about' }) %>";
 
-            this.backupDownloadText = "<%- t('activities.download.game_backup.title', { ns : 'activities' }) %>";
+            this.backupDownloadText = "<%- t('activities.download.game_backup.title', { ns: 'activities' }) %>";
         }
 
 
-        // Menus
+        // --- MENUS --- 
         
         paintExtraForm(activity) { 
-            $('#activity_extras').append($("#gameplay_extra_form").clone());
+            $("#activity_extras").append($("#gameplay_extra_form").clone());
             
-            Utils.changeTab("gameplay_web_tab_button", 'gameplay_extra_form','gameplay_web');
+            Utils.changeTab("gameplay_web_tab_button", "gameplay_extra_form","gameplay_web");
             $("#gameplay_extra_form").show();
+
+            // By default disable every field that could modify the behavior of the activity
+            $("#gameplay_extra_form").find("input[type='checkbox']").prop("disabled", true);
+            $("#gameplay_extra_form").find(".tab").prop("disabled", true);
+            $("#gameplay_extra_form").find("input[type='text']").prop("disabled", true);
+            $("#gameplay_extra_form").find("select").prop("disabled", true);
+
+            let canEdit = true;
 
             // When editing an existing activity, update the form fields with the activity info 
             if (activity != null) {
@@ -161,24 +160,35 @@
                 
                 // Web only
                 $("#gameplay_game_uri").val(activity.game_url || "");
-
+    
                 // Desktop only
                 $("#gameplay_scorm_xAPI").prop("checked", Boolean(activity.game_scorm_xapi));
                 $("#gameplay_tracker_settings").val(activity.game_tracker_technology || "None");
-
-                if (activity.game_type === 'DESKTOP') {
-                    Utils.changeTab("gameplay_desktop_tab_button", 'gameplay_extra_form','gameplay_desktop');
-
+    
+                if (activity.game_type === "DESKTOP") {
+                    Utils.changeTab("gameplay_desktop_tab_button", "gameplay_extra_form","gameplay_desktop");
+    
                 } else {
-                    Utils.changeTab("gameplay_web_tab_button", 'gameplay_extra_form','gameplay_web');
+                    Utils.changeTab("gameplay_web_tab_button", "gameplay_extra_form","gameplay_web");
                 }
+
+                const session = getSessionFromId(activity.session_id);
+                canEdit = session.session_status != SESSION_FINISHED_STATUS;
+            }
+            
+            // Only enable the fields if the activity is new or if the session isn't finished
+            if (canEdit) {
+                $("#gameplay_extra_form").find("input[type='checkbox']").prop("disabled", false);
+                $("#gameplay_extra_form").find(".tab").prop("disabled", false);
+                $("#gameplay_extra_form").find("input[type='text']").prop("disabled", false);
+                $("#gameplay_extra_form").find("select").prop("disabled", false);
             }
         }
 
         getActivityInfoFromForm(form) {
-            let activity = super.getActivityInfoFromForm(form);
+            const activity = super.getActivityInfoFromForm(form);
             
-            const method = $('#gameplay_extra_form .tab.selected').attr('method');
+            const method = $("#gameplay_extra_form").find(".tab.selected").attr("method");
 
             activity.activity_trace_storage = form.trace_storage === "on" ? true : false;
             activity.game_backup = form.backup === "on" ? true : false;
@@ -198,9 +208,10 @@
 
         submitCreateActivityForm(form, errorbox) {
             // If the activity is a web activity with no url, show a message asking confirmation
-            const method = $('#gameplay_extra_form .tab.selected').attr('method');
+            const method = $("#gameplay_extra_form").find(".tab.selected").attr("method");
             if (method ==  "WEB" && (form.game_uri == "" || form.game_uri == null)) {
-                if (confirm(`<%- t('activities.new.web.no_url_message', { ns : 'activities' }) %>`)) {
+                if (confirm(`<%- t('activities.new.web.no_url_message', { ns: 'activities' }) %>`)) {
+                    // Defined on the simlet_activities partial
                     createActivity(this.getActivityInfoFromForm(form), errorbox);
                 }
                 else {
@@ -208,83 +219,85 @@
                 }
             }
             else {
+                // Defined on the simlet_activities partial
                 createActivity(this.getActivityInfoFromForm(form), errorbox);
             }
         }
 
-        // Functionality 
+        // --- FUNCTIONALITY --- 
         
 
-        // Render
+    	// --- RENDER ---
 
-        // Basic activity card rendering
+        // --- BASIC ACTIVITY CARD RENDERING ---
 
-        async fillActivityCard(session, activity, card) {
+        async fillActivityCard(session, activity, card, allParticipantsIds) {
             // Add the extra buttons to the 3-dot menu after the Tmon button
-            const extraKebab = $("#gameplay_extra_kebab_template li").clone();
+            const extraKebab = $("#gameplay_extra_kebab_template").find("li").clone();
             card.find(".kebab-dropdown").find(".icon-url").after(extraKebab);
 
             // Add the meta section and update the checkboxes based on the activity settings
-            const meta = $("#gameplay_meta_template .gameplayMeta").clone();
-            card.find(".activity-meta").append(meta);
-            meta.find(".storage input[type='checkbox']").attr("checked", activity.activity_trace_storage);
-            meta.find(".backup input[type='checkbox']").attr("checked", activity.game_backup);
-            meta.find(".restarted input[type='checkbox']").attr("checked", activity.activity_can_be_restarted);
+            const meta = $("#gameplay_meta_template").clone();
+            meta.find(".storage").find("input[type='checkbox']").attr("checked", activity.activity_trace_storage);
+            meta.find(".backup").find("input[type='checkbox']").attr("checked", activity.game_backup);
+            meta.find(".restarted").find("input[type='checkbox']").attr("checked", activity.activity_can_be_restarted);
 
             // Determine the type icon and subtitle based on the activity type
             let iconClass = "";
             let prevSimpleName = this.simple_name;
 
-            card.find(".kebab-dropdown .icon-download").hide();
-            if (activity.game_type === 'WEB') {
+            card.find(".kebab-dropdown").find(".icon-download").hide();
+            if (activity.game_type === "WEB") {
                 iconClass = "icon-gameplay-web";
-                this.simple_name += " - <%- t('activities.gameplay_activity.platform.web.title', { ns : 'activities' }) %>"
-                this.description = "<%- t('activities.gameplay_activity.platform.web.description', { ns : 'activities' }) %>";
+                this.simple_name += " - <%- t('activities.gameplay_activity.platform.web.title', { ns: 'activities' }) %>"
+                this.description = "<%- t('activities.gameplay_activity.platform.web.description', { ns: 'activities' }) %>";
                 meta.find("i").text(activity.game_url || "-");
             }
             else {
                 iconClass = "icon-gameplay-desktop";
-                this.simple_name += " - <%- t('activities.gameplay_activity.platform.desktop.title', { ns : 'activities' }) %>"
-                this.description = "<%- t('activities.gameplay_activity.platform.desktop.description', { ns : 'activities' }) %>";
-                meta.find(".icon-url").removeClass("icon-url");
+                this.simple_name += " - <%- t('activities.gameplay_activity.platform.desktop.title', { ns: 'activities' }) %>"
+                this.description = "<%- t('activities.gameplay_activity.platform.desktop.description', { ns: 'activities' }) %>";
+                meta.find(".icon-url").removeClass("text-with-icon icon-url");
 
                 if (activity.game_tracker_technology != null) {
-                    card.find(".kebab-dropdown .icon-download").show();
+                    card.find(".kebab-dropdown").find(".icon-download").show();
                 }
             }
 
-            // Add the type icon next to the activity name
-            card.find(".activityName").addClass("text-with-icon").addClass(iconClass);
+            card.find(".activity-info").append(meta.children());
 
-            super.fillActivityCard(session, activity, card);
+            // Add the type icon next to the activity name
+            card.find(".activity-type").addClass(iconClass);
+
+            super.fillActivityCard(session, activity, card, allParticipantsIds);
             this.simple_name = prevSimpleName;
         }
         
-        fillParticipantsTable(card, activity, participants, checkbox = false, progress = true, result = true) {
-            super.fillParticipantsTable(card, activity, participants, true);
+        fillParticipantsTable(card, activity, participants, progress = true, completion = true, result = true) {
+            super.fillParticipantsTable(card, activity, participants, progress, completion, result);
         }
 
         async paintActivitySessionStatusAndPermissions(session, card) {
             super.paintActivitySessionStatusAndPermissions(session, card);
 
     		// By default, hide every button that can modify the activity info 
-		    card.find(".icon-activate").hide();
-		    card.find(".icon-pause").hide();
+		    card.find(".kebab").find(".icon-activate").hide();
+		    card.find(".kebab").find(".icon-pause").hide();
 
             // Only the users with permissions other than read can use the hidden buttons,
             if (simlet.current_user_permission !== "READ") { 
                 // The activity completion only be changed if the session isn't finished
                 if (session.session_status != SESSION_FINISHED_STATUS) {
-                    card.find(".icon-activate").show();
-                    card.find(".icon-pause").show();
+                    card.find(".kebab").find(".icon-activate").show();
+                    card.find(".kebab").find(".icon-pause").show();
                 }
             }
 
             // Disable the checkboxes if the activity is finished or if the user has read only permissions
-            card.find("table input:checkbox").prop("disabled", session.session_status === SESSION_FINISHED_STATUS || simlet.current_user_permission === "READ");
+            card.find("table").find("input:checkbox").prop("disabled", session.session_status === SESSION_FINISHED_STATUS || simlet.current_user_permission === "READ");
         }
 
-        // Activity card table rendering
+        // --- ACTIVITY CARD TABLE RENDERING ---
         
         paintActivityResult(activity, results, participants) {
             // Result uses activity data hasresult, not result
@@ -293,17 +306,11 @@
     }
 
     // Download tracker config
-    $(document).on('click', ".activityTopActions .kebab .icon-download", function(e) {
+    $(document).on("click", ".activity-top .kebab .icon-download", function(e) {
 		const data = $(this).closest(".activity").data();
 		Simva.getActivityXasuConfig(data[ACTIVITY_DATA_ID_KEY], function(error, result) {
             if (error) {
-                $.toast({
-                    heading: "<%- t('activities.gameplay_activity.download_tracker_config.error_toast.heading', { ns : 'activities' }) %>",
-                    text: error.responseJSON ? error.responseJSON.message : error.message || error,
-                    position: 'top-right',
-                    icon: 'error',
-                    stack: false
-                });
+                Utils.showToast("<%- t('activities.gameplay_activity.download_tracker_config.error_toast.heading', { ns: 'activities' }) %>", Utils.getErrorMessage(error), "error");
                 return;
             }
             

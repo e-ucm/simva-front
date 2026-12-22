@@ -4,21 +4,23 @@
 
 <!-- Template for each element of the activities list -->
 <div id="activity_template" style="display: none;">
-    <div class="activity">
-        <div class="top">
-            <h3 class="activityName">    </h3>
-			<div class="activityTopActions">
-				<div class="activityDownload text-with-icon icon-download" title="<%= t('activities.download.description', { ns : 'activities' }) %>">
-                    <b><%= t('activities.download.title', { ns : 'activities' }) %></b>
-                </div>
-    			<div class="expandButton"></div>
+    <div class="card activity">
+        <div class="card-top activity-top">
+            <span class="activity-type text-with-icon"></span>
+            <h3 class="activity-title">    </h3>
+			<div class="card-top-options">
+                
+                <b class="activity-download text-with-icon icon-download" title="<%= t('activities.download.description', { ns: 'activities' }) %>"><%= t('activities.download.title', { ns: 'activities' }) %></b>
+    			<span class="expand-button"></span>
 				<div class="kebab">
-					<ul class="kebab-dropdown">
-						<li class="text-with-icon icon-edit"><%= t('activities.kebab.edit.title', { ns : 'activities' }) %></li>
-						<li class="text-with-icon icon-export"><%= t('activities.kebab.export.title', { ns : 'activities' }) %></li>
-						<li class="text-with-icon icon-url"><%= t('activities.kebab.tmon.title', { ns : 'activities' }) %></li>
+					<ul class="kebab-dropdown" style="display: none;">
+						<li class="text-with-icon icon-edit"><%= t('activities.kebab.edit.title', { ns: 'activities' }) %></li>
+						<li class="text-with-icon icon-export"><%= t('activities.kebab.export.title', { ns: 'activities' }) %></li>
+						<li class="text-with-icon icon-url"><%= t('activities.kebab.tmon.title', { ns: 'activities' }) %></li>
+
                         <!-- Activity type specific buttons will be placed before the delete button -->
-                        <li class="text-with-icon icon-delete"><%= t('activities.kebab.delete.title', { ns : 'activities' }) %></li>
+                         
+                        <li class="text-with-icon icon-delete"><%= t('activities.kebab.delete.title', { ns: 'activities' }) %></li>
 					</ul>
 				</div>
 			</div>
@@ -26,33 +28,42 @@
         
         <p class="subtitle">    </p>
         
-        <div class="activity-meta"> </div>
+        <div class="card-summary activity-summary">
+            <div class="card-info activity-info">
 
-        <!-- Top progress bar -->
-        <div class="progress initCompProgress" title="<%= t('activities.table.init.bar.tooltip', { ns : 'activities' }) %>">
-            <div class="partial"></div>
-            <div class="done"></div>
+            </div>
+
+            <div class="progress-info">
+                <!-- Top progress bar -->
+                <div class="progress-bar init" title="<%= t('activities.table.init.bar.tooltip', { ns: 'activities' }) %>">
+                    <div class="progress-bar-completion partial"></div>
+                    <div class="progress-bar-completion done"></div>
+                </div>
+    
+                <!-- Top progress bar color legend -->
+                <ul class="legend">
+                    <li class="total-users"><span class="init"></span> <b><%= t('activities.table.total.title', { ns: 'activities' }) %>:</b> <total>0</total></li>
+                    <li class="init-users"><span class="partial"></span> <b><%= t('activities.table.init.title', { ns: 'activities' }) %>:</b> <done>0</done>% (<doneres>0</doneres>)</li>
+                    <li class="completed-users"><span class="done"></span> <b><%= t('activities.table.completed.title', { ns: 'activities' }) %>:</b> <done>0</done>% (<doneres>0</doneres>)</li>
+                </ul>
+            </div>
+
+            <!-- Participants table -->
+            <div class="scrollable">
+                <table>
+                    <thead>
+                        <th class="username-col" title="<%= t('activities.table.participant.tooltip', { ns: 'activities' }) %>"><%= t('activities.table.participant.title', { ns: 'activities' }) %></th>
+                        <th class="progress-col" title="<%= t('activities.table.progress.tooltip', { ns: 'activities' }) %>"><%= t('activities.table.progress.title', { ns: 'activities' }) %></th>
+                        <th class="completion-col" title="<%= t('activities.table.completed.tooltip', { ns: 'activities' }) %>"><%= t('activities.table.completed.title', { ns: 'activities' }) %></th>
+                        <th class="lrs-col" title="<%= t('activities.table.lrs.tooltip', { ns: 'activities' }) %>"><%= t('activities.table.lrs.title', { ns: 'activities' }) %></th>
+                        <th class="backup-col" title="<%= t('activities.table.backup.tooltip', { ns: 'activities' }) %>"><%= t('activities.table.backup.title', { ns: 'activities' }) %></th>
+                    </thead>
+                    <tbody>
+                        
+                    </tbody>
+                </table>
+            </div>
         </div>
-        <!-- Top progress bar color legend -->
-        <ul class="legend">
-            <li class="total"><b><%= t('activities.table.total.title', { ns : 'activities' }) %>:</b> <total>0</total></li>
-            <li class="init"><span class="yellow"></span> <b><%= t('activities.table.init.title', { ns : 'activities' }) %>:</b> <done>0</done>% (<doneres>0</doneres>)</li>
-            <li class="comp"><span class="green"></span> <b><%= t('activities.table.completed.title', { ns : 'activities' }) %>:</b> <done>0</done>% (<doneres>0</doneres>)</li>
-        </ul>
-
-        <!-- Participants table -->
-        <table>
-            <thead>
-                <th title="<%= t('activities.table.participant.tooltip', { ns : 'activities' }) %>"><%= t('activities.table.participant.title', { ns : 'activities' }) %></th>
-                <th class="actProgress" title="<%= t('activities.table.progress.tooltip', { ns : 'activities' }) %>"><%= t('activities.table.progress.title', { ns : 'activities' }) %></th>
-                <th class="compProgress" title="<%= t('activities.table.completed.tooltip', { ns : 'activities' }) %>"><%= t('activities.table.completed.title', { ns : 'activities' }) %></th>
-                <th class="lrsProgress" title="<%= t('activities.table.lrs.tooltip', { ns : 'activities' }) %>"><%= t('activities.table.lrs.title', { ns : 'activities' }) %></th>
-                <th class="resProgress" title="<%= t('activities.table.backup.tooltip', { ns : 'activities' }) %>"><%= t('activities.table.backup.title', { ns : 'activities' }) %></th>
-            </thead>
-            <tbody>
-                
-            </tbody>
-        </table>
     </div>
 </div>
 
@@ -62,26 +73,30 @@
     browser will delete it and won't be able to be cloned -->
     <table>
         <tr>
-            <td class="username"><a href="" target="_blank">  </a></td>
-            <td class="actProgress progress">
-                <div class="partial"></div>
-                <div class="done"></div>
-                <span><done>---</done> %</span>
+            <td class="username-col"><a href="" target="_blank">  </a></td>
+            <td class="progress-col ">
+                <div class="progress-bar">
+                    <div class="progress-bar-completion partial"></div>
+                    <span>---</span>
+                </div>
             </td>
-            <td class="compProgress"> </td>
-            <td class="lrsProgress">---</td>
-            <td class="resProgress">---</td>
+            <td class="completion-col"><input type="checkbox"></td>
+            <td class="lrs-col">
+                <span>---</span>
+                <div class="lrs-col-icons" style="display: none;">
+                    <span class="text-with-icon icon-show" title="<%= t('activities.table.lrs.view.title', { ns: 'activities' }) %>"></span>
+                    <span class="text-with-icon icon-download" title="<%= t('activities.table.lrs.download.title', { ns: 'activities' }) %>"></span>
+                </div>
+            </td>
+            <td class="backup-col">
+                <span>---</span>
+                <div class="backup-col-icons" style="display: none;">
+                    <span class="text-with-icon icon-show" title="<%= t('activities.table.backup.view.title', { ns: 'activities' }) %>"></span>
+                    <span class="text-with-icon icon-download" title="<%= t('activities.table.backup.download.title', { ns: 'activities' }) %>"></span>
+                </div>
+            </td>
         </tr>
     </table>
-
-    <div class="activity_backup_result">
-        <img src="/images/icons/eye.png" class="showResult" title="<%= t('activities.table.backup.view.title', { ns : 'activities' }) %>">
-        <img src="/images/icons/direct-download.png" class="downloadResult" title="<%= t('activities.table.backup.download.title', { ns : 'activities' }) %>">
-    </div>
-    <div class="activity_lrs_result">
-        <img src="/images/icons/eye.png" class="showLRSData" title="<%= t('activities.table.lrs.view.title', { ns : 'activities' }) %>">
-        <img src="/images/icons/direct-download.png" class="downloadLRSData" title="<%= t('activities.table.lrs.download.title', { ns : 'activities' }) %>">
-    </div>
 </div>
 
 
@@ -90,21 +105,25 @@
     class BaseActivityPainter {
         constructor() {
             this.supportedType = "activity";
-        	this.simple_name = "<%- t('activities.default_activity.name', { ns : 'activities' }) %>";
-            this.description = "<%- t('activities.default_activity.description', { ns : 'activities' }) %>";
+        	this.simple_name = "<%- t('activities.default_activity.name', { ns: 'activities' }) %>";
+            this.description = "<%- t('activities.default_activity.description', { ns: 'activities' }) %>";
 
-            this.backupDownloadText = "<%- t('activities.download.global_backup.title', { ns : 'activities' }) %>";
+            this.backupDownloadText = "<%- t('activities.download.global_backup.title', { ns: 'activities' }) %>";
             this.individualDataExtension = "json";
             this.globalDataExtension = "ndjson";
         }
 
+        /**
+         * Set variables that need the class to have been created
+         * @param {object} activityTypeInfo - object containing the info of the painter
+         */
         setupAfterCreation(activityTypeInfo) { }
         
 
-        // Menus
+        // --- MENUS --- 
         
         /**
-         * Render the create/edit extra form for the specific activity type
+         * Paint the create/edit extra form for the specific activity type
          * @param {object} activity - object containing the activity info
          */
         paintExtraForm(activity) { }
@@ -115,7 +134,7 @@
          * @returns {object} - object containing the activity info
          */
         getActivityInfoFromForm(form) { 
-            let activity = { }
+            const activity = { }
 
             // By default, just get the name and the type
             activity.activity_name = form.activityName;
@@ -130,27 +149,36 @@
          * @param {object} errorbox - jquery object reference of the error in the form
          */
         submitCreateActivityForm(form, errorbox) {
+            // Defined on the simlet_activities partial
             createActivity(this.getActivityInfoFromForm(form), errorbox);
         }
         
         /**
          * Handle the submission of the edit activity form
-         * @param {object} form - object containing the info extracted from the form
+         * @param {number} activityId - id of the activity to edit
+         * @param {object} activityInfo - object containing the info extracted from the form
          * @param {object} errorbox - jquery object reference of the error in the form
          */
-        submitEditActivityForm(form, errorbox) {
-            let activityInfo = this.getActivityInfoFromForm(form);
-            
+        submitEditActivityForm(activityId, activityInfo, errorbox) {
             // Compare the previous activity info with the updated one (trimming the new activity 
             // name before to check if the name will be the same after processing the string)
             activityInfo.activity_name = Utils.trimString(activityInfo.activity_name);
-            if (JSON.stringify(prevActivityInfo) === JSON.stringify(activityInfo)) {
+            
+            let changesFound = false;
+            for (const [key, value] of Object.entries(activityInfo)) {
+                if (prevActivityInfo[key] != null && prevActivityInfo[key] != value) {
+                    changesFound = true;
+                    break;
+                }
+            }
+            
+            if (!changesFound) {
                 Utils.toggleSubmit();
-                errorbox.text("<%- t('forms.edit.error.no_changes', { ns : 'commons' }) %>");
+                errorbox.text("<%- t('forms.edit.error.no_changes', { ns: 'commons' }) %>");
                 return false;
             }
 
-            editActivity(form.editingActivityId, activityInfo, errorbox);
+            editActivity(activityId, activityInfo, errorbox);
         }
 
 
@@ -161,16 +189,10 @@
          * @param {string} resultType - type of result of data(full/code/traces)
          */
         showBackupData(activityId, participantId, resultType) {
-            let errorHeading = "<%- t('activities.backup.load.error_toast.heading', { ns : 'activities' }) %>";
+            const errorHeading = "<%- t('activities.backup.load.error_toast.heading', { ns: 'activities' }) %>";
             Simva.getActivityResult(activityId, participantId, resultType, (error, result) => {
                 if (error) {
-                    $.toast({
-                        heading: errorHeading,
-                        text: error.responseJSON ? error.responseJSON.message : error.message || error,
-                        position: 'top-right',
-                        icon: 'error',
-                        stack: false
-                    });
+                    Utils.showToast(errorHeading, Utils.getErrorMessage(error), "error");
                     return;
                 } 
                 Utils.openResultContent(result[participantId], errorHeading);
@@ -183,18 +205,12 @@
          * @param {number} participantId - id of the participant to show the LRS data from
          */
         showLRSData(activityId, participantId) {
-            let errorHeading = "<%- t('activities.lrs.load.error_toast.heading', { ns : 'activities' }) %>";
+            const errorHeading = "<%- t('activities.lrs.load.error_toast.heading', { ns: 'activities' }) %>";
             const participant = getUserFromId(participantId);
             const activity = getActivityFromId(activityId);
-            Simva.getActivityLRSData(activityId, participant ? participant.username : null, { simletId: simletId, sessionId: activity.session_id }, (error, result) => {
+            Simva.getActivityLRSData(activityId, participant ? participant.username: null, { simletId: simletId, sessionId: activity.session_id }, (error, result) => {
                 if (error) {
-                    $.toast({
-                        heading: errorHeading,
-                        text: error.responseJSON ? error.responseJSON.message : error.message || error,
-                        position: 'top-right',
-                        icon: 'error',
-                        stack: false
-                    });
+                    Utils.showToast(errorHeading, Utils.getErrorMessage(error), "error");
                     return;
                 } 
                 Utils.openResultContent(result.data, errorHeading);
@@ -202,7 +218,7 @@
         }
 
 
-        // Functionality 
+        // --- FUNCTIONALITY --- 
 
         /**
          * Download (from the backup) the data of an entire activity or a participant 
@@ -211,16 +227,10 @@
          * @param {string} resultType - type of the result data(full/code/traces)
          */
         downloadBackupData(activityId, participantId, type) {
-            let errorHeading = "<%- t('activities.backup.download.error_toast.heading', { ns : 'activities' }) %>";
+            const errorHeading = "<%- t('activities.backup.download.error_toast.heading', { ns: 'activities' }) %>";
             Simva.getActivityResult(activityId, participantId, type, (error, result) => {
                 if (error) {
-                    $.toast({
-                        heading: errorHeading,
-                        text: error.responseJSON ? error.responseJSON.message : error.message || error,
-                        position: 'top-right',
-                        icon: 'error',
-                        stack: false
-                    });
+                    Utils.showToast(errorHeading, Utils.getErrorMessage(error), "error");
                     return;
                 }
 
@@ -245,19 +255,13 @@
          * @param {number} participantId - id of the participant to download the LRS data from 
          */
         downloadLRSData(activityId, participantId) {
-            let errorHeading = "<%- t('activities.lrs.download.error_toast.heading', { ns : 'activities' }) %>";
+            const errorHeading = "<%- t('activities.lrs.download.error_toast.heading', { ns: 'activities' }) %>";
             const participant = getUserFromId(participantId);
             const activity = getActivityFromId(activityId);
             const session = getSessionFromId(activity.session_id);
-            Simva.getActivityLRSData(activityId, participant ? participant.username : null, { simletId: simletId, sessionId: activity.session_id }, (error, result) => {
+            Simva.getActivityLRSData(activityId, participant ? participant.username: null, { simletId: simletId, sessionId: activity.session_id }, (error, result) => {
                 if (error) {
-                    $.toast({
-                        heading: errorHeading,
-                        text: error.responseJSON ? error.responseJSON.message : error.message || error,
-                        position: 'top-right',
-                        icon: 'error',
-                        stack: false
-                    });
+                    Utils.showToast(errorHeading, Utils.getErrorMessage(error), "error");
                     return;
                 }
                 
@@ -281,19 +285,13 @@
             Simva.getMinioDataUrl(activityId, (error, result) => {
                 showActivityDownloadFormButtons(downloadActivityId);
                 
-                let errorHeading = "<%- t('activities.backup.download.error_toast.heading', { ns : 'activities' }) %>";
+                const errorHeading = "<%- t('activities.backup.download.error_toast.heading', { ns: 'activities' }) %>";
                 if (error) {
-                    $.toast({
-                        heading: errorHeading,
-                        text: error.responseJSON ? error.responseJSON.message : error.message || error,
-                        position: 'top-right',
-                        icon: 'error',
-                        stack: false
-                    });
-                    return;
+                    $("#download_form_error").text(`${errorHeading}: ${Utils.getErrorMessage(error)}`);
+                    return false;
                 }
 
-                console.log('Minio URL for backup:', result);
+                console.log("Minio URL for backup:", result);
                 const activity = getActivityFromId(activityId);
                 const session = getSessionFromId(activity.session_id);
                 const filename = `${getActivityFilenamePrefix(session, activity)}-${this.supportedType}_backup.${this.globalDataExtension}`;
@@ -311,27 +309,21 @@
             Simva.getActivityResult(activityId, null, resultType, (error, result) => {
                 showActivityDownloadFormButtons(downloadActivityId);
                 
-                let errorHeading = "<%- t('activities.backup.download.error_toast.heading', { ns : 'activities' }) %>";
+                const errorHeading = "<%- t('activities.backup.download.error_toast.heading', { ns: 'activities' }) %>";
 				if (error) {
-					$.toast({
-                        heading: errorHeading,
-                        text: error.responseJSON ? error.responseJSON.message : error.message || error,
-                        position: 'top-right',
-                        icon: 'error',
-                        stack: false
-                    });
-                    return;
+                    $("#download_form_error").text(`${errorHeading}: ${Utils.getErrorMessage(error)}`);
+                    return false;
 				}
                 
                 const activity = getActivityFromId(activityId);
                 const session = getSessionFromId(activity.session_id);
                 let filename = getActivityFilenamePrefix(session, activity);
 
-                let zip = new JSZip();
+                const zip = new JSZip();
                 let hasResults = false;
-                let downloadPromises = [];
-                for (const participantId in result) {
-                    if (result.hasOwnProperty(participantId) && result[participantId] != null) {
+                const downloadPromises = [];
+                for (const participantId of result) {
+                    if (Object.hasOwn(result, participantId) && result[participantId] != null) {
                         downloadPromises.push(
                             fetch(result[participantId])
                             .then((response) => {
@@ -389,7 +381,7 @@
         }
 
         getParticipantKeys(participant) {
-            let keys = [];
+            const keys = [];
             if (participant && participant.user_id !== undefined && participant.user_id !== null) {
                 keys.push(String(participant.user_id));
             }
@@ -417,39 +409,39 @@
             }
             const keys = this.getParticipantKeys(participant);
             for (let i = 0; i < keys.length; i++) {
-                if (Object.prototype.hasOwnProperty.call(map, keys[i])) {
+                if (Object.hasOwn(map, keys[i])) {
                     return map[keys[i]];
                 }
             }
             return undefined;
         }
         
-        getTotalActiveParticipants(activity, participants) {
-            let total = participants.length;
-            participants.forEach((participant) => {
-                if (!isUserIdInSession(activity.session_id, participant.user_id)) {
-                    total--;
-                }
-            });
-            return total;
+        getParticipantRowId(activity, participant) {
+            const participantKey = this.getParticipantKey(participant);
+            return `act_${Object.hasOwn(Object(activity), "activity_id") ? activity.activity_id : activity}_user_${participantKey}`;
         }
 
         
-        // Render
+    	// --- RENDER ---
         
-        // Basic activity card rendering
+        // --- BASIC ACTIVITY CARD RENDERING ---
 
-        addActivityCard(session, activity, sessionCard) {
-            // Add the session card synchronously to ensure they appear in order
-            const card = $("#activity_template .activity").clone();
+        /**
+         * Add the activity card synchronously to ensure they appear in order
+         * @param {object} session - object containing the info of the session the activity belongs to
+         * @param {object} activity - object containing the activity info
+         * @param {object} sessionCard - jquery object reference of the card element of the session the activity belongs to
+         * @param {Set} allParticipantsIds - set with the ids of all the participants the activity has EVER had assigned
+         */
+        addActivityCard(session, activity, sessionCard, allParticipantsIds) {
+            const card = $("#activity_template").find(".activity").clone();
             sessionCard.find(".activities").append(card);
-            card.find(".kebab-dropdown").hide();
 
             card.data(ACTIVITY_DATA_ID_KEY, activity.activity_id);
             card.data(ACTIVITY_DATA_NAME_KEY, activity.activity_name);
             card.attr("id", `activity_${activity.activity_id}`);
 
-            this.fillActivityCard(session, activity, card);
+            this.fillActivityCard(session, activity, card, allParticipantsIds);
         }
 
         /**
@@ -457,24 +449,29 @@
          * @param {object} activity - object containing the activity info
          * @param {object} card - jquery object reference of the card element
          */
-        async fillActivityCard(session, activity, card) {
-            card.addClass(`t${activity.activity_type}`);
-            card.find(".activityName").text(activity.activity_name);
+        async fillActivityCard(session, activity, card, allParticipantsIds) {
+            const kebabButton = card.find(".kebab");
+            const kebabDropdown = kebabButton.find(".kebab-dropdown");
+
+            const anchorName = `--kebab-button-activity-${activity.activity_id}`;
+            kebabButton.css("anchor-name", anchorName);
+            kebabDropdown.css("position-anchor", anchorName);
+            
+            card.addClass(activity.activity_type);
+            card.find(".activity-title").text(activity.activity_name);
 
             card.find(".subtitle").attr("title", this.description);
             card.find(".subtitle").text(this.simple_name);
 
-            card.find(".initCompProgress").attr("id", `init_comp_progress_${activity.activity_id}`);
-
             // toggleActivityTable(activity.activity_id);
 
-            let participants = [];
-            Object.keys(activity.data.completion).forEach((participantId) => {
+            const participants = [];
+            for (const participantId of allParticipantsIds) {
                 const participant = getUserFromId(participantId);
                 if (participant != null) {
                     participants.push(participant);
                 }
-            });
+            };
             
             this.fillParticipantsTable(card, activity, participants);
             this.updateParticipants(activity, participants);
@@ -483,11 +480,11 @@
         }
 
 
-        fillParticipantsTable(card, activity, participants, checkbox = false, progress = true, result = true) {
-            const table = card.find("table tbody");
+        fillParticipantsTable(card, activity, participants, progress = true, completion = false, result = true) {
+            const table = card.find("table").find("tbody");
 
-            participants.forEach((participant) => {
-                const row = $("#activity_participant_template tr").clone();
+            for (const participant of participants) {
+                const row = $("#activity_participant_template").find("tr").clone();
                 row.data(USER_DATA_ID_KEY, participant.user_id);
                 table.append(row);
 
@@ -496,62 +493,52 @@
                     row.addClass("off");
                 }
 
-                const participantKey = this.getParticipantKey(participant);
-                row.attr("id", `user_${activity.activity_id}_${participantKey}`);
-                row.find(".actProgress").attr("id", `progress_${activity.activity_id}_${participantKey}`);
-                row.find(".compProgress").attr("id", `completion_${activity.activity_id}_${participantKey}`);
-                row.find(".lrsProgress").attr("id", `lrs_${activity.activity_id}_${participantKey}`);
-                row.find(".resProgress").attr("id", `result_${activity.activity_id}_${participantKey}`);
+                row.attr("id", this.getParticipantRowId(activity, participant));
 
                 const username = this.getUsernameOrToken(participant);
                 if (activity.data && activity.data.openable) {
                     row.find("a").text(username);
-                    row.find("a").attr("id", `${activity.activity_id}_${participantKey}_target`);
                 }
                 else {
-                    row.find(".username").text(username);
+                    row.find(".username-col").text(username);
                     row.find("a").remove();
                 }
-
-                if (checkbox) {
-                    const col = row.find(".compProgress");
-                    col.text("");
-                    col.append($("<input>", { type: "checkbox" }));
-                }
-            });
+            }
             
-            // Remove the activity progress column from the table
+            // Remove the progress column from the table
             if (!progress) {
-                card.find(".actProgress").remove();
+                card.find(".progress-col").remove();
             }
-            // Remove the activity completion column(the one with the checkbox) from the table
-            if (!checkbox) {
-                card.find(".compProgress").remove();
+            // Remove the completion column(the one with the checkbox) from the table
+            if (!completion) {
+                card.find(".completion-col").remove();
             }
-                        // Remove the activity result column from the table
+            // Remove the activity result column from the table
             if (!result) {
-                card.find(".resProgress").remove();
+                card.find(".backup-col").remove();
             } 
         }
 
         async paintActivitySessionStatusAndPermissions(session, card) {
     		// By default, hide every button that can modify the activity info 
-		    card.find(".icon-edit").hide();
-		    card.find(".icon-delete").hide();
+		    card.find(".kebab").find(".icon-edit").hide();
+		    card.find(".kebab").find(".icon-delete").hide();
+            card.find("a").css("pointer-events", "none");
 
             // Only the users with permissions other than read can use the hidden buttons,
             if (simlet.current_user_permission !== "READ") { 
-    		    card.find(".icon-edit").show();
+    		    card.find(".kebab").find(".icon-edit").show();
                 
-                // The activity can only be deleted if the session isn't finished
+                // The activity can only be deleted and its links can only be accessed if the session isn't finished
                 if (session.session_status != SESSION_FINISHED_STATUS) {
-		            card.find(".icon-delete").show();
+		            card.find(".kebab").find(".icon-delete").show();
+                    card.find("a").css("pointer-events", "unset");
                 }
             } 
         }
 
 
-        // Activity card table rendering
+        // --- ACTIVITY CARD TABLE RENDERING ---
 
         /**
          * Update the participants table to display their status
@@ -559,9 +546,16 @@
          * @param {Array} participants - Array of objects containing the session participants info
          */
         updateParticipants(activity, participants) {
-            this.paintActivityInit(activity, activity.data.init, participants);
+            let total = participants.length;
+            for (const participant of participants) {
+                if (!isUserIdInSession(activity.session_id, participant.user_id)) {
+                    total--;
+                }
+            };
+            
+            this.paintActivityInit(activity, activity.data.init, participants, total);
             this.paintActivityProgress(activity, activity.data.progress, participants);
-            this.paintActivityCompletion(activity, activity.data.completion, participants);
+            this.paintActivityCompletion(activity, activity.data.completion, participants, total);
             this.paintActivityResult(activity, activity.data.result, participants);
             this.paintActivityLRS(activity, activity.data.progress, participants);
             if (activity.data.openable) {
@@ -570,8 +564,7 @@
         }
 
         
-        paintActivityInit(activity, status, participants) {
-            let total = this.getTotalActiveParticipants(activity, participants);
+        paintActivityInit(activity, status, participants, total) {
             if (!status) {
                 // Even without status, update total if we have participant count
                 if (total > 0) {
@@ -582,112 +575,93 @@
 
             // Count how many participants have initialized 
             let done = 0;
-            participants.forEach((participant) => {
-                const participantKey = this.getParticipantKey(participant);
+            for (const participant of participants) {
                 const value = this.getParticipantMappedValue(status, participant);
                 
                 if (value === true || (typeof value === "number" && value >= 1)) {
-                    // Participants that aren't allocated to this session anymore keep their
-                    // status, but aren't counted in the initialized progress
+                    // Participants that aren't allocated to this session anymore keep
+                    // their status, but aren't counted in the initialized progress
                     if (isUserIdInSession(activity.session_id, participant.user_id)) {
                         done++;
                     }
-                    this.paintParticipantInit(activity.activity_id, participantKey);
                 }
-                else {
-                    this.paintParticipantNotInit(activity.activity_id, participantKey);
-                }
-            });
+                this.paintParticipantInit(activity, participant, value === true || (typeof value === "number" && value >= 1));
+            };
 
             this.paintInitBarProgress(activity.activity_id, total, done);
         }
 
-        // Paint a single participant row as not initialized
-        paintParticipantNotInit(activityId, participantId) {
-            // Set the participant progress bar to --- and make the progress, completion 
-            // and result columns to the same color to mark it hasn't initialized
-            $(`#progress_${activityId}_${participantId} span`).html($("<done>---</done>"));
-            $(`#progress_${activityId}_${participantId}`).removeClass('progress');
+        // Paint the specified participant row as initialized/not initialized
+        paintParticipantInit(activity, participant, init) {
+            const row = $(`#${this.getParticipantRowId(activity, participant)}`);
+            // Reset the row color
+            row.find("td").removeClass("init partial done");
+            row.find(".progress-bar").removeClass("init partial done");
 
-            $(`#completion_${activityId}_${participantId}`).removeClass("red yellow green");
-            $(`#result_${activityId}_${participantId}`).removeClass("red yellow green");
-            $(`#lrs_${activityId}_${participantId}`).removeClass("red yellow green");
-
-            // Hide the result and LRS buttons of participants that haven't initialized
-            $(`#result_${activityId}_${participantId}`).text("---");
-            $(`#lrs_${activityId}_${participantId}`).text("---");
-        }
-        
-        // Paint a single participant row as initialized
-        paintParticipantInit(activityId, participantId) {
-            // Set the participant progress bar to 0% and the completion and result columns colors to match the empty progress bar
-            $(`#progress_${activityId}_${participantId} .done`).css('width', '0%');
-            $(`#progress_${activityId}_${participantId} span`).html($("<done>0</done>")).append(" %");
-            $(`#progress_${activityId}_${participantId}`).addClass('progress');
-            $(`#progress_${activityId}_${participantId} .done`).addClass("partial");
-
-            $(`#completion_${activityId}_${participantId}`).removeClass("red yellow green");
-            $(`#completion_${activityId}_${participantId}`).addClass("red");
-            $(`#completion_${activityId}_${participantId} input[type="checkbox"]`).prop("checked", false);
-
-            $(`#result_${activityId}_${participantId}`).removeClass("red yellow green");
-            $(`#result_${activityId}_${participantId}`).addClass("red");
-
-            $(`#lrs_${activityId}_${participantId}`).removeClass("red yellow green");
-            $(`#lrs_${activityId}_${participantId}`).addClass("red");
+            // Reset the progress completion and completion checkbox
+            row.find(".progress-col").find(".progress-bar").find(".progress-bar-completion").css("width","0%");
+            row.find(".completion-col").find("input[type='checkbox']").prop("checked", false);
+            
+            // Hide the results columns icons
+            row.find(".lrs-col").find("> span").show();
+            row.find(".lrs-col-icons").hide();
+            row.find(".backup-col").find("> span").show();
+            row.find(".backup-col-icons").hide();
+            
+            if (!init) {
+                row.find(".progress-col").find(".progress-bar").find("span").text("---");
+            }
+            else {
+                row.find(".progress-col").find(".progress-bar").find("span").text("0%");
+                row.find(".progress-col").find(".progress-bar").addClass("init");
+                row.find("td:not(.username-col):not(.progress-col)").addClass("init");
+            }
         }
 
-        // Update the init progress of the activity top bar
+        // Update the init progress of the activity summary
         paintInitBarProgress(activityId, total, progress) {
             let visualProgress = Math.round((progress / total) * 1000) / 10;
             if (isNaN(visualProgress)) {
                 visualProgress = 0;
             }
-            $(`#init_comp_progress_${activityId} .partial`).css('width', `${visualProgress}%`);
 
-            $(`#activity_${activityId} .legend .total total`).text(total);
-            $(`#activity_${activityId} .legend .init done`).text(visualProgress);
-            $(`#activity_${activityId} .legend .init doneres`).text(progress);
+            const card = $(`#activity_${activityId}`);
+            card.find(".progress-info").find(".progress-bar").find(".partial").css("width", `${visualProgress}%`);
+            card.find(".legend").find(".total-users").find("total").text(total);
+            card.find(".legend").find(".init-users").find("done").text(visualProgress);
+            card.find(".legend").find(".init-users").find("doneres").text(progress);
         }
 
         
         paintActivityProgress(activity, status, participants) {
-            if (!status) {
-                return;
-            }
+            if (!status) return;
 
-            participants.forEach((participant) => {
-                const participantKey = this.getParticipantKey(participant);
+            for (const participant of participants) {
                 const value = this.getParticipantMappedValue(status, participant);
-
-                if (value != null && value !== 0) {
-                    this.paintParticipantProgress(activity.activity_id, participantKey, value);
-                }
-            });
+                this.paintParticipantProgress(activity, participant, value);
+            };
         }
 
-        // Paint the progress bar of a single participant
-        paintParticipantProgress(activityId, participantId, value) {
-            // Show the participant progress bar and completion and result columns in yellow (if the 
-            // activity, has been completed the color will be changed when checking the completion status)
-            let progress = Math.round(value * 1000) / 10;
-            $(`#progress_${activityId}_${participantId} .done`).css('width', `${progress}%`);
-            $(`#progress_${activityId}_${participantId} done`).text(progress);
+        // Paint the progress bar of the specified participant row
+        paintParticipantProgress(activity, participant, value) {
+            const row = $(`#${this.getParticipantRowId(activity, participant)}`);
+            // Reset the row color leaving the init one just in case the 
+            // progress is 0 but the participant has initialized the activity
+            row.find("td").removeClass("partial done");
 
-            $(`#completion_${activityId}_${participantId}`).removeClass("red yellow green");
-            $(`#completion_${activityId}_${participantId}`).addClass("yellow");
-            $(`#completion_${activityId}_${participantId} input[type="checkbox"]`).prop("checked", false);
-
-            $(`#result_${activityId}_${participantId}`).removeClass("red yellow green");
-            $(`#result_${activityId}_${participantId}`).addClass("yellow");
-            
-            $(`#lrs_${activityId}_${participantId}`).removeClass("red yellow green");
-            $(`#lrs_${activityId}_${participantId}`).addClass("yellow");           
+            if (value != null && value !== 0) {
+                const progress = Math.round(value * 1000) / 10;
+    
+                // Set the completion bar width to its progress value in % and 
+                // make the rest of the columns match the completion bar color
+                row.find(".progress-col").find(".progress-bar").find(".progress-bar-completion").css("width",`${progress}%`);
+                row.find(".progress-col").find(".progress-bar").find("span").text(`${progress}%`);
+                row.find("td:not(.username-col):not(.progress-col)").addClass("partial");
+            }
         }
 
         
-        paintActivityCompletion(activity, status, participants) {
-            let total = this.getTotalActiveParticipants(activity, participants);
+        paintActivityCompletion(activity, status, participants, total) {
             if (!status) {
                 // Even without status, update total if we have participant count
                 if (total > 0) {
@@ -698,224 +672,202 @@
 
             let done = 0;
 
-            participants.forEach((participant) => {
-                const participantKey = this.getParticipantKey(participant);
+            for (const participant of participants) {
                 const value = this.getParticipantMappedValue(status, participant);
 
                 // If the participant has completed the activity, make the progress bar and completion and result columns in green
                 if (value) {
-                    // Participants that aren't allocated to this session anymore keep their
-                    // status, but aren't counted in the completed progress
+                    // Participants that aren't allocated to this session anymore keep
+                    // their status, but aren't counted in the initialized progress
                     if (isUserIdInSession(activity.session_id, participant.user_id)) {
                         done++;
                     }
-                    $(`#progress_${activity.activity_id}_${participantKey} .done`).removeClass("partial");
-
-                    $(`#completion_${activity.activity_id}_${participantKey}`).removeClass("red yellow green");
-                    $(`#completion_${activity.activity_id}_${participantKey}`).addClass("green");
-                    $(`#completion_${activity.activity_id}_${participantKey} input[type="checkbox"]`).prop("checked", true);
-
-                    $(`#result_${activity.activity_id}_${participantKey}`).removeClass("red yellow green");
-                    $(`#result_${activity.activity_id}_${participantKey}`).addClass("green");
-
-
-                    $(`#lrs_${activity.activity_id}_${participantKey}`).removeClass("red yellow green");
-                    $(`#lrs_${activity.activity_id}_${participantKey}`).addClass("green");
                 }
-            });
+                this.paintParticipantCompletion(activity, participant, value);
+            };
             
             this.paintCompletionBarProgress(activity.activity_id, total, done);
         }
+
+        // Paint the specified participant row as completed
+        paintParticipantCompletion(activity, participant, value) {
+            const row = $(`#${this.getParticipantRowId(activity, participant)}`);
+
+            // Only if the participant has completed the activity, set the completion bar color to
+            // the completed color and make the rest of the columns match the done progress bar color
+            if (value) {
+                row.find(".progress-col").find(".progress-bar").find(".progress-bar-completion").addClass("done");
+                row.find("td:not(.username-col):not(.progress-col)").addClass("done");
+            }
+            // Otherwise, remove the completion color from the columns and progress bar
+            else {
+                row.find(".progress-col").find(".progress-bar").find(".progress-bar-completion").removeClass("done");
+                row.find("td").removeClass("done");
+            }
+            row.find(".completion-col").find("input[type='checkbox']").prop("checked", value);
+            
+            // The completion bar width doesn't get modified here since an activity can be completed without reaching 100% completion 
+        }
         
-        // Update the completion progress of the activity top bar
+        
+        // Update the completion progress of the activity summary
         paintCompletionBarProgress(activityId, total, progress) {
             let visualProgress = Math.round((progress / total) * 1000) / 10;
             if (isNaN(visualProgress)) {
                 visualProgress = 0;
             }
-            $(`#init_comp_progress_${activityId} .done`).css('width', `${visualProgress}%`);
 
-            $(`#activity_${activityId} .legend .total total`).text(total);
-            $(`#activity_${activityId} .legend .comp done`).text(visualProgress);
-            $(`#activity_${activityId} .legend .comp doneres`).text(progress);
+            const card = $(`#activity_${activityId}`);
+            card.find(".progress-info").find(".progress-bar").find(".done").css("width", `${visualProgress}%`);
+            card.find(".legend").find(".total-users").find("total").text(total);
+            card.find(".legend").find(".completed-users").find("done").text(visualProgress);
+            card.find(".legend").find(".completed-users").find("doneres").text(progress);
         }
 
 
         paintActivityResult(activity, results, participants, resultsInvalidValue = null) {
-            if (!results) {
-                return;
-            }
-            participants.forEach((participant) => {
-                const participantKey = this.getParticipantKey(participant);
-                const status = this.getParticipantMappedValue(results, participant);
-                
-                if (status != null && status != resultsInvalidValue) {
-                    this.paintParticipantResult(activity.activity_id, participantKey)
-                }
-                else {
-                    $(`#result_${activity.activity_id}_${participantKey}`).text("---");
-                }
-            });
-        }
-        
+            if (!results) return;
 
-        // Check if a participant has started the activity (its progress is a number >= 0, not ---)
-        hasProgress(activityId, participantId) {
-            const progress = parseFloat($(`#progress_${activityId}_${participantId} done`).text());
-            return !isNaN(progress) && progress >= 0;
+            for (const participant of participants) {
+                const status = this.getParticipantMappedValue(results, participant);
+                this.paintParticipantResult(activity, participant, status, resultsInvalidValue);
+            };
         }
         
-        // Paint the result column of a single participant
-        paintParticipantResult(activityId, participantId) {
-            const cell = $(`#result_${activityId}_${participantId}`);
-            cell.text("");
-            // Only show the buttons if the participant has started the activity (progress >= 0)
-            if (!this.hasProgress(activityId, participantId)) {
-                cell.text("---");
-                return;
+        // Paint the result column of the specified participant
+        paintParticipantResult(activity, participant, status, resultsInvalidValue) {
+            const row = $(`#${this.getParticipantRowId(activity, participant)}`);
+
+            if (status != null && status != resultsInvalidValue) {
+                row.find(".backup-col").find("> span").hide();
+                row.find(".backup-col-icons").show();
             }
-            const icons = $("#activity_participant_template .activity_backup_result").clone();
-            cell.append(icons);
+            else {
+                row.find(".backup-col").find("> span").show();
+                row.find(".backup-col-icons").hide();
+            }
         }
 
         paintActivityLRS(activity, results, participants) {
-            participants.forEach((participant) => {
-                const participantKey = this.getParticipantKey(participant);
-                this.paintParticipantLRS(activity.activity_id, participantKey);
-            });
+            if (!results) return;
+
+            for (const participant of participants) {
+                const value = this.getParticipantMappedValue(results, participant);
+                this.paintParticipantLRS(activity, participant, value);
+            };
         }
 
         // Paint the LRS column of a single participant
-        paintParticipantLRS(activityId, participantId) {
-            const cell = $(`#lrs_${activityId}_${participantId}`);
-            cell.text("");
-            // Only show the buttons if the participant has started the activity (progress >= 0)
-            if (!this.hasProgress(activityId, participantId)) {
-                cell.text("---");
-                return;
+        paintParticipantLRS(activity, participant, value) {
+            const row = $(`#${this.getParticipantRowId(activity, participant)}`);
+
+            if (value) {
+                row.find(".lrs-col").find("> span").hide();
+                row.find(".lrs-col-icons").show();
             }
-            const icons = $("#activity_participant_template .activity_lrs_result").clone();
-            cell.append(icons);
+            else {
+                row.find(".lrs-col").find("> span").show();
+                row.find(".lrs-col-icons").hide();
+            }
         }
 
         paintActivityTargets(activity, results, participants) {
-            if (!results) {
-                return;
-            }
-            participants.forEach((participant) => {
-                const participantKey = this.getParticipantKey(participant);
+            if (!results) return;
+
+            for (const participant of participants) {
                 const target = this.getParticipantMappedValue(results, participant);
                 if (target) {
-                    $(`#${activity.activity_id}_${participantKey}_target`).attr('href', target);
+                    const row = $(`#${this.getParticipantRowId(activity, participant)}`);
+                    row.find(".username-col").find("a").attr("href", target);
                 }
-            });
+            };
         }
 
 
-        // Activity card table updating
+        // --- ACTIVITY CARD TABLE UPDATING ---
 
         /**
-         * Update the progress of a specific participant (called by both init and progress events)
+         * Update the progress of the specified participant (called by both init and progress events)
          * @param {number} activityId - id of the activity that has the participant
-         * @param {number} participantId - id of the participant to update 
+         * @param {object} eventData - data of the event that triggers this function call. 
+         *                             Contains both the activity data and the participant data
          * @param {number} value - [0 - 1] progress value
          */
-        updateActivityProgress(activityId, participantId, value) {
-            const progress = parseInt($(`#progress_${activityId}_${participantId} done`).text());
-            
-            // If the activity wasn't initialized (the value is 0 and it wasn't a number), paint 
-            // the participant as initialized and update the initialized progress of the top bar
-            if (value == 0 && isNaN(progress)) {
-                this.paintParticipantInit(activityId, participantId, value);
+        updateActivityProgress(activityId, eventData, value) {
+            const activity = getActivityFromId(activityId);
 
-                // Participants that aren't allocated to this session anymore keep their
-                // status, but aren't counted in the initialized progress
-                if (isUserIdInSession(activityId, participantId)) {
-                    const total = parseInt($(`#activity_${activityId} .legend .total total`).text());
-                    let done = parseInt($(`#activity_${activityId} .legend .init doneres`).text());
-                    done++;
-                    this.paintInitBarProgress(activityId, total, done);
-                }
-            }
-            else {
-                this.paintParticipantProgress(activityId, participantId, value);
-            }
-            this.paintParticipantResult(activityId, participantId);
-            this.paintParticipantLRS(activityId, participantId);
-        }
+            const row = $(`#${this.getParticipantRowId(activityId, eventData)}`);
 
-        /**
-         * Update the completion of a specific participant
-         * @param {number} activityId - id of the activity that has the participant
-         * @param {number} participantId - id of the participant update 
-         * @param {number} completion - true if the activity will be set as completed for the participant, false otherwise 
-         */
-        updateActivityCompletion(activityId, participantId, completion) {
-            // The activity is initialized if its progress isn't NaN
-            const progress = parseInt($(`#progress_${activityId}_${participantId} done`).text());
-            const init = !(isNaN(progress));
+            // The activity was initialized if any of its columns had the init or done class
+            const wasInit = row.find(".init, .done").length > 0;
 
-            // The activity was completed if it was initialized AND the progress bar was green 
-            // (didn't have the partial class), OR if the completion or results column were green 
-            const wasCompleted = (init && !$(`#progress_${activityId}_${participantId} .done`).hasClass("partial")) || 
-                $(`#completion_${activityId}_${participantId}`).hasClass("green") || $(`#result_${activityId}_${participantId}`).hasClass("green");
-            
-            // If the completion won't be changed to the same value it had before
-            if (completion != wasCompleted) {
-                const total = parseInt($(`#activity_${activityId} .legend .total total`).text());
-                let done = parseInt($(`#activity_${activityId} .legend .comp doneres`).text());
+            // If the activity wasn't initialized or if it was initialized but the value is invalid, paint the 
+            // participant with the corresponding state and update the initialized progress of the activity summary
+            if (!wasInit || (wasInit && isNaN(value))) {
+                this.paintParticipantInit(activity, eventData, !isNaN(value));
 
-                // By default, the color of the progress, complete and completion columns
-                // will be green if the activity is completed and red otherwise 
-                let colorClass = completion ? "green" : "red";
+                // Participants that aren't allocated to this session anymore keep
+                // their status, but aren't counted in the initialized progress
+                const counts = activity != null && isUserIdInSession(activity.session_id, this.getParticipantKey(eventData));
+                if (counts) {
+                    const total = parseInt($(`#activity_${activityId}`).find(".legend").find(".total-users total").text());
+                    let done = parseInt($(`#activity_${activityId}`).find(".legend").find(".init-users").find("doneres").text());
 
-                // Participants that aren't allocated to this session anymore keep their
-                // status, but aren't counted in the completed progress
-                const count = isUserIdInSession(activityId, participantId);
-
-                // If the activity will be marked as completed, add another participant to
-                // the completed progress of the top bar and make its progress bar green
-                if (completion) {
-                    if (count) {
+                    if (!wasInit && !isNaN(value)) {
                         done++;
                     }
-                    $(`#progress_${activityId}_${participantId} .done`).removeClass("partial");
-                }
-                // Otherwise, remove a participant from the completed progress of the top bar
-                else {
-                    if (count) {
+                    else if (wasInit && isNaN(value)) {
                         done--;
                     }
                     
-                    // If the participant hasn't initialized the activity, the columns won't have any color
-                    if (!init) {
-                        colorClass = "";
-                    }
-                    // Otherwise, the columns will be yellow if the % is more than 0
-                    else if (progress > 0) {
-                        colorClass = "yellow";
-                    }
-
-                    // Make the progress bar yellow (unless the participant hasn't initalized the 
-                    // activity, in which case the progress bar will appear with no color)
-                    $(`#progress_${activityId}_${participantId} .done`).addClass("partial");
+                    this.paintInitBarProgress(activityId, total, done);
                 }
+            }
 
-                this.paintCompletionBarProgress(activityId, total, done);
-            
-                $(`#completion_${activityId}_${participantId}`).removeClass("red yellow green");
-                $(`#completion_${activityId}_${participantId}`).addClass(colorClass);
+            if (!isNaN(value)) {
+                this.paintParticipantProgress(activity, eventData, value);
+            }
 
-                $(`#result_${activityId}_${participantId}`).removeClass("red yellow green");
-                $(`#result_${activityId}_${participantId}`).addClass(colorClass);
+            this.paintParticipantResult(activity, eventData, isNaN(value) ? null : value);
+            this.paintParticipantLRS(activity, eventData, !isNaN(value));
+        }
 
-                $(`#lrs_${activityId}_${participantId}`).removeClass("red yellow green");
-                $(`#lrs_${activityId}_${participantId}`).addClass(colorClass);
+        /**
+         * Update the completion of the specified participant
+         * @param {number} activityId - id of the activity that has the participant
+         * @param {object} eventData - data of the event that triggers this function call
+         * @param {number} completion - true if the activity will be set as completed for the participant, false otherwise 
+         */
+        updateActivityCompletion(activityId, eventData, completion) {
+            const activity = getActivityFromId(activityId);
 
-                $(`#completion_${activityId}_${participantId} input[type="checkbox"]`).prop("checked", completion);
+            const row = $(`#${this.getParticipantRowId(activityId, eventData)}`);
 
-                this.paintParticipantResult(activityId, participantId);
-                this.paintParticipantLRS(activityId, participantId);
+            // The activity was completed if any of its columns had the done class
+            const wasCompleted = row.find(".done").length > 0;
+
+            // If the completion value change to a different value than the current one 
+            if (completion != wasCompleted) {
+                this.paintParticipantCompletion(activity, eventData, completion);
+                this.paintParticipantResult(activity, eventData, true);
+                this.paintParticipantLRS(activity, eventData, true);
+                
+                // Participants that aren't allocated to this session anymore update
+                // their status, but aren't counted in the completion progress
+                const counts = isUserIdInSession(activity.session_id, this.getParticipantKey(eventData));
+                if (counts) {
+                    const total = parseInt($(`#activity_${activityId}`).find(".legend").find(".total-users total").text());
+                    let done = parseInt($(`#activity_${activityId}`).find(".legend").find(".completed-users").find("doneres").text());
+
+                    if (completion) { 
+                        done++;
+                    }
+                    else {
+                        done--;
+                    }
+                    this.paintCompletionBarProgress(activityId, total, done);
+                    onUpdateSessionActivityCompletion(activityId, done);
+                }
             }
         }
     }

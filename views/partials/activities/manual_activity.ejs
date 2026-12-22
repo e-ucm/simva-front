@@ -4,88 +4,82 @@
 
 <!-- Template for the 3-dot menu of the activity  -->
 <div id="manual_extra_kebab_template" style="display: none;">
-    <li class="text-with-icon icon-activate"><%= t('activities.kebab.set_completion.title', { ns : 'activities' }) %></li>
-    <li class="text-with-icon icon-pause"><%= t('activities.kebab.unset_completion.title', { ns : 'activities' }) %></li>
+    <li class="text-with-icon icon-activate"><%= t('activities.kebab.set_completion.title', { ns: 'activities' }) %></li>
+    <li class="text-with-icon icon-pause"><%= t('activities.kebab.unset_completion.title', { ns: 'activities' }) %></li>
 </div>
 
 <!-- Template for the meta section of the activity -->
 <div id="manual_meta_template" style="display: none;">
-    <div class="manualMeta">
-        <i class="text-with-icon icon-url" style="margin-top: 5px;">   </i>
-        <ul>
-            <li class="storage"><%= t('activities.manual_activity.storage.title', { ns : 'activities' }) %><input type="checkbox" style="pointer-events: none;"></li> 
-            <li class="complete"><%= t('activities.manual_activity.completable.title', { ns : 'activities' }) %><input type="checkbox" style="pointer-events: none;"></li> 
-            <li class="restarted"><%= t('activities.manual_activity.restarted.title', { ns : 'activities' }) %><input type="checkbox" style="pointer-events: none;"></li> 
+    <span class="text-with-icon icon-url"><i>   </i></span>
+    <ul>
+        <li class="storage"><%= t('activities.manual_activity.storage.title', { ns: 'activities' }) %><input type="checkbox"></li> 
+        <li class="complete"><%= t('activities.manual_activity.completable.title', { ns: 'activities' }) %><input type="checkbox"></li> 
+        <li class="restarted"><%= t('activities.manual_activity.restarted.title', { ns: 'activities' }) %><input type="checkbox"></li> 
 
-        </ul>
-    </div>
+    </ul>
 </div>
 
 <!-- Template for the extra add/edit form of the activity -->
 <div id="manual_extra_form" style="display: none;">
-    <div class="activitySettingsCheckboxes">
-        <div class="activitySettigsCheckbox">
+    <div class="activity-form-activity-settings">
+        <div class="activity-settings-option">
             <input type="checkbox" id="manual_user_managed" name="user_managed">
-            <div class="tooltipLine">
-                <label for="manual_user_managed"><b><%= t('activities.manual_activity.completable.title', { ns : 'activities' }) %></b></label>
+            <div class="tooltip-line">
+                <label for="manual_user_managed"><b><%= t('activities.manual_activity.completable.title', { ns: 'activities' }) %></b></label>
                 <div class="tooltip">
-                    &#x1F6C8;
-                    <span class="tooltiptext">
-                        <%= t('activities.manual_activity.completable.description', { ns : 'activities' }) %>
-                    </span>
+                    <div class="tooltip-text">
+                        <%= t('activities.manual_activity.completable.description', { ns: 'activities' }) %>
+                    </div>
                 </div>
             </div>
         </div>
         
-        <div class="activitySettigsCheckbox">
+        <div class="activity-settings-option">
             <input type="checkbox" id="manual_restarted" name="restarted">
-            <div class="tooltipLine">
-                <label for="manual_restarted"><b><%= t('activities.manual_activity.restarted.title', { ns : 'activities' }) %></b></label>
+            <div class="tooltip-line">
+                <label for="manual_restarted"><b><%= t('activities.manual_activity.restarted.title', { ns: 'activities' }) %></b></label>
                 <div class="tooltip">
-                    &#x1F6C8;
-                    <span class="tooltiptext">
-                        <%= t('activities.manual_activity.restarted.description', { ns : 'activities' }) %>
-                    </span>
+                    <div class="tooltip-text">
+                        <%= t('activities.manual_activity.restarted.description', { ns: 'activities' }) %>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="tooltipLine">
-        <h3><%= t('activities.manual_activity.platform.title', { ns : 'activities' }) %></h3>
+    <div class="tooltip-line">
+        <h3><%= t('activities.manual_activity.platform.title', { ns: 'activities' }) %></h3>
         <div class="tooltip">
-            &#x1F6C8;
-            <span class="tooltiptext">
+            <div class="tooltip-text">
                 <ul>
-                    <li><b><%= t('activities.manual_activity.platform.web.title', { ns : 'activities' }) %></b>: <%= t('activities.manual_activity.platform.web.description', { ns : 'activities' }) %></li>
-                    <li><b><%= t('activities.manual_activity.platform.external.title', { ns : 'activities' }) %></b>: <%= t('activities.manual_activity.platform.external.description', { ns : 'activities' }) %></li>
+                    <li><b><%= t('activities.manual_activity.platform.web.title', { ns: 'activities' }) %></b>: <%= t('activities.manual_activity.platform.web.description', { ns: 'activities' }) %></li>
+                    <li><b><%= t('activities.manual_activity.platform.external.title', { ns: 'activities' }) %></b>: <%= t('activities.manual_activity.platform.external.description', { ns: 'activities' }) %></li>
                 </ul>
-            </span>
+            </div>
         </div>
     </div>
     
     <div class="tabs">
-        <span class="tab selected text-with-icon icon-gameplay-web" id="manual_web_tab_button" method="WEB" onclick="Utils.changeTab(this, 'manual_extra_form','manual_web')">
-            <%= t('activities.manual_activity.platform.web.title', { ns : 'activities' }) %>
-        </span>
-        <span class="tab text-with-icon icon-manual-external" id="manual_external_tab_button" method="EXTERNAL" onclick="Utils.changeTab(this, 'manual_extra_form','manual_external')">
-            <%= t('activities.manual_activity.platform.external.title', { ns : 'activities' }) %>
-        </span>
+        <button type="button" class="tab selected text-with-icon icon-gameplay-web" id="manual_web_tab_button" method="WEB" onclick="Utils.changeTab(this, 'manual_extra_form','manual_web')">
+            <%= t('activities.manual_activity.platform.web.title', { ns: 'activities' }) %>
+        </button>
+        <button type="button" class="tab text-with-icon icon-manual-external" id="manual_external_tab_button" method="EXTERNAL" onclick="Utils.changeTab(this, 'manual_extra_form','manual_external')">
+            <%= t('activities.manual_activity.platform.external.title', { ns: 'activities' }) %>
+        </button>
     </div>
     
-    <div id="manual_web" class="subform selected">
-        <div class="tooltipLine">
-            <h3><%= t('activities.manual_activity.platform.web.uri.title', { ns : 'activities' }) %></h3>
+    <div class="subform selected" id="manual_web">
+        <div class="tooltip-line">
+            <h3><%= t('activities.manual_activity.platform.web.uri.title', { ns: 'activities' }) %></h3>
             <div class="tooltip">
-                &#x1F6C8;
-                <span class="tooltiptext">
-                    <%= t('activities.manual_activity.platform.web.uri.description', { ns : 'activities' }) %>
-                </span>
+                <div class="tooltip-text">
+                    <%= t('activities.manual_activity.platform.web.uri.description', { ns: 'activities' }) %>
+                </div>
             </div>
         </div>
-        <input id="manual_uri" type="text" name="uri">
+        <input type="text" id="manual_uri" name="uri">
     </div>
-    <div id="manual_external" class="subform" style="display: none;">
+    <div class="subform" id="manual_external">
     </div>
 </div>
 
@@ -98,18 +92,25 @@
             super();
             
             this.supportedType = "manual";
-        	this.simple_name = "<%- t('activities.manual_activity.name', { ns : 'activities' }) %>";
-            this.description = "<%- t('about.activity_types.manual.description', { ns : 'about' }) %>";
+        	this.simple_name = "<%- t('activities.manual_activity.name', { ns: 'activities' }) %>";
+            this.description = "<%- t('about.activity_types.manual.description', { ns: 'about' }) %>";
         }
 
 
-        // Menus
+        // --- MENUS --- 
 
         paintExtraForm(activity) { 
-            $('#activity_extras').append($("#manual_extra_form").clone());
+            $("#activity_extras").append($("#manual_extra_form").clone());
 
-            Utils.changeTab("manual_web_tab_button", 'manual_extra_form','manual_web');
+            Utils.changeTab("manual_web_tab_button", "manual_extra_form","manual_web");
             $("#manual_extra_form").show();
+
+            // By default disable every field that could modify the behavior of the activity
+            $("#manual_extra_form").find("input[type='checkbox']").prop("disabled", true);
+            $("#manual_extra_form").find(".tab").prop("disabled", true);
+            $("#manual_extra_form").find("input[type='text']").prop("disabled", true);
+
+            let canEdit = true;
 
             // When editing an existing activity, update the form fields with the activity info 
             if (activity != null) {
@@ -118,18 +119,28 @@
                 
                 $("#manual_uri").val(activity.manual_ressource_url || "");
 
-                if (activity.manual_ressource_type === 'EXTERNAL') {
-                    Utils.changeTab("manual_external_tab_button", 'manual_extra_form','manual_external');
+                if (activity.manual_ressource_type === "EXTERNAL") {
+                    Utils.changeTab("manual_external_tab_button", "manual_extra_form","manual_external");
                 } else {
-                    Utils.changeTab("manual_web_tab_button", 'manual_extra_form','manual_web');
+                    Utils.changeTab("manual_web_tab_button", "manual_extra_form","manual_web");
                 }
+
+                const session = getSessionFromId(activity.session_id);
+                canEdit = session.session_status != SESSION_FINISHED_STATUS;
+            }
+
+            // Only enable the fields if the activity is new or if the session isn't finished
+            if (canEdit) {
+                $("#manual_extra_form").find("input[type='checkbox']").prop("disabled", false);
+                $("#manual_extra_form").find(".tab").prop("disabled", false);
+                $("#manual_extra_form").find("input[type='text']").prop("disabled", false);
             }
         }
 
         getActivityInfoFromForm(form) {
-            let activity = super.getActivityInfoFromForm(form);
+            const activity = super.getActivityInfoFromForm(form);
 
-            const method = $('#manual_extra_form .tab.selected').attr('method');
+            const method = $("#manual_extra_form").find(".tab.selected").attr("method");
 
             activity.manual_user_managed = form.user_managed === "on" ? true : false;
             activity.activity_trace_storage = true;     // Storage is always enabled for manual activities
@@ -143,9 +154,10 @@
         
         submitCreateActivityForm(form, errorbox) {
             // If the activity is a web activity with no url, show a message asking confirmation
-            const method = $('#gameplay_extra_form .tab.selected').attr('method');
+            const method = $("#manual_extra_form").find(".tab.selected").attr("method");
             if (method ==  "WEB" && (form.uri == "" || form.uri == null)) {
-                if (confirm(`<%- t('activities.new.web.no_url_message', { ns : 'activities' }) %>`)) {
+                if (confirm(`<%- t('activities.new.web.no_url_message', { ns: 'activities' }) %>`)) {
+                    // Defined on the simlet_activities partial
                     createActivity(this.getActivityInfoFromForm(form), errorbox);
                 }
                 else {
@@ -154,75 +166,77 @@
                 }
             }
             else {
+                // Defined on the simlet_activities partial
                 createActivity(this.getActivityInfoFromForm(form), errorbox);
             }
         }
 
-        // Functionality
+        // --- FUNCTIONALITY ---
         
 
-        // Render
+    	// --- RENDER ---
 
-        // Basic activity card rendering
+        // --- BASIC ACTIVITY CARD RENDERING ---
 
-        async fillActivityCard(session, activity, card) {
+        async fillActivityCard(session, activity, card, allParticipantsIds) {
             // Add the extra buttons to the 3-dot menu after the Tmon button
-            const extraKebab = $("#manual_extra_kebab_template li").clone();
+            const extraKebab = $("#manual_extra_kebab_template").find("li").clone();
             card.find(".kebab-dropdown").find(".icon-url").after(extraKebab);
 
             // Add the meta section and update the checkboxes based on the activity settings
-            const meta = $("#manual_meta_template .manualMeta").clone();
-            card.find(".activity-meta").append(meta);
-            meta.find(".storage input[type='checkbox']").attr("checked", activity.activity_trace_storage);
-            meta.find(".complete input[type='checkbox']").attr("checked", activity.manual_user_managed);
-            meta.find(".restarted input[type='checkbox']").attr("checked", activity.activity_can_be_restarted);
+            const meta = $("#manual_meta_template").clone();
+            meta.find(".storage").find("input[type='checkbox']").attr("checked", activity.activity_trace_storage);
+            meta.find(".complete").find("input[type='checkbox']").attr("checked", activity.manual_user_managed);
+            meta.find(".restarted").find("input[type='checkbox']").attr("checked", activity.activity_can_be_restarted);
 
             // Determine the type icon and subtitle based on the activity type
             let iconClass = "";
             let prevSimpleName = this.simple_name;
             
-            if (activity.manual_ressource_type === 'WEB') {
+            if (activity.manual_ressource_type === "WEB") {
                 iconClass = "icon-gameplay-web";
-                this.simple_name += " - <%- t('activities.manual_activity.platform.web.title', { ns : 'activities' }) %>"
-                this.description = "<%- t('activities.manual_activity.platform.web.description', { ns : 'activities' }) %>";
+                this.simple_name += " - <%- t('activities.manual_activity.platform.web.title', { ns: 'activities' }) %>"
+                this.description = "<%- t('activities.manual_activity.platform.web.description', { ns: 'activities' }) %>";
                 meta.find("i").text(activity.manual_ressource_url || "-");
             }
             else {
                 iconClass = "icon-manual-external";
-                this.simple_name += " - <%- t('activities.manual_activity.platform.external.title', { ns : 'activities' }) %>"
-                this.description = "<%- t('activities.manual_activity.platform.external.description', { ns : 'activities' }) %>";
-                meta.find(".icon-url").removeClass("icon-url");
+                this.simple_name += " - <%- t('activities.manual_activity.platform.external.title', { ns: 'activities' }) %>"
+                this.description = "<%- t('activities.manual_activity.platform.external.description', { ns: 'activities' }) %>";
+                meta.find(".icon-url").removeClass("text-with-icon icon-url");
             }
 
+            card.find(".activity-info").append(meta.children());
+            
             // Add the type icon next to the activity name
-            card.find(".activityName").addClass("text-with-icon").addClass(iconClass);
+            card.find(".activity-type").addClass(iconClass);
 
-            super.fillActivityCard(session, activity, card);
+            super.fillActivityCard(session, activity, card, allParticipantsIds);
             this.simple_name = prevSimpleName;
         }
 
-        fillParticipantsTable(card, activity, participants, checkbox = false, progress = true, result = true) {
-            super.fillParticipantsTable(card, activity, participants, true, false, false);
+        fillParticipantsTable(card, activity, participants, progress = false, completion = true, result = false) {
+            super.fillParticipantsTable(card, activity, participants, progress, completion, result);
         }
         
         async paintActivitySessionStatusAndPermissions(session, card) {
             super.paintActivitySessionStatusAndPermissions(session, card);
 
     		// By default, hide every button that can modify the activity info 
-		    card.find(".icon-activate").hide();
-		    card.find(".icon-pause").hide();
+		    card.find(".kebab").find(".icon-activate").hide();
+		    card.find(".kebab").find(".icon-pause").hide();
 
             // Only the users with permissions other than read can use the hidden buttons,
             if (simlet.current_user_permission !== "READ") { 
                 // The activity completion only be changed if the session isn't finished
                 if (session.session_status != SESSION_FINISHED_STATUS) {
-                    card.find(".icon-activate").show();
-                    card.find(".icon-pause").show();
+                    card.find(".kebab").find(".icon-activate").show();
+                    card.find(".kebab").find(".icon-pause").show();
                 }
             }
 
             // Disable the checkboxes if the activity is finished or if the user has read only permissions
-            card.find("table input:checkbox").prop("disabled", session.session_status === SESSION_FINISHED_STATUS || simlet.current_user_permission === "READ");
+            card.find("table").find("input:checkbox").prop("disabled", session.session_status === SESSION_FINISHED_STATUS || simlet.current_user_permission === "READ");
         }
     }
 
