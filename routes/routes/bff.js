@@ -179,7 +179,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
 
 
-    // TAGS
+    // --- TAGS ---
 
     // Get the all the existing tags
     router.get('/tags', auth, redirectToLogin, async (req, res, next) => {
@@ -266,7 +266,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
 
     
-    // SIMLETS + SCHEDULERS
+    // --- SIMLETS + SCHEDULERS ---
 
     // Get all the SIMLETs matching the query search parameters
     router.get('/studies', auth, redirectToLogin, async (req, res, next) => {
@@ -443,7 +443,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
 
 
-    // SHLINK
+    // --- SHLINK ---
 
     // Generate shlink for the specified SIMLET
     router.post('/simlets/:simletid/shlink', auth, redirectToLogin, async (req, res, next) => {
@@ -515,7 +515,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
     
     
-    // SESSIONS
+    // --- SESSIONS ---
     
     // Get all the sessions matching the query search parameters 
     router.get('/studies/:studyid/tests', auth, redirectToLogin, async (req, res, next) => {
@@ -541,7 +541,7 @@ module.exports = function(auth, redirectToLogin, config){
     
     // Add a new session
     router.post('/studies/:studyid/tests', auth, redirectToLogin, async (req, res, next) => {
-        Simva.addSessionToSimlet(req.params["studyid"], req.body, req.session.id, async (error, result) => {
+        Simva.addSession(req.params['studyid'], req.body, req.session.id, async (error, result) => {
             if(error) {
                 next(error.response?.data || error);
             } else {
@@ -578,7 +578,7 @@ module.exports = function(auth, redirectToLogin, config){
     
     // Get the specified session
     router.get('/studies/:studyid/tests/:testid', auth, redirectToLogin, async (req, res, next) => {
-        Simva.getSimletSession(req.params["studyid"], req.params["testid"], req.session.id, async (error, result) => {
+        Simva.getSesssion(req.params['studyid'], req.params['testid'], req.session.id, async (error, result) => {
             if(error) {
                 next(error.response?.data || error);
             } else {
@@ -720,7 +720,7 @@ module.exports = function(auth, redirectToLogin, config){
     router.post('/studies/:studyid/tests/:testid/set-tester', auth, redirectToLogin, async (req, res, next) => {
         const studyid = req.params['studyid'];
         const testid = req.params['testid'];
-        Simva.setTesterToSession(studyid, testid, req.session.id, async (error, result) => {
+        Simva.setTesterForSession(studyid, testid, req.session.id, async (error, result) => {
             if(error) {
                 next(error.response?.data || error);
             } else {
@@ -739,7 +739,7 @@ module.exports = function(auth, redirectToLogin, config){
     router.post('/studies/:studyid/tests/:testid/unset-tester', auth, redirectToLogin, async (req, res, next) => {
         const studyid = req.params['studyid'];
         const testid = req.params['testid'];
-        Simva.unsetTesterToSession(studyid, testid, req.session.id, async (error, result) => {
+        Simva.unsetTesterForSession(studyid, testid, req.session.id, async (error, result) => {
             if(error) {
                 next(error.response?.data || error);
             } else {
@@ -758,7 +758,7 @@ module.exports = function(auth, redirectToLogin, config){
     router.post('/studies/:studyid/tests/:testid/reset-tester', auth, redirectToLogin, async (req, res, next) => {
         const studyid = req.params['studyid'];
         const testid = req.params['testid'];
-        Simva.resetTesterToSession(studyid, testid, req.session.id, async (error, result) => {
+        Simva.resetTesterForSession(studyid, testid, req.session.id, async (error, result) => {
             if(error) {
                 next(error.response?.data || error);
             } else {
@@ -820,7 +820,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
     
 
-    // ACTIVITIES
+    // --- ACTIVITIES ---
 
     // Get all the activities in the specified session of the specified SIMLET
     router.get('/studies/:studyid/tests/:testid/activities', auth, redirectToLogin, async (req, res, next) => {
@@ -1374,7 +1374,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
 
 
-    // GROUPS
+    // --- GROUPS ---
 
     // Get all groups in the specified SIMLET matching the query search parameters
     router.get('/simlets/:simlet_id/groups', auth, redirectToLogin, async (req, res, next) => {
@@ -1489,6 +1489,26 @@ module.exports = function(auth, redirectToLogin, config){
         let simlet_id = req.params['simlet_id'];
         let groupid = req.params['groupid'];
         let sessionid = req.session.id;
+        Simva.getGroup(simlet_id, groupid, sessionid, async (error, result) => {
+            if(error) {
+                next(error.response?.data || error);
+            } else {
+                (await xasujs.trace(
+                xasujs.tracker().ALL.VERBS.ACTIVITYSTREAMSVOCABULARYPROFILE_ACCESSED,
+                xasujs.getGroupType(),
+                `/simlets/${simlet_id}/groups/${groupid}`,
+                userClientsListManager.getJWT(sessionid)
+                )).withResultExtensions(getCleanQuery(req)).send();
+                res.status(200).send(result);
+            }
+        })
+    });
+
+    // Get the complete info of the specified group from the specified SIMLET
+    router.get('/simlets/:simlet_id/groups/:groupid/complete', auth, redirectToLogin, async (req, res, next) => {
+        let simlet_id = req.params['simlet_id'];
+        let groupid = req.params['groupid'];
+        let sessionid = req.session.id;
         try {
             let group = await groupcontroler.getCompleteGroup(simlet_id, groupid, sessionid);
             (await xasujs.trace(
@@ -1575,7 +1595,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
 
 
-    // ALLOCATOR
+    // --- ALLOCATOR ---
 
     // Get all the existing allocator types
     router.get('/allocatortypes', auth, redirectToLogin, async (req, res, next) => {
@@ -1665,7 +1685,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
     
     
-    // PARTICIPANTS
+    // --- PARTICIPANTS ---
 
     // Get all the participants of the specified SIMLET
     router.get('/studies/:studyid/participants', auth, redirectToLogin, async (req, res, next) => {
@@ -1782,7 +1802,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
     
 
-    // USERS
+    // --- USERS ---
 
     // Get all users matching the query search parameters
     router.get('/users', auth, redirectToLogin, async (req, res, next) => {
@@ -1975,7 +1995,7 @@ module.exports = function(auth, redirectToLogin, config){
     });
     
     
-    // PERMISSIONS
+    // --- PERMISSIONS ---
 
     // Get the permissions info of all the supervisors of the specified SIMLET
     router.get('/studies/:studyid/permissions', auth, redirectToLogin, async (req, res, next) => {

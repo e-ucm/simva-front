@@ -1,18 +1,18 @@
 <%# views/study_view.ejs %>
  
 <script src="/src/lib/SSEClientManager.js"></script>
-<% extend('layout', { isLoggedIn: true, withDeviceAuth: false, withSSE: false,  withMenu: true }) %>
+<link href="/css/simlet-view.css" rel="stylesheet" type="text/css">
+
+<% extend("layout", { isLoggedIn: true, withDeviceAuth: false, withSSE: false,  withMenu: true }) %>
 
 <!-- Top part of the view, which includes the SIMLET name and the 3-dot menu button -->
-<div class="simletTop">
-	<h1 title="<%= t('simlets.decription.single', { ns : 'SIMLETs' }) %>">
-		<%= t('simlets.title.single', { ns : 'SIMLETs' }) %>: <span id="simlet_name"></span>
+<div class="card-top simlet-top">
+	<h1 title="<%= t('simlets.decription.single', { ns: 'SIMLETs' }) %>">
+		<%= t('simlets.title.single', { ns: 'SIMLETs' }) %>: <span id="simlet_name"></span>
 	</h1>
-	<img src="../images/icons/link.png" style="display: none;" onclick="copyShortURL()">
-	<div class="simletSettings">
-		<div class="kebab">
-			
-		</div>
+	<span class="text-with-icon icon-url" onclick="copyShortURL()" style="display: none;" ></span>
+	<div class="kebab">
+		
 	</div>
 </div>
 
@@ -20,84 +20,71 @@
 
 <!-- Needs to be added before other partials to allow them to use
 the elements and scripts defined in the simlet_commons partial -->
-<%- include('partials/simlet_commons') %>
-<% let partialsResources = { } %>
+<%- include("partials/simlet_commons") %>
+<% const partialsResources = { } %>
 
 <!-- Sessions/groups tabs -->
-<div id="study_tabs">
-	<div class="tabs studyTabsButtons">
-		<input id="sessions_tab_button" class="tab yellow selected" type="button" title="<%= t('sessions.tab.description', { ns : 'sessions' }) %>" onclick="openSessionsTab()" value="<%= t('sessions.title', { ns : 'sessions' }) %>">
-		<input id="users_tab_button" class="tab yellow" type="button" title="<%= t('users.tab.description', { ns : 'groups' }) %>" onclick="openUsersTab()" value="<%= t('users.title', { ns : 'groups' }) %>">
+<div id="simlet_tabs">
+	<div class="tabs simlet-tabs">
+		<button class="tab selected" id="sessions_tab_button" title="<%= t('sessions.tab.description', { ns: 'sessions' }) %>" onclick="openSessionsTab()"><%= t('sessions.title', { ns: 'sessions' }) %></button>
+		<button class="tab" id="users_tab_button" title="<%= t('users.tab.description', { ns: 'groups' }) %>" onclick="openUsersTab()"><%= t('users.title', { ns: 'groups' }) %></button>
 	</div>
 	
-	<div id="sessions_tab" class="subform studyTab selected">
+	<div class="subform simlet-tab selected" id="sessions_tab">
 		
-		<%- include('partials/simlet_sessions', { partialsResources: partialsResources }) %>
-		<%- include('partials/simlet_activities') %>
+		<%- include("partials/simlet_sessions", { partialsResources: partialsResources }) %>
+		<%- include("partials/simlet_activities") %>
 		
 		<!-- Common menu for downloading both sessions and activities data  -->
-		<div id="download_data_menu" class="new_element floating">
-			<div class="floater">
-				<div class="form" id="download_data_form">
-					<h1 id="downloadFormTitle">		</h1>
+		<div class="form" id="download_modal">
+			<h1 id="download_form_title">		</h1>
 
-					<div id="download_session_data" class="subform selected">
-						<!-- onClick functions defined on the simlet_sessions partial -->
-						<input class="yellow" id="session_data_download" type="button" value="<%= t('sessions.download.data.title', { ns : 'sessions' }) %>" onclick="downloadSessionData()">
-						<input class="yellow" id="session_test_data_download" type="button" value="<%= t('sessions.download.test_data.title', { ns : 'sessions' }) %>" onclick="downloadSessionTestData()">
-						
-						<div id="download_session_loader" style="margin-bottom: 20px;">
-							<div class="loader" style="margin-bottom: 10px;">
-								<div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
-							</div>
-							<p style="text-align: center;"><%= t('download.wait_message', { ns : 'commons' }) %></p>
+			<div class="subform selected" id="download_session_data">
+				<!-- onClick functions defined on the simlet_sessions partial -->
+				<button onclick="downloadSessionData()"><%= t('sessions.download.data.title', { ns: 'sessions' }) %></button>
+				<button id="session_test_data_download" onclick="downloadSessionTestData()"><%= t('sessions.download.test_data.title', { ns: 'sessions' }) %></button>
+				
+				<div id="download_session_loader">
+					<div class="loader">
+						<div class="lds-roller">
+							<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
 						</div>
 					</div>
-
-					<div id="download_activity_data" class="subform">
-						<!-- onClick functions defined on the simlet_activities partial -->
-						<input class="yellow" id="activity_data_download" type="button" value="<%= t('activities.download.data.title', { ns : 'activities' }) %>" onclick="downloadActivityData()">
-						<input class="yellow" id="activity_test_data_download" type="button" value="<%= t('activities.download.test_data.title', { ns : 'activities' }) %>" onclick="downloadActivityTestData()">
-						<input class="yellow" id="global_backup_download" type="button" value="<%= t('activities.download.global_backup.title', { ns : 'activities' }) %>" onclick="downloadGlobalActivityBackup()">
-						<input class="yellow" id="backup_download" type="button" value="<%= t('activities.download.users_backup.title', { ns : 'activities' }) %>" onclick="downloadUsersActivityBackup()">
-
-						<div id="download_activity_loader">
-							<div class="loader" style="margin-bottom: 10px;">
-								<div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
-							</div>
-							<p style="text-align: center;"><%= t('download.wait_message', { ns : 'commons' }) %></p>
-						</div>
-					</div>
+					<p class="download-message"><%= t('download.wait_message', { ns: 'commons' }) %></p>
 				</div>
 			</div>
+
+			<div class="subform" id="download_activity_data">
+				<!-- onClick functions defined on the simlet_activities partial -->
+				<button onclick="downloadActivityData()"><%= t('activities.download.data.title', { ns: 'activities' }) %></button>
+				<button id="activity_test_data_download" onclick="downloadActivityTestData()"><%= t('activities.download.test_data.title', { ns: 'activities' }) %></button>
+				<button id="global_backup_download" onclick="downloadGlobalActivityBackup()"><%= t('activities.download.global_backup.title', { ns: 'activities' }) %></button>
+				<button onclick="downloadUsersActivityBackup()"><%= t('activities.download.users_backup.title', { ns: 'activities' }) %></button>
+
+				<div id="download_activity_loader">
+					<div class="loader">
+						<div class="lds-roller">
+							<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+						</div>
+					</div>
+					<p class="download-message"><%= t('download.wait_message', { ns: 'commons' }) %></p>
+				</div>
+			</div>
+			<span class="error" id="download_form_error"></span>
 		</div>
 	</div>
 
-	<div id="users_tab" class="subform studyTab" style="display: none;">
+	<div class="subform simlet-tab" id="users_tab" style="display: none;">
 		
-		<%- include('partials/simlet_users', { partialsResources: partialsResources }) %>
+		<%- include("partials/simlet_users", { partialsResources: partialsResources }) %>
 		
 	</div>
-</div>
-
-<!-- Invisible table that gets filled when exporting a group as PDF. Needs to
- be included in this view to ensure it correctly renders on the print window-->
-<div id="pdf_printable">
-	<h3 id="printable_group_name">	</h3>
-	<table id="printable_table">
-		<thead>
-			<th style="width: 6%;"><%= t('print_table.number_col.title', { ns : 'groups' }) %></th>
-			<th style="width: 46%;"><%= t('print_table.name_col.title', { ns : 'groups' }) %></th>
-			<th style="width: 46%;" colspan="4"><%= t('print_table.code_col.title', { ns : 'groups' }) %></th>
-		</thead>
-		<tbody>
-
-		</tbody>
-	</table>
 </div>
 
 
 <script type="text/javascript">
+	$(".content").addClass("simlet");
+	
 	const simletId = "<%= study %>";
 	currSimletId = simletId;
 	
@@ -105,57 +92,64 @@ the elements and scripts defined in the simlet_commons partial -->
 	let simlet = null;
 
 	// Defined when loading the SIMLET info
-	let sessionsById = new Map();
-	let usersById = new Map();
-	let usersByUsername = new Map();
-	let sandboxGroupsByOwnerId = new Map();
-	let supervisorsIds = new Set();
+	const sessionsById = new Map();
+	const groupsById = new Map();
+	const participantsById = new Map();
+	const participantsByUsername = new Map();
+	const supervisorsById = new Map();
+	const supervisorsByUsername = new Map();
+	const coordinatorsById = new Map();
+	const coordinatorsByUsername = new Map();
+	const coordinatorsPermissionsById = new Map();
+	const sandboxGroupsByOwnerId = new Map();
 
 	// Stored to avoid having to fetch them every time the search parameters change 
 	// They don't need to contain all the data from the start since they're only neeeded
 	// when they're getting painted and when interacting with the elements they're painted on
-	let completeSessionsById = new Map();		// Defined on paintSessionBatch in the simlet_sessions partial 
-	let	completeActivitiesById = new Map();		// Defined on fillSessionCard in the simlet_sessions partial
-	let completeGroupsById = new Map();			// Defined on paintGroupBatch in the simlet_users partial
+	const completeSessionsById = new Map();			// Defined on paintSessionBatch in the simlet_sessions partial 
+	const completeActivitiesById = new Map();		// Defined on fillSessionCard in the simlet_sessions partial
+	const completeGroupsById = new Map();			// Defined on paintGroupBatch in the simlet_users partial
 
+	
 	// TODO: Declare platforms
 
 	
-	// Menus
+	// --- MENUS --- 
 
-	// Add the floating class to the content element to add space at the bottom 
-	// of the page so the floating button doesnt cover any other element
-	$(".content").addClass("floating");
-	$(".basic").hide();
+	$(".floating-button").hide();
 	
 	$(document).ready(function() {
 		// Create the SIMLET 3-dot button from the template and hide by default the buttons that change the SIMLET info
-		const kebab = $("#kebab_template .kebab-dropdown").clone();
-		$(".simletSettings .kebab").append(kebab);
-		kebab.find(".icon-edit").on("click", () => { openSimletForm(simletId); }).hide();
-		kebab.find(".icon-url").on("click", () => { openUrlSettingsForm(simletId, simlet.simlet_name); }).hide();
-		kebab.find(".icon-export").on("click", () => { exportSimlet(simletId); });
-		kebab.find(".icon-archive").on("click", (e) => { 
-			if(!$(e.target).hasClass("li-disabled") && simlet != null) {
+		const kebabButton = $(".simlet-top").find(".kebab");
+		const kebabDropdown = $("#kebab_template").find(".kebab-dropdown").clone();
+		kebabButton.append(kebabDropdown);
+
+		const anchorName = `--kebab-button-simlet-${simletId}`;
+		kebabButton.css("anchor-name", anchorName);
+		kebabDropdown.css("position-anchor", anchorName);
+		
+		kebabDropdown.find(".icon-edit").on("click", () => { openSimletForm(simletId); }).hide();
+		kebabDropdown.find(".icon-url").on("click", () => { openUrlSettingsForm(simletId, simlet.simlet_name); }).hide();
+		kebabDropdown.find(".icon-export").on("click", () => { exportSimlet(simletId); });
+		kebabDropdown.find(".icon-archive").on("click", (e) => { 
+			if (!$(e.target).hasClass("li-disabled") && simlet != null) {
 				archiveSimlet(simlet.simlet_id, simlet.simlet_name, true);
 			}
 		}).hide();
-		kebab.find(".icon-dearchive").on("click", () => {
+		kebabDropdown.find(".icon-dearchive").on("click", () => {
 			if (simlet != null) {
 				archiveSimlet(simlet.simlet_id, simlet.simlet_name, false);
 			}
 		}).hide();
-		kebab.find(".icon-delete").on("click", () => { deleteSimlet(simletId, simlet.simlet_name); }).hide();
+		kebabDropdown.find(".icon-delete").on("click", () => { deleteSimlet(simletId, simlet.simlet_name); }).hide();
 
 		// Delete the add and import SIMLET tabs from the name/description menu
 		$("#add_simlet_tabs").remove();
-		$("#import_simlet_tab").remove();
-		
 
 		// Get the current user, store it, and paint the rest of the SIMLET
 		Simva.getCurrentUser((error, result) => {
 			if (error) {
-				console.error("Error fetching current user:", error.responseJSON ? error.responseJSON.message : error.message || error);
+				console.error("Error fetching current user:", Utils.getErrorMessage(error));
 				currentUser = null;
 				// Optionally, display an error message to the user
 				alert("Error fetching user information. Some features may not work properly.");
@@ -173,8 +167,9 @@ the elements and scripts defined in the simlet_commons partial -->
 		});
 	});
 
+
 	const openSessionsTab = function() {
-		Utils.changeTab("sessions_tab_button", 'study_tabs','sessions_tab');
+		Utils.changeTab("sessions_tab_button", "simlet_tabs","sessions_tab");
 
 		// Check if the bottom has been reached just in case more results fit on the screen,
 		// since the check is based on the current tab height, it can be different when
@@ -183,7 +178,7 @@ the elements and scripts defined in the simlet_commons partial -->
 	}
 
 	const openUsersTab = function() {
-		Utils.changeTab("users_tab_button", 'study_tabs','users_tab');
+		Utils.changeTab("users_tab_button", "simlet_tabs","users_tab");
 
 		// Check if the bottom has been reached just in case more results fit on the screen,
 		// since the check is based on the current tab height, it can be different when
@@ -192,31 +187,36 @@ the elements and scripts defined in the simlet_commons partial -->
 	}
 	
 	const openSimletForm = function() {
-		Utils.toggleFormInFloating('simlet_form_menu');
+		Utils.toggleFormInFloatingModal("simlet_modal");
 		
-		$('#simlet_form_error').text("");
-		$('#edit_simlet_id').val(simletId);
+		$("#simlet_form_error").text("");
+		$("#edit_simlet_id").val(simletId);
 		
-		$("#simlet_form_title").text("<%- t('simlets.form.edit.title', { ns : 'SIMLETs' }) %>");
-		$("#simlet_name_desc_submit").val("<%- t('simlets.form.edit.submit', { ns : 'SIMLETs' }) %>");
+		$("#simle_form_title").text("<%- t('simlets.form.edit.title', { ns: 'SIMLETs' }) %>");
+		$("#simlet_name_desc_submit").val("<%- t('simlets.form.edit.submit', { ns: 'SIMLETs' }) %>");
 
-		$('#prev_simlet_name').val(simlet.simlet_name);
-		$('#prev_simlet_description').val(simlet.simlet_description);
+		$("#prev_simlet_name").val(simlet.simlet_name);
+		$("#prev_simlet_description").val(simlet.simlet_description);
 		
-		$('#simlet_name').val(simlet.simlet_name);
-		$('#simlet_description').val(simlet.simlet_description);
+		$("#simlet_name").val(simlet.simlet_name);
+		$("#simlet_description").val(simlet.simlet_description);
 	}
 	
 
 	// Declared on the simlet_commons partial
 	onEditSimlet = function(newSimletInfo) {
 		simlet = newSimletInfo;
-		$('#simlet_name').text(newSimletInfo.simlet_name);
+		$("#simlet_name").text(newSimletInfo.simlet_name);
 	}
 
 	// Declared on the simlet_commons partial
 	onDeleteSimlet = function(simletId) {
-		window.location.href="/simlets";
+		if (simlet == null || !simlet.simlet_archived) {
+			window.location.href="/simlets";
+		}
+		else {
+			window.location.href="/archived";
+		}
 	}
 	
 	// Declared on the simlet_commons partial
@@ -225,21 +225,21 @@ the elements and scripts defined in the simlet_commons partial -->
 		paintSimletStatusAndPermissions();
 
 		// Iterate over all sessions and repaint their status and permissions
-		$("#sessions .test").each(function() {
+		$("#sessions").find(".session").each(function() {
 			const card = $(this);
-			const data = $(this).closest(".test").data();
-			paintSessionStatusAndPermissions(sessionsById.get(data[SESSION_DATA_ID_KEY]), card);
+			const data = $(this).closest(".session").data();
+			paintSessionStatusAndPermissions(getSessionFromId(data[SESSION_DATA_ID_KEY]), card);
 		});
 
 		// Activities don't need to be handled since their buttons only depend on the session status
 
 		// Supervisors and oordinators don't need to be handled since they can still be modified regardless of the SIMLET status
 
-		// Iterate over all sessions and repaint their status and permissions
-		$("#groups .test").each(function() {
+		// Iterate over all groups and repaint their status and permissions
+		$("#groups").find(".group").each(function() {
 			const card = $(this);
-			const data = $(this).closest(".test").data();
-			paintGroupStatusAndPermissions(completeGroupsById.get(data[GROUP_DATA_ID_KEY]), card);
+			const data = $(this).closest(".group").data();
+			paintGroupStatusAndPermissions(getGroupFromId(data[GROUP_DATA_ID_KEY]), card);
 			paintParticipantsStatusAndPermissions(card);
 			paintAllocatorsStatusAndPermissions(card);
 		});
@@ -251,7 +251,7 @@ the elements and scripts defined in the simlet_commons partial -->
 	}
 	
 	
-	// Functionality
+	// --- FUNCTIONALITY ---
 
 	/**
 	 * Update the basic SIMLET info (name, description, and sessions, groups and tags ids)
@@ -266,20 +266,40 @@ the elements and scripts defined in the simlet_commons partial -->
 				simlet = result;
 				currSimletName = simlet.simlet_name;
 				
-				$('#simlet_name').text(simlet.simlet_name);
+				$("#simlet_name").text(simlet.simlet_name);
 				$("#simlet_tags").remove();
-				$(".simletTop").after(createTagsList(simlet.tags).attr("id", "simlet_tags"));
+				$(".simlet-top").after(createTagsList(simlet.tags).attr("id", "simlet_tags"));
 
-
+				updateFiltersTags();
+				updateAssignedTags();
+				
 				const promises = []
 
-				// Update the sessions (not complete) info if the stored sessions ids don't match with the SIMLET ones
+				// Update the (not complete) sessions and groups info if the stored ids don't match with the SIMLET ones
 				if ([...sessionsById.keys()].every(key => simlet.sessions.includes(key))) {
 					promises.push(
 						new Promise((resolve) => {
+							sessionsById.clear();
 							Simva.getSimletSessions(simletId, function(error, result) {
 								if (!error) {
-									sessionsById = new Map(result.map(obj => [obj.session_id, obj]));
+									for (const session of result) {
+										sessionsById.set(session.session_id, session);
+									}
+								}
+								resolve();
+							});
+						})
+					);
+				}
+				if ([...groupsById.keys()].every(key => simlet.groups.includes(key))) {
+					promises.push(
+						new Promise((resolve) => {
+							groupsById.clear();
+							Simva.getSimletGroups(simletId, function(error, result) {
+								if (!error) {
+									for (const group of result) {
+										groupsById.set(group.group_id, group);
+									}
 								}
 								resolve();
 							});
@@ -287,60 +307,86 @@ the elements and scripts defined in the simlet_commons partial -->
 					);
 				}
 
-				// Get only the sandbox groups and remove them from the SIMLET
-				// groups list to correctly paint the no groups message
+				// Get only the sandbox groups and remove them from the SIMLET groups list to correctly paint the no groups message
 				promises.push(
 					new Promise((resolve) => {
+						sandboxGroupsByOwnerId.clear();
 						Simva.getSimletGroups(simletId, { sandbox: true }, function(error, result) {
-							sandboxGroupsByOwnerId.clear();
 							if (!error) {
-								result.forEach((group) => {
+								for (const group of result) {
 									sandboxGroupsByOwnerId.set(group.group_owner_user_id, group);
 									const index = simlet.groups.indexOf(group.group_id);
 									if (index > -1) {
 										simlet.groups.splice(index, 1);
 									}
-								});
+								}
 								resolve();
 							}
 						});
 					})
 				);
 				
-				// Store/update all users (participants and supervisors) in the SIMLET 
+				// Store/update all users in the SIMLET 
 				promises.push(
+					// Participants
 					new Promise((resolve) => {
+						participantsById.clear();
+						participantsByUsername.clear();
 						Simva.getSimletParticipants(simletId, (error, result) => {
 							if (!error) {
-								result.forEach((participant) => {
-									usersById.set(participant.user_id, participant);
-									usersByUsername.set(participant.username, participant);
-								});
+								for (const participant of result) {
+									participantsById.set(participant.user_id, participant);
+									participantsByUsername.set(participant.username, participant);
+								}
 								resolve();
 							}
 						});
 					}),
+					// Supervisors
 					new Promise((resolve) => {
-						supervisorsIds.clear();
+						supervisorsById.clear();
+						supervisorsByUsername.clear();
 						Simva.getSimletPermissions(simletId, (error, result) => {
 							if (!error) {
-								result.forEach((supervisor) => {
-									supervisorsIds.add(supervisor.user_id);
-									usersById.set(supervisor.user_id, supervisor);
-									usersByUsername.set(supervisor.username, supervisor);
-								});
+								for (const supervisor of result) {
+									supervisorsById.set(supervisor.user_id, supervisor);
+									supervisorsByUsername.set(supervisor.username, supervisor);
+								}
 								resolve();
 							}
 						});
 					}),
 				);
-				
 
-				// Wait for all sessions (incomplete) info and/or users and participants to be stored/updated
-				// before trying to paint anything, since multiple async calls depend on them at the same time
-				// and there's no way to ensure which one will need the info first without making the rendering
-				// synchronous or trying to get the info multiple times just in case 
+				coordinatorsById.clear();
+		        coordinatorsByUsername.clear();
+				coordinatorsPermissionsById.clear();
+				promises.push(
+					// Coordinators by session permissions
+					...simlet.sessions.map((sessionId) => new Promise((resolve) => {
+							Simva.getSessionPermissions(simletId, sessionId, (error, result) => {
+								if (!error) {
+									for (const coordinator of result) {
+										registerCoordinator(coordinator);
+										coordinatorsPermissionsById.get(coordinator.user_id).sessions.add(sessionId);
+									};
+								}
+								resolve();
+							});
+						})
+					),
+				);
+				
+				
+				// Wait for all sessions (incomplete) info and users to be stored/updated before trying to paint anything, 
+				// since multiple async calls depend on them at the same time and there's no way to ensure which one will
+				// need the info first without making the rendering synchronous or trying to get the info multiple times
 				Promise.all(promises).then(() => {
+					// Remove the sandbox groups from the regular groups info
+					for (const [groupId, group] of sandboxGroupsByOwnerId) {
+						groupsById.delete(group.group_id);
+					}
+					
 					paintSimletStatusAndPermissions();
 					
 					if (paintAll) {
@@ -351,6 +397,7 @@ the elements and scripts defined in the simlet_commons partial -->
 						sessionsFilteringPagination.updateSearch();
 
 						paintSupervisors();
+						paintCoordinators();
 
 						// Update all the groups search parameters and calls its onSearch to paint them
 						// Defined in the simlet_groups partial
@@ -366,7 +413,7 @@ the elements and scripts defined in the simlet_commons partial -->
 				});
 			} 
 			else {
-				console.error(error.responseJSON ? error.responseJSON.message : error.message || error);
+				console.error(Utils.getErrorMessage(error));
 				if (callback != null && typeof callback === "function") {
 					callback();
 				}
@@ -374,41 +421,39 @@ the elements and scripts defined in the simlet_commons partial -->
 		});
 	}
 
+	// Store the coordinator info and its permissions
+	const registerCoordinator = function(coordinator) {
+        coordinatorsById.set(coordinator.user_id, coordinator);
+        coordinatorsByUsername.set(coordinator.username, coordinator);
 
+		if (!coordinatorsPermissionsById.has(coordinator.user_id)) {
+			coordinatorsPermissionsById.set(coordinator.user_id, {
+				coordinatorInfo: coordinator,
+				sessions: new Set(),
+			});
+		}
+		coordinatorsPermissionsById.get(coordinator.user_id).coordinatorInfo = coordinator;
+	}
+	
 	
 	const getSessionFromId = function(sessionId) {
-		if (completeSessionsById.has(Number(sessionId))) {
-			return completeSessionsById.get(Number(sessionId));
-		}
-		return null;
+		return completeSessionsById.get(Number(sessionId)) || sessionsById.get(Number(sessionId)) || null;
 	}
 
 	const getActivityFromId = function(activityId) {
-		if (completeActivitiesById.has(Number(activityId))) {
-			return completeActivitiesById.get(Number(activityId));
-		}
-		return null;
+		return completeActivitiesById.get(Number(activityId)) || null;
 	}
 
 	const getGroupFromId = function (groupId) {
-		if (completeGroupsById.has(Number(groupId))) {
-			return completeGroupsById.get(Number(groupId));
-		}
-		return null;
+		return completeGroupsById.get(Number(groupId)) || groupsById.get(Number(groupId)) || null;
 	}
 
 	const getUserFromId = function(userId) {
-		if (usersById.has(Number(userId))) {
-			return usersById.get(Number(userId));
-		}
-		return null;
+		return participantsById.get(Number(userId)) || supervisorsById.get(Number(userId)) || coordinatorsById.get(Number(userId)) || null;
 	}
 
 	const getUserFromUsername = function(username) {
-		if (usersByUsername.has(username)) {
-			return usersByUsername.get(username);
-		}
-		return null;
+		return participantsByUsername.get(username) || supervisorsByUsername.get(username) || coordinatorsByUsername.get(username) || null;
 	}
 
 	const getLatestCreatedSession = function() {
@@ -422,19 +467,20 @@ the elements and scripts defined in the simlet_commons partial -->
 	}
 
 
-	// Render
+	// --- RENDER ---
 
 	/**
 	 * Paint/hide the icon to copy the shlink next to the SIMLET title
 	 */
 	const paintShlink = async function() {
+		const iconUrl = $(".simlet-top").find("span.icon-url");
 		if (shlink != null && shlink.shortUrl != null && shlink.shortUrl != "") {
-			$(".simletTop img").show();
-			$(".simletTop img").attr("title", `<%- t('scheduler.shlink.copy.message', { ns : 'SIMLETs', shlink : '${shlink.shortUrl}' }) %>`);
+			iconUrl.show();
+			iconUrl.attr("title", `<%- t('scheduler.shlink.copy.message', { ns: 'SIMLETs', shlink: '${shlink.shortUrl}' }) %>`);
 		}
 		else {
-			$(".simletTop img").hide();
-			$(".simletTop img").attr("title", "");
+			iconUrl.hide();
+			iconUrl.attr("title", "");
 		}
 	}
 	
@@ -443,12 +489,12 @@ the elements and scripts defined in the simlet_commons partial -->
 	 * and current user permissions and activate them depending on all sessions' status  
 	 */
 	const paintSimletStatusAndPermissions = async function() {
-		const editButton = $(".simletTop .kebab .icon-edit");
-		const urlButton = $(".simletTop .kebab .icon-url");
-		const archiveButton = $(".simletTop .kebab .icon-archive");
-		const dearchiveButton = $(".simletTop .kebab .icon-dearchive");
-		const deleteButton = $(".simletTop .kebab .icon-delete");
-		const floatingAddButtons = $(".basic");
+		const editButton = $(".simlet-top").find(".kebab").find(".icon-edit");
+		const urlButton = $(".simlet-top").find(".kebab").find(".icon-url");
+		const archiveButton = $(".simlet-top").find(".kebab").find(".icon-archive");
+		const dearchiveButton = $(".simlet-top").find(".kebab").find(".icon-dearchive");
+		const deleteButton = $(".simlet-top").find(".kebab").find(".icon-delete");
+		const floatingAddButtons = $(".floating-button");
 		
 		// By default, hide every button that can modify the SIMLET info 
 		editButton.hide();
@@ -476,10 +522,10 @@ the elements and scripts defined in the simlet_commons partial -->
 
 				// Check if all sessions are finished
 				let allSessionsFinished = true;
-				sessionsById.forEach((session, id) => {
-																					// Defined in the simlet_sessions partial
+				for (const [sessionId, session] of sessionsById) {
 					allSessionsFinished = allSessionsFinished && session.session_status == SESSION_FINISHED_STATUS;
-				});
+																						// Defined in the simlet_sessions partial
+				}
 
 				// If all sessions are finished, enable the archive button
 				if (allSessionsFinished) {
@@ -503,25 +549,6 @@ the elements and scripts defined in the simlet_commons partial -->
 <!-- SSE -->
 <script type="text/javascript">
 	if (true)  {
-		const resolveParticipantKey = (activityId, data) => {
-			const candidates = [data.userId, data.user_id, data.participant_id, data.username, data.user]
-				.filter((candidate) => candidate !== undefined && candidate !== null)
-				.map((candidate) => String(candidate));
-
-			for (const candidate of candidates) {
-				if (
-					document.getElementById(`progress_${activityId}_${candidate}`) ||
-					document.getElementById(`completion_${activityId}_${candidate}`) ||
-					document.getElementById(`result_${activityId}_${candidate}`) ||
-					document.getElementById(`init_${activityId}_${candidate}`)
-				) {
-					return candidate;
-				}
-			}
-
-			return candidates[0];
-		};
-
 		// Create an instance of SSEClientManager
 		Simva.getSimletEventsPresignedUrl(simletId, function(error, result) {
 			if (error) return;
@@ -529,68 +556,62 @@ the elements and scripts defined in the simlet_commons partial -->
 			const sseClient = new SSEClientManager(result.url);
 
 			// Listen for connection open event
-			sseClient.on('open', () => {
-				console.log('Connection to SSE server established.');
+			sseClient.on("open", () => {
+				console.log("Connection to SSE server established.");
 			});
 
 			// Listen for general messages (default "message" event)
-			sseClient.on('message', (data) => {
-				console.debug('New message from server:', data);
+			sseClient.on("message", (data) => {
+				console.debug("New message from server:", data);
 				// Update UI or process data here
 			});
 
 			// Handle custom event types from the server (if applicable)
 			// Example: You might send events like "activity_initialized" from the server
-			sseClient.triggerEvent('activity_initialized');
-			sseClient.on('activity_initialized', (data) => {
-				const activityId = data.activity_id;
-				const painter = getActivityPainterByType(data.activity_type);
+			sseClient.triggerEvent("activity_initialized");
+			sseClient.on("activity_initialized", (eventData) => {
+				const painter = getActivityPainterByType(eventData.activity_type);
 				if (painter != null) {
-					painter.updateActivityProgress(activityId, resolveParticipantKey(activityId, data), 0);
+					painter.updateActivityProgress(eventData.activity_id, eventData, 0);
 					
 				}
 			});
 
 			// Handle custom event types from the server (if applicable)
 			// Example: You might send events like "activity_progressed" from the server
-			sseClient.triggerEvent('activity_progressed');
-			sseClient.on('activity_progressed', (data) => {
-				const activityId = data.activity_id;
-				const val = data.progress ?? data.value;
-				const painter = getActivityPainterByType(data.activity_type);
+			sseClient.triggerEvent("activity_progressed");
+			sseClient.on("activity_progressed", (eventData) => {
+				const painter = getActivityPainterByType(eventData.activity_type);
 				if (painter != null) {
-					painter.updateActivityProgress(activityId, resolveParticipantKey(activityId, data), val);
+					painter.updateActivityProgress(eventData.activity_id, eventData, eventData.progress ?? eventData.value);
 				}
 			});
 
 			// Handle custom event types from the server (if applicable)
 			// Example: You might send events like "activity_completed" from the server
-			sseClient.triggerEvent('activity_completed');
-			sseClient.on('activity_completed', (data) => {
-				const activityId = data.activity_id;
-				const status = data.status ?? data.value ?? true;
-				const painter = getActivityPainterByType(data.activity_type);
+			sseClient.triggerEvent("activity_completed");
+			sseClient.on("activity_completed", (eventData) => {
+				const painter = getActivityPainterByType(eventData.activity_type);
 				if (painter != null) {
-					painter.updateActivityCompletion(activityId, resolveParticipantKey(activityId, data), status);
+					painter.updateActivityCompletion(eventData.activity_id, eventData, eventData.status ?? eventData.value ?? true);
 				}
 			});
 			
-			sseClient.triggerEvent('survey_saved');
-			sseClient.on('survey_saved', (data) => {
+			sseClient.triggerEvent("survey_saved");
+			sseClient.on("survey_saved", (data) => {
 				if ($("#limesurvey_extra_form").is(":visible")) {
-					paintSurveysList(null, data.surveyId);
+					paintSurveysList(null, data.survey_id);
 				}
-				
 			});
 			
-			sseClient.triggerEvent('ping');
-			sseClient.on('ping', (data) => {
-				console.debug('ping:', data);
+			sseClient.triggerEvent("ping");
+			sseClient.on("ping", (data) => {
+				console.debug("ping:", data);
 			});
 
-			sseClient.triggerEvent('refresh_auth');
-			sseClient.on('refresh_auth', (data) => {
-				console.debug('refresh_auth:', data);
+			sseClient.triggerEvent("refresh_auth");
+			sseClient.on("refresh_auth", (data) => {
+				console.debug("refresh_auth:", data);
 				Simva.refreshAuth((error, data) => {
 					if (!error) {
 						console.debug(data);
@@ -599,7 +620,7 @@ the elements and scripts defined in the simlet_commons partial -->
 			});
 
 			// Close the SSE connection when it's no longer needed
-			window.addEventListener('beforeunload', () => {
+			window.addEventListener("beforeunload", () => {
 				if (sseClient) {
 					sseClient.closeConnection(); // Call closeConnection method
 				}

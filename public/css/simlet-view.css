@@ -1,0 +1,618 @@
+/* SIMLET view */
+.icon-activate.text-with-icon::before { mask-image: url("../images/icons/play-button.png"); }
+.icon-pause.text-with-icon::before { mask-image: url("../images/icons/pause.png"); }
+.icon-finish.text-with-icon::before { mask-image: url("../images/icons/stop-button.png"); }
+
+.icon-play.text-with-icon::before { mask-image: url("../images/icons/play-button.png"); }
+.icon-reset-tester.text-with-icon::before { mask-image: url("../images/icons/undo.png"); }
+.icon-tester.text-with-icon::before { mask-image: url("../images/icons/tube.png"); }
+.icon-unset-tester.text-with-icon::before { mask-image: url("../images/icons/clean.png"); }
+
+.icon-show.text-with-icon::before { mask-image: url("../images/icons/eye.png"); }
+.icon-hide.text-with-icon::before { mask-image: url("../images/icons/hidden.png"); }
+
+.icon-gear.text-with-icon::before { mask-image: url("../images/icons/setting.png"); }
+
+.expand-button {
+	--expand-button-size: 0.75em;
+
+	width: 0;
+	height: 0;
+
+	border-left: var(--expand-button-size) solid transparent;
+	border-right: var(--expand-button-size) solid transparent;
+	border-bottom: var(--expand-button-size) solid currentColor;
+	border-top: 0px solid transparent;
+
+	cursor: pointer;
+}
+.expand-button.collapsed {
+	border-left: var(--expand-button-size) solid transparent;
+	border-right: var(--expand-button-size) solid transparent;
+	border-top: var(--expand-button-size) solid currentColor;
+	border-bottom: 0px solid transparent;
+}
+
+
+:root {
+	--cards-spacing: var(--spacing-content_big);
+    --color-green_pastel: #adffad;
+	--color-yellow_pastel: #fff688;
+	--color-red_pastel: #ff9696;
+}
+.simlet {
+	/* Needed so the floating buttons don't cover any other buttons */
+	padding-bottom: 5rem;
+
+	/* Align all headers that aren't in the floating modal to the left with no word wrap and allow scrolling */
+	.card-top {
+		h1, h2, h3, h4, h5 { min-width: 1em; overflow-x: auto; scrollbar-width: thin; }
+	}
+
+	/* Simlet title and 3-dot button  */
+	.simlet-top {
+		display: inline-flex;
+		align-items: center;
+		width: 100%;
+
+		span { font-size: 1em; }
+		span.icon-url { height: 1em; aspect-ratio: 1; cursor: pointer; }
+		.kebab { justify-self: flex-end; }
+	}
+	.tag-list { margin: var(--spacing-content_small) 0; }
+	.simlet-tabs { margin: var(--spacing-content_normal) 0; }
+
+	/* Since all cards take 100% of the width, display flex is
+	only needed to correctly apply the gaps between the cards */
+	.simlet-tab, #sessions, #groups { display: flex; flex-direction: column; gap: var(--cards-spacing); }
+
+	#users_tab > .card .expand-button { margin-right: 0; margin-left: auto; }
+}
+
+
+/* Sessions and groups tabs common elements */
+#sessions, #groups {
+	--color-bg-session-group-card: lightgray;
+	.session, .group { background-color: var(--color-bg-session-group-card); }
+
+	/* Settings for the top buttons of sessions, supervisors, coordinators and groups cards */
+	.card-top .card-top-options {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-content_normal);
+		margin-left: auto;
+
+		.kebab { margin-left: calc(var(--size-kebab-button-extra-area) * -1); }
+	}
+	.card-summary {
+		/* Since each section takes 100% of the width, display flex is
+		only needed to correctly apply the gaps between the sections */
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--spacing-content_normal);
+
+		overflow-x: auto;
+		scrollbar-width: thin;
+	}
+	.card-info, .card-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		column-gap: calc(var(--spacing-content_small) * 2);
+		row-gap: var(--spacing-content_small);
+		text-align: center;
+	}
+	
+}
+
+
+/* Sessions + activities */
+
+.init { background-color: var(--color-red_pastel); }
+.partial { background-color: var(--color-yellow_pastel); }
+.done { background-color: var(--color-green_pastel); }
+.progress-bar {
+	display: flex; /* Needed for the span z-index to work */
+	justify-self: center;
+	position: relative;
+
+	min-width: max-content;
+	width: 95%;
+	height: 1.75em;
+
+	border: 1px solid currentColor;
+
+	overflow: hidden;
+
+	.partial, .done { position:absolute; height: 100%; }
+	span { font-size: 1em; }
+	> span {
+		/* Can't have postion relative because its width is needed to calculate the bar max width */
+		align-content: center;
+		text-align: center;
+
+		z-index: 1;
+
+		min-width: max-content;
+		width: 100%;
+		padding: 0 var(--spacing-content_normal);
+
+		font-size: smaller;
+		font-weight: bold;
+	}
+}
+
+#sessions {
+	.session-status {
+		align-content: center;
+		text-align: center;
+
+		min-width: 75px;
+		width: max-content;
+		height: max-content;
+
+		padding: var(--spacing-content_small) var(--spacing-content_normal);
+		margin-left: var(--spacing-content_small);
+
+		border-radius: 99999px; /* Ensure the element always has capsule form */
+		text-box-trim: trim-both;
+	}
+	.session-status.active { background-color: var(--color-green_pastel); }
+	.session-status.inactive { background-color: var(--color-yellow_pastel); }
+	.session-status.terminated { background-color: var(--color-red_pastel); }
+
+	.session-description { text-wrap: wrap; }
+	.session-summary .session-buttons {
+		.text-with-icon::before { margin-top: unset; margin-bottom: unset; }
+		.session-test-launch, .session-download { cursor: pointer; }
+	}
+
+	.activities-title { margin-top: var(--spacing-content_small); }
+	.no-activities-msg { margin-top: unset; margin-bottom: unset; }
+}
+
+/* Session form tags */
+.subform {
+	.session-form-tags {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-content_normal);
+
+		.multi-select { width: 100%; }
+		.multi-select-selector { margin: 0; }
+		.multi-select-dropdown {
+			position: fixed;
+			top: unset;
+			right: unset;
+			position-area: bottom;
+			width: max(anchor-size(width), 200px);
+		}
+		.multi-select-dropdown .tags-options-buttons {
+			display: flex;
+			align-items: center;
+			gap: var(--spacing-content_normal);
+
+			margin-right: var(--spacing-content_small);
+			margin-left: auto;
+
+			cursor: pointer;
+
+			.text-with-icon::before { height: 1em; margin: 0; }
+		}
+	}
+	.add-tags-button {
+		width: 2.5em;
+		aspect-ratio: 1;
+
+		border: none;
+		border-radius: 40%;
+		background: var(--color-primary);
+
+		margin: 0 !important;
+
+		content: "";
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-position: center;
+		background-image: url(/images/icons/plus.png);
+		background-size: 50% auto;
+
+		cursor: pointer;
+	}
+
+	.session-form-tags-form {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-self: center;
+
+		width: 95%;
+		
+		margin: auto;
+		margin-top: var(--spacing-content_normal);
+		column-gap: var(--spacing-content_normal);
+		#tag_name_field { flex: 1; }
+		.char-count { margin: 0; }
+		#tag_color_field { width: 3.5em;  padding: 0; }
+		.tags-form-buttons { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; }
+	}
+}
+
+/* Activities section and card common elements */
+:root { --width-activity-card: 500px; }
+#sessions .activities {
+	--color-bg-activity: gray;
+	--color-activity-font: white;
+
+	--color-activity-table-border: black;
+	--color-bg-activity-table-row_even: #a5a5a5;
+	--color-bg-activity-table-row_odd: #c5c5c5;
+	--color-activity-table-font: black;
+	--size-table-font: 0.9em;
+	
+	/* Need to use a subgrid display to ensure all cards have the same height regardless of their 
+	 .activity-info and .scrollable heights, so all the progress bars are aligned at the same height */
+	display: grid;
+    grid-auto-flow: column;
+	grid-auto-columns: var(--width-activity-card);
+    grid-template-rows: auto auto auto auto auto; /* top, subtitle, info, progress, table */
+	gap: var(--spacing-content_normal);
+
+    overflow-x: auto;
+	padding-bottom: var(--spacing-content_normal);
+
+	.card.activity {
+		display: grid;
+		grid-row: span 5; /* The card takes all the rows of the subgrid */
+		grid-template-rows: subgrid;
+		
+		background-color: var(--color-bg-activity);
+		color: var(--color-activity-font);
+
+		/* Since all the cards have the same height because of the subgrid display, hiding the table
+		 doesn't shrink the card. To shrink it correctly, the subgrid rows need to bee reassigned */
+		&.collapsed {
+			grid-row: span 4;
+			.activity-summary { grid-row: span 2; }
+			.scrollable { display: none; }
+		}
+	}
+
+	.activity-type.text-with-icon::before { height: 1.5em; margin-left: unset; }
+	.card-top-options { justify-content: flex-end; flex-wrap: wrap-reverse; }
+	.activity-download { cursor: pointer; width: max-content; }
+	.activity-type.text-with-icon::before, .activity-download.text-with-icon::before { margin-top: unset; margin-bottom: unset; }
+	
+	.subtitle { margin: 0; font-style: italic; font-size: smaller; width: 100%; }
+	
+ 	.activity-summary { 
+		display: grid;
+		grid-row: span 3; /* The summary the info, progress and table rows of the subgrid */
+		grid-template-rows: subgrid;
+
+		width: 100%;
+	}
+	.activity-info {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		text-align: left;
+
+    	height: 100%;
+		width: 100%;
+		padding: var(--spacing-content_normal);
+	}
+	.progress-info { display: flex; flex-direction: column; align-items: center; gap: inherit; }
+	.progress-bar { border-color: var(--color-activity-table-border); height: 1.25em; }
+	.legend {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		column-gap: calc(var(--spacing-content_normal) * 2);
+		row-gap: var(--spacing-content_normal);
+
+		list-style: none;
+		span { border: 1px solid black; float: left; width: 1lh; height: 1lh; margin-right: var(--spacing-content_small); }
+		li {
+			align-items: center;
+			text-align: center;
+			margin: 0;
+			white-space: nowrap;
+
+			font-size: var(--size-table-font);
+			* { font-size: 1em; }
+		}
+	}
+	
+	.scrollable { align-items:flex-end; margin-top: 0; margin-bottom: auto; }
+	table, tr th, tr td {
+		text-align: center;
+		vertical-align: middle;
+
+		padding: var(--spacing-content_small);
+
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+
+		font-size: var(--size-table-font);
+		* { font-size: 1em; }
+	}
+	table {
+		table-layout: fixed;
+		width: 100%;
+		height: max-content;
+
+		color: var(--color-activity-table-font);
+		border-collapse: collapse;
+		
+		tr th, tr td { border: solid 1px var(--color-activity-table-border); }
+		thead, tbody tr:nth-child(even) { background: var(--color-bg-activity-table-row_even); }
+		tbody tr:nth-child(odd) { background: var(--color-bg-activity-table-row_odd); }
+		tr { height: 32px; }
+		tr.off {
+			opacity: 0.5;
+			filter: brightness(40%);
+			a, input[type="checkbox"] { pointer-events: none !important; }
+		}
+		.progress-col { 
+			padding: 0; 
+			.progress-bar { border: none; width: 100%; height: 100%; }
+			.progress-bar span { padding: 0; }
+		}
+		.lrs-col-icons, .backup-col-icons { display: flex; align-items: center; justify-content: center; gap: var(--spacing-content_small); }
+		.text-with-icon::before { cursor: pointer; height: 1lh; margin: 0; }
+	}
+
+	&.hide-inactive-participants tr.off { display: none; }
+}
+
+/* Activity type form */
+#activity_extras {
+	margin: var(--spacing-content_normal);
+
+	.activity-form-activity-settings {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(49%, 1fr));
+		align-items: center;
+		justify-items: center;
+		gap: var(--spacing-content_normal);
+
+		margin: var(--spacing-content_normal);
+		
+		/* > :last-child:nth-child(odd) { grid-column: span 2; } */
+	}
+	.activity-settings-option {
+		display: flex;
+		align-items: center;
+		text-align: center;
+		gap: var(--spacing-content_normal);
+		min-width: 0;
+		width: max-content;
+
+		label { margin-right: var(--spacing-content_small); }
+	}
+	input[type="checkbox"] { width: max-content; }
+
+	.tab { margin-bottom: var(--spacing-content_normal); }
+	.tab.text-with-icon::before { margin-top: unset; margin-bottom: unset; }
+}
+
+.floating-modal-content pre { 
+	display: flex;
+	align-items: center;
+	flex: 1;
+	min-height: 0;
+	width: 100%;
+	
+	border-radius: inherit;
+	
+	font-size: smaller;
+	white-space: pre;
+	tab-size: 4;
+}
+
+
+/* Activity elements that depend on the specific activity type  */
+
+/* LimeSurvey activities */
+:root { --color-limesurvey: #3f8446; }
+#sessions .activities .activity.limesurvey {
+	--color-bg-activity: var(--color-limesurvey);
+	--color-activity-font: white;
+	.survey-id { text-decoration: underline; cursor: pointer; }
+}
+.icon-survey.text-with-icon::before, .icon-edit-survey.text-with-icon::before { mask-image: url("../images/icons/questionnaire.png"); }
+#activity_extras .open-limeSurvey-button {
+	display: block;
+	background-color: var(--color-limesurvey);
+	width: auto;
+	margin: unset;
+	margin-left: auto;
+}
+
+/* Gameplay activities */
+#sessions .activities .activity.gameplay { --color-bg-activity: #163f67; --color-activity-font: white; }
+.icon-gameplay-web.text-with-icon::before { mask-image: url("../images/icons/web.png"); }
+.icon-gameplay-desktop.text-with-icon::before { mask-image: url("../images/icons/electronics.png"); }
+#activity_extras #gameplay_desktop {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-content_normal);
+	.activity-settings-option { width: 100%; justify-content: center; }
+}
+
+
+/* Manual activities */
+#sessions .activities .activity.manual { --color-bg-activity: blueviolet; --color-activity-font: white; }
+.icon-manual-external.text-with-icon::before { mask-image: url("../images/icons/new-window.png"); }
+
+/* Gameplay and manual cards info */
+#sessions .activities .activity.gameplay, #sessions .activities .activity.manual {
+	.activity-info {
+		flex-wrap: nowrap;
+
+		.text-with-icon { height: max-content; }
+		i { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			column-gap: calc(var(--spacing-content_normal) * 2);
+			row-gap: var(--spacing-content_normal);
+
+			width: 100%;
+
+			list-style: none;
+			font-size: small;
+		}
+		li {
+			display: flex;
+			align-items: center;
+			gap: var(--spacing-content_small);
+			margin: 0;
+		}
+		input[type="checkbox"] { pointer-events: none; }
+	}
+}
+
+
+.activity.rageminio {
+	background-color: #c84949;
+	background: -webkit-linear-gradient(left, #ff7d7d 7%, #ffd17d 14%, #ffff7b 21%, #7bff7b 28%, #84ffff 35%, #8080ff 42%, #ff7aff 49%, white 49%, white 51%, #30819a 51%, #30819a 100%);
+	background: -o-linear-gradient(right, #ff7d7d 7%, #ffd17d 14%, #ffff7b 21%, #7bff7b 28%, #84ffff 35%, #8080ff 42%, #ff7aff 49%, white 49%, white 51%, #30819a 51%, #30819a 100%);
+	background: -moz-linear-gradient(right, #ff7d7d 7%, #ffd17d 14%, #ffff7b 21%, #7bff7b 28%, #84ffff 35%, #8080ff 42%, #ff7aff 49%, white 49%, white 51%, #30819a 51%, #30819a 100%);
+	background: linear-gradient(to right, #ff7d7d 7%, #ffd17d 14%, #ffff7b 21%, #7bff7b 28%, #84ffff 35%, #8080ff 42%, #ff7aff 49%, white 49%, white 51%, #30819a 51%, #30819a 100%);
+	width: 400px;
+}
+
+.activity.ltitool {
+	background-color: #0f4d87;
+	color: white;
+}
+
+.analysis div { padding-left: 20px; }
+.analysis div { background-color: rgba(0,0,0,0.1); }
+
+
+/* Owners + groups */
+:root {
+	--color-users-table-row_even: #e8e8e8;
+	--color-users-table-row_odd: #f5f5f5;
+	--color-users-table-font: black;
+}
+#users_tab {
+	.group-summary {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	
+	table, th, td {
+		text-align: center;
+		vertical-align: middle;
+
+		border-collapse: collapse;
+		border: 3px solid white;
+		padding: var(--spacing-content_small);
+
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	table {
+		table-layout: fixed;
+		min-width: 100%;
+		thead, tbody tr:nth-child(even) { background: var(--color-users-table-row_even); }
+		tbody tr:nth-child(odd) { background: var(--color-users-table-row_odd); }
+		thead th { font-weight: bold; }
+
+		td {
+			.sessions-permissions, .groups-permissions { display: flex; justify-content: center; }
+		}
+	}
+	.multi-select { 
+		width: max-content;
+		.dropdown-message { text-align: left; }
+	}
+}
+
+.subform {
+	.coordinators-dropdown {
+		.multi-select { width: 100%; }
+		.multi-select-selector { margin: 0; }
+		.multi-select-dropdown {
+			position: fixed;
+			top: unset;
+			right: unset;
+			position-area: bottom;
+			width: max(anchor-size(width), 200px);
+		}
+	}
+}
+
+
+/* Allocators  */
+#groups {
+	.allocator-info {
+		display: inline-flex;
+		span { white-space: pre-wrap; text-wrap: nowrap; }
+		.tooltip::before { margin-left: var(--spacing-content_small); }
+	}
+	.allocator-content p { text-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+
+}
+#change_allocator_title { margin-bottom: var(--spacing-content_normal); }
+#change_allocator_form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-content_normal);
+
+	.allocator-types { display: inherit; flex-direction: inherit; gap: inherit; }
+	.allocator-type {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--spacing-content_normal);
+	}
+	.tooltip::before { margin-left: var(--spacing-content_small); }
+	input[type="radio"] { width: 1em; }
+}
+
+
+/* Group participants printing */
+#pdf_printable { display: none; }
+@page { size: A4; margin: 4mm 4mm 4mm 4mm; }
+@media print {
+	/* Hide everything */
+	.header, .sidebar, .content { display: none; }
+	#pdf_printable {
+		display: flex;
+		flex-direction: column;
+		text-align: center;
+
+		width: 210mm;
+		height: 297mm;
+		padding: 10px;
+
+		background-color: white;
+		font-family: serif;
+		font-size: 20px;
+
+		h3 { margin-bottom: 10px; }
+		table { width: 100%; position: relative; border-collapse: collapse; }
+		table, th, td { padding: 5px; border: solid 1px black; }
+ 	}
+}
+
+
+/* Make the activity cards take the complete width of the container */
+@media screen and (max-width:650px) {
+	#sessions .activities { grid-auto-columns: 100%; };
+}
+
+/* Make the activity cards take their original width again instead of keep shrinking */
+@media screen and (max-width:400px) {
+	#sessions .activities { grid-auto-columns: var(--width-activity-card); };
+}

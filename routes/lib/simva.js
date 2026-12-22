@@ -132,7 +132,7 @@ class Simva {
 
 	
 	
-	// TAGS
+	// --- TAGS ---
 
 	/**
 	 * Send a GET request to the Axios wrapper to fetch all the existing tags
@@ -193,7 +193,7 @@ class Simva {
 	}
 
 
-	// SIMLETS + SCHEDULERS
+	// --- SIMLETS + SCHEDULERS ---
 
 	/**
 	 * Send a GET request to the Axios wrapper to fetch the SIMLETs matching the query search parameters
@@ -308,7 +308,7 @@ class Simva {
 	}
 	
 
-	//SHLINK URL
+	// --- SHLINK URL ---
 	
 	/**
 	 * Send a POST request to the Axios wrapper to generate a shlink url for the specified SIMLET
@@ -362,7 +362,7 @@ class Simva {
 	}
 
 
-	// SESSIONS
+	// --- SESSIONS ---
 
 	/**
 	 * Send a GET request to the Axios wrapper to fetch the sessions matching the query search parameters in the specified SIMLET
@@ -393,7 +393,7 @@ class Simva {
 	 * @param {CurrSessionId} currSessionId
 	 * @param {Callback} callback 
 	 */
-	addSessionToSimlet(simletId, body, currSessionId, callback){
+	addSession(simletId, body, currSessionId, callback){
 	   this.post(`${this.apiurl}/simlets/${simletId}/sessions`, null, body, currSessionId, callback);
 	}
 
@@ -404,7 +404,7 @@ class Simva {
 	 * @param {CurrSessionId} currSessionId
 	 * @param {Callback} callback 
 	 */
-	getSimletSession(simletId,sessionId, currSessionId, callback){
+	getSesssion(simletId, sessionId, currSessionId, callback){
 		this.get(`${this.apiurl}/simlets/${simletId}/sessions/${sessionId}`, currSessionId, callback);
 	}
 
@@ -476,7 +476,7 @@ class Simva {
 	 * @param {*} currSessionId 
 	 * @param {*} callback 
 	 */
-	setTesterToSession(simletId, sessionId, currSessionId, callback){
+	setTesterForSession(simletId, sessionId, currSessionId, callback){
 		this.post(`${this.apiurl}/simlets/${simletId}/sessions/${sessionId}/tester`, null, {}, currSessionId, callback);
 	}
 
@@ -487,8 +487,8 @@ class Simva {
 	 * @param {*} currSessionId
 	 * @param {*} callback
 	 */
-	resetTesterToSession(simletId, sessionId, currSessionId, callback){
-		this.patch(`${this.apiurl}/simlets/${simletId}/sessions/${sessionId}/tester`, null, {}, currSessionId, callback);
+	unsetTesterForSession(simletId, sessionId, currSessionId, callback){
+		this.delete(`${this.apiurl}/simlets/${simletId}/sessions/${sessionId}/tester`, currSessionId, callback);
 	}
 
 	/**
@@ -498,8 +498,8 @@ class Simva {
 	 * @param {*} currSessionId
 	 * @param {*} callback
 	 */
-	unsetTesterToSession(simletId, sessionId, currSessionId, callback){
-		this.delete(`${this.apiurl}/simlets/${simletId}/sessions/${sessionId}/tester`, currSessionId, callback);
+	resetTesterForSession(simletId, sessionId, currSessionId, callback){
+		this.patch(`${this.apiurl}/simlets/${simletId}/sessions/${sessionId}/tester`, null, {}, currSessionId, callback);
 	}
 
 	/**
@@ -537,7 +537,7 @@ class Simva {
 	}
 
 	
-	// ACTIVITIES
+	// --- ACTIVITIES ---
 	
 	/**
 	 * Send a GET request to the Axios wrapper to fetch all the activities in the specified session of the specified SIMLET
@@ -837,7 +837,7 @@ class Simva {
 	}
 	
 
-	// GROUPS
+	// --- GROUPS ---
 
 	/**
 	 * Send a GET request to the Axios wrapper to fetch the groups matching the query search parameters in the specified SIMLET
@@ -942,7 +942,7 @@ class Simva {
 	}
 
 
-	// ALLOCATOR
+	// --- ALLOCATOR ---
 
 	/**
 	 * Send a GET request to the Axios wrapper to fetch all the allocator types
@@ -994,7 +994,7 @@ class Simva {
 	}
 
 
-	// PARTICIPANTS
+	// --- PARTICIPANTS ---
 
 	/**
 	 * Send a GET request to the Axios wrapper to fetch all the participants of the specified SIMLET
@@ -1077,7 +1077,7 @@ class Simva {
 	}
 
 
-	// USERS
+	// --- USERS ---
 
 	/**
 	 * Send a GET request to the Axios wrapper to fetch the users matching the query search parameters
@@ -1180,7 +1180,7 @@ class Simva {
 	}
 	
 	
-	// PERMISSIONS
+	// --- PERMISSIONS ---
 	
 	/**
 	 * Send a GET request to the Axios wrapper to fetch the permissions info of all the supervisors of the specified SIMLET

@@ -118,7 +118,7 @@ var Simva = {
 	},
 
 
-	// TAGS
+	// --- TAGS ---
 
 	/**
 	 * Send a GET request to the BFF to fetch all the existing tags
@@ -173,7 +173,7 @@ var Simva = {
 	},
 
 
-	// SIMLETS + SCHEDULERS
+	// --- SIMLETS + SCHEDULERS ---
 
 	/**
 	 * Send a GET request to the BFF to fetch the SIMLETs matching the query search parameters
@@ -332,7 +332,7 @@ var Simva = {
 	},
 
 
-	// SESSIONS
+	// --- SESSIONS ---
 
 	/**
 	 * Send a GET request to the BFF to fetch the sessions matching the query search parameters in the specified SIMLET
@@ -362,7 +362,7 @@ var Simva = {
 	 * @param {object} body - object containing the session_name, session_description, session_status and session_can_be_manually_activated of the session
 	 * @param {Callback} callback
 	 */
-	addSessionToSimlet: function(simletId, body, callback) {
+	addSession: function(simletId, body, callback) {
 		Utils.post(`/bff/studies/${simletId}/tests`, body, callback);
 	},
 
@@ -382,7 +382,7 @@ var Simva = {
 	 * @param {number} sessionId - id of the session to fetch
 	 * @param {Callback} callback 
 	 */
-	getSimletSession: function(simletId, sessionId, callback) {
+	getSesssion: function(simletId, sessionId, callback) {
 		Utils.get(`/bff/studies/${simletId}/tests/${sessionId}`, callback);
 	},
 
@@ -392,7 +392,7 @@ var Simva = {
 	 * @param {number} sessionId - id of the session to fetch
 	 * @param {Callback} callback 
 	 */
-	getSimletSessionComplete: function(simletId, sessionId, callback) {
+	getSessionComplete: function(simletId, sessionId, callback) {
 		Utils.get(`/bff/studies/${simletId}/tests/${sessionId}/complete`, callback);
 	},
 
@@ -524,7 +524,7 @@ var Simva = {
 	},
 
 
-	// ACTIVITIES
+	// --- ACTIVITIES ---
 
 	/**
 	 * Send a GET request to the BFF to fetch all the activities in the specified session of the specified SIMLET
@@ -852,7 +852,7 @@ var Simva = {
 	},
 
 
-	// GROUPS
+	// --- GROUPS ---
 
 	/**
 	 * Send a GET request to the BFF to fetch the groups matching the query search parameters in the specified SIMLET
@@ -917,6 +917,16 @@ var Simva = {
 	},
 
 	/**
+	 * Send a GET request to the BFF to fetch the complete info of the specified group from the specified SIMLET
+	 * @param {number} simletId - id of the SIMLET that has the group
+	 * @param {number} groupId - id of the group to fetch
+	 * @param {Callback} callback 
+	 */
+	getGroupComplete: function(simletId, groupId, callback) {
+		Utils.get(`/bff/simlets/${simletId}/groups/${groupId}/complete`, callback);
+	},
+
+	/**
 	 * Send a GET request to the BFF to export the specified group from the specified SIMLET
 	 * @param {number} simletId - id of the SIMLET that has the group
 	 * @param {number} groupId - id of the group to export
@@ -959,7 +969,7 @@ var Simva = {
 	},
 
 
-	// ALLOCATOR
+	// --- ALLOCATOR ---
 
 	/**
 	 * Send a GET request to the BFF to fetch all the allocator types
@@ -1012,7 +1022,7 @@ var Simva = {
 	},
 
 
-	// PARTICIPANTS
+	// --- PARTICIPANTS ---
 
 	/**
 	 * Send a GET request to the BFF to fetch all the participants of the specified SIMLET
@@ -1090,7 +1100,7 @@ var Simva = {
 	},
 
 
-	// USERS
+	// --- USERS ---
 
 	/**
 	 * Send a GET request to the BFF to fetch the users matching the query search parameters
@@ -1178,7 +1188,7 @@ var Simva = {
 	},
 
 
-	// PERMISSIONS
+	//  ---PERMISSIONS ---
 
 	/**
 	 * Send a GET request to the BFF to fetch the permissions info of all the supervisors of the specified SIMLET
