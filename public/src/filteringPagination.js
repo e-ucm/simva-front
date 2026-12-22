@@ -1,3 +1,13 @@
+let rows = 0;
+
+// When resizing the window, check the layout updates
+$(window).on("resize", () => {
+    requestAnimationFrame(() => {
+        const areas = $("body").css("grid-template-areas");
+        rows = areas.split('" "').length;
+    });
+});
+
 /**
  * Class that defines the basic behavior for handling the parameters of the filtering and pagination of a specific element 
  */
@@ -6,9 +16,9 @@ class FilteringPagination {
      * @param {object} $rootElem - jquery object reference of the root element in the hierarchy of the filtering and pagination elements
      */
     constructor($rootElem) {
-        this.$searchBar = $rootElem.find(".filteringSearchBar");
-        this.$sortBy = $rootElem.find(".filteringSortBy");
-        this.$status = $rootElem.find(".filteringStatus");
+        this.$searchBar = $rootElem.find(".filtering-search-bar");
+        this.$sortBy = $rootElem.find(".filtering-sort-by");
+        this.$status = $rootElem.find(".filtering-status");
         
         this.showAtOnce = 1;        // Maximum amount of results that will be returned on each search
         this.currentPage = 1;       // "Page" from where the search will take the results (used to calculate skip and limit)
@@ -24,7 +34,7 @@ class FilteringPagination {
         this.checkLoadMore = () => { return true; } // Called to check extra conditions to know when to load more results
         this.loadMoreCallback = () => { };          // Called to load more results in the current search
 
-        this.searchTimerInterval = 200;     // Time in ms to wait before performing a search update
+        this.searchTimerInterval = 300;     // Time in ms to wait before performing a search update
         this.searchTimer = null;
 
         // Object that defines the parameters that will be passed to the api calls as a query
@@ -39,9 +49,20 @@ class FilteringPagination {
         this.searchParams = { };
 
 
+        // If the grid template has 2 rows (header and sidebar-content) scroll the window
         $(window).scroll(() => {
-            this.bottomReached();
+            if (rows === 2) {
+                this.bottomReached();
+            }
         });
+        
+        // If the grid template has 3 rows (header, content and footer) scroll the .content
+        $(".content").scroll((e) => {
+            if (rows === 3) {
+                this.bottomReached();
+            }
+        });
+        
 
         this.$searchBar.on("input", () => {
             this.resetSearchTimer();
@@ -53,7 +74,6 @@ class FilteringPagination {
 
         if (this.$status.length) {
             this.$status.on("change", () => {
-                console.log("sdfhlkn")
                 this.resetSearchTimer();
             });
         }
@@ -75,7 +95,7 @@ class FilteringPagination {
         }
 
         this.searchParams.skip = (this.currentPage - 1) * this.showAtOnce;
-        this.searchParams.limit = this.currentPage * this.showAtOnce;
+        this.searchParams.limit = this.showAtOnce;
         this.searchParams.searchString = this.$searchBar.val().trim().toLowerCase() || "";
         this.searchParams.orderBy = this.$sortBy.val() || "id";
         this.searchParams.order = this.$sortBy.find("option:selected").data("order") || "desc";
@@ -87,6 +107,7 @@ class FilteringPagination {
 
     // Update the search parameters and call the update function
     updateSearch() {
+        this.checkBottomReached = false;
         this.currentPage = 1;
         this.updateSearchOptions();
         this.updateSearchCallback();
@@ -99,7 +120,7 @@ class FilteringPagination {
             // IMPORTANT: $(window).scrollTop(), $(document).height() and $(window).height() 
             // behave differently on different browsers so jquery can't be used to calculate
             // if the page is scrolled all the way to the bottom
-            const { scrollHeight, scrollTop, clientHeight } = document.documentElement;
+            const { scrollHeight, scrollTop, clientHeight } = rows === 2 ? document.documentElement : $(".content")[0];
             const distanceToBottom = scrollHeight - scrollTop - clientHeight;
             
             if (Math.abs(distanceToBottom) < 1) {

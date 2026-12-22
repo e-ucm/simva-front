@@ -1,42 +1,48 @@
-<% extend('layout', { isLoggedIn: true, withDeviceAuth: false, withSSE: true, withMenu: true }) %>
+<% extend("layout", { isLoggedIn: true, withDeviceAuth: false, withSSE: true, withMenu: true }) %>
 
-<h1><%= t('scheduler.title', { ns : 'SIMLETs' }) %></h1>
+<div class="card">
+	<h1><%= t('scheduler.title', { ns: 'SIMLETs' }) %></h1>
 
-<!-- Needs to be added before other partials to allow them to use
-the elements and scripts defined in the simlet_commons partial -->
-<%- include('partials/simlet_commons') %>
-<% 
-const FILTERING_PAGINATION_ID = "scheduler_filtering"
-const SEARCH_BAR_PLACEHOLDER = t('simlets.search_bar.placeholder', { ns : 'SIMLETs' }); 
-let partialsResources = { }
-%>
-<%- include('partials/filtering_pagination_commons', { id: FILTERING_PAGINATION_ID, partialsResources: partialsResources, searchBarPlaceholderText: SEARCH_BAR_PLACEHOLDER }) %>
+	<!-- Needs to be added before other partials to allow them to use
+	the elements and scripts defined in the simlet_commons partial -->
+	<%- include("partials/simlet_commons") %>
+	<% 
+	const FILTERING_PAGINATION_ID = "scheduler_filtering"
+	const SEARCH_BAR_PLACEHOLDER = t('simlets.search_bar.placeholder', { ns: 'SIMLETs' }); 
+	const partialsResources = { }
+	%>
+	<%- include("partials/filtering_pagination_commons", { id: FILTERING_PAGINATION_ID, partialsResources: partialsResources, searchBarPlaceholderText: SEARCH_BAR_PLACEHOLDER }) %>
 
-<span id="no_simlets_msg"></span>
-<div id="simlets_list" class="simletsCardsList">
-</div>
+	<p id="no_simlets_msg"></p>
+	<div class="simlets-list" id="simlets_list">
+	</div>
 
-<div id="loader" class="loader">
-	<div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+	<div class="loader" id="loader">
+		<div class="lds-roller">
+			<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+		</div>
+	</div>
+
 </div>
 
 <!-- Template for each card of the SIMLETs list -->
 <div id="simlet_card_template" style="display: none;">
-	<a class="cardColumn">
-		<div class="selectable card">
-			<h1 class="cardTitle"></h1>
-			<p class="cardDescription"> 	</p>
-		</div>
+	<a class="card">
+		<header class="card-top">
+			<h1 class="card-title"></h1>
+		</header>
+		<p class="card-info"> 	</p>
 	</a>
 </div>
 
+
 <script type="text/javascript">
-	$("#navbar_scheduler").addClass("selected");
+	$("#sidebar_scheduler").closest("li").addClass("selected");
 
 	let totalSimletsCount = 0;
 	
 	const SHOW_AT_ONCE = 9;
-	let filteringPagination = $("#<%= FILTERING_PAGINATION_ID %>").data()[FILTERS_PAGINATION_DATA_KEY];
+	const filteringPagination = $("#<%= FILTERING_PAGINATION_ID %>").data()[FILTERS_PAGINATION_DATA_KEY];
 
 	$(document).ready(function() {
 		// Set properties of filtering_pagination_commons partial
@@ -63,7 +69,7 @@ let partialsResources = { }
 	 * (called by updateSearch in filtering_pagination_commons)
 	 */
 	const onSearch = function() {
-		$('#simlets_list').empty();
+		$("#simlets_list").empty();
 
 		Simva.getSchedulerSimletsCount(filteringPagination.searchParams, function(error, result) {
 			if (!error) {
@@ -101,27 +107,31 @@ let partialsResources = { }
 	 * @param {Array} batch - Array of objects containing the simlet info
 	 */
 	const paintSimletBatch = function(batch) {
-		batch.forEach((simlet) => {
+		for (const simlet of batch) {
 			// Add the SIMLET card synchronously to ensure they appear in order
-			const card = $("#simlet_card_template a").clone();
-			$('#simlets_list').append(card);
+			const card = $("#simlet_card_template").find("a").clone();
+			$("#simlets_list").append(card);
 
 			// Then, fill its details asynchronously since the order of execution doesn't matter once the card has been added
 			fillSimletCard(simlet, card);
-		});
+		}
 		
 		if (batch.length == 0) {
+			$("#no_simlets_msg").show();
+			$("#simlets_list").hide();
+
 			// There are no SIMLETs
 			if (totalSimletsCount == 0) {
-				$('#no_simlets_msg').text("<%- t('scheduler.no_simlets.message', { ns : 'SIMLETs' }) %>");
+				$("#no_simlets_msg").text("<%- t('scheduler.no_simlets.message', { ns: 'SIMLETs' }) %>");
 			}
 			// There are SIMLETs, but none of them matched the search parameters
 			else {
-				$('#no_simlets_msg').text("<%- t('filters.search.no_matches.message', { ns : 'commons' }) %>");
+				$("#no_simlets_msg").text("<%- t('filters.search.no_matches.message', { ns: 'commons' }) %>");
 			}
 		}
 		else {
-			$('#no_simlets_msg').text("");
+			$("#no_simlets_msg").hide();
+			$("#simlets_list").show();
 		}
 	}
 
@@ -132,8 +142,8 @@ let partialsResources = { }
 	 */
 	const fillSimletCard = async function(simlet, card) {
 		card.attr("href", `/scheduler/${simlet.simlet_id}`);
-		card.find(".cardTitle").text(simlet.simlet_name);
-		card.find(".cardDescription").text("<%- t('scheduler.text', { ns : 'SIMLETs' }) %>");
+		card.find(".card-title").text(simlet.simlet_name);
+		card.find(".card-info").text("<%- t('scheduler.text', { ns: 'SIMLETs' }) %>");
 	}
 	
 </script>

@@ -3,104 +3,97 @@
 <!-- Elements that are common both the active/archived/play SIMLETs list view and the individual SIMLET view -->
 
 <!-- Add/edit SIMLET form -->
-<div id ="simlet_form_menu" class="new_element floating">
-	<div class="floater">
-		<div class="form" id="simlet_form">
-			<h1 id="simlet_form_title">	</h1>
-			
-			<% if (typeof archived !== 'undefined' && !archived) { %>
-			<div class="tabs" id="add_simlet_tabs">
-				<span id="simlet_name_desc_tab_button" class="tab selected" onclick="Utils.changeTab(this, 'simlet_form','simlet_name_desc_tab')"><%= t('simlets.new.tab', { ns : 'SIMLETs' }) %></span>
-				<span id="simlet_import_tab_button" class="tab" onclick="Utils.changeTab(this, 'simlet_form','import_simlet_tab')"><%= t('simlets.import.tab', { ns : 'SIMLETs' }) %></span>
-			</div>
-			<% } %>
-
-			<!-- Create/edit SIMLET -->
-			<div id="simlet_name_desc_tab" class="subform selected">
-				<form id="simlet_name_desc_form">
-					<input hidden type="text" name="editingSimletId" id="edit_simlet_id">
-					<input hidden type="text" name="prevSimletName" id="prev_simlet_name">
-					<input hidden type="text" name="prevSimletDescription" id="prev_simlet_description">
-					<h3><%= t('forms.name.title', { ns : 'commons' }) %></h3>
-					<input type="text" id="simlet_name" class="name_field" name="simletName" placeholder="<%= t('simlets.name.placeholder', { ns : 'SIMLETs' }) %>" required>
-					<h3><%= t('forms.description.title', { ns : 'commons' }) %></h3>
-					<textarea id="simlet_description" class="description_field" name="simletDescription" placeholder="<%= t('simlets.description.placeholder', { ns : 'SIMLETs' }) %>"></textarea>
-					<input type="submit" id="simlet_name_desc_submit" value="">
-				</form>
-			</div>
-
-			<!-- Import SIMLET -->
-			<div hidden id="import_simlet_tab" class="subform" style="display: none;">
-				<form id="simlet_import_form">
-					<h3><%= t('forms.name.title', { ns : 'commons' }) %></h3>
-					<input type="text" class="name_field" name="simletName" placeholder="<%= t('simlets.name.placeholder', { ns : 'SIMLETs' }) %>" required>
-					<h3><%= t('simlets.import.input', { ns : 'SIMLETs' }) %></h3>
-					<input type="file" name="jsonFile" accept=".json" required>
-					<input type="submit" value="<%= t('simlets.import.submit', { ns : 'SIMLETs' }) %>">
-				</form>
-			</div>
-
-			<span class="loader" style="display: none"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></span>
-			<span class="error" id="simlet_form_error"></span>
-		</div>
+<div class="form" id="simlet_modal">
+	<h1 id="simle_form_title">		</h1>
+	
+	<% if (typeof archived !== "undefined" && !archived) { %>
+	<div class="tabs" id="add_simlet_tabs" >
+		<button class="tab selected" id="simlet_name_desc_tab_button" onclick="Utils.changeTab(this, 'simlet_modal','simlet_name_desc_tab')"><%= t('simlets.new.tab', { ns: 'SIMLETs' }) %></button>
+		<button class="tab" id="simlet_import_tab_button" onclick="Utils.changeTab(this, 'simlet_modal','simlet_import_tab')"><%= t('simlets.import.tab', { ns: 'SIMLETs' }) %></button>
 	</div>
+	<% } %>
+
+	<!-- Create/edit SIMLET -->
+	<form class="subform selected" id="simlet_name_desc_tab" >
+		<input type="text" id="edit_simlet_id" name="editingSimletId" hidden>
+		<input type="text" id="prev_simlet_name" name="prevSimletName" hidden>
+		<input type="text" id="prev_simlet_description" name="prevSimletDescription" hidden>
+
+		<h3><%= t('forms.name.title', { ns: 'commons' }) %></h3>
+		<input type="text" class="name-field" id="simlet_name" name="simletName" placeholder="<%= t('simlets.name.placeholder', { ns: 'SIMLETs' }) %>" required>
+		<h3><%= t('forms.description.title', { ns: 'commons' }) %></h3>
+		<textarea type="text" class="description-field" id="simlet_description" name="simletDescription" placeholder="<%= t('simlets.description.placeholder', { ns: 'SIMLETs' }) %>"></textarea>
+		<input type="submit" id="simlet_name_desc_submit" value="">
+	</form>
+	
+	<!-- Import SIMLET -->
+	<form class="subform" id="simlet_import_tab">
+		<h3><%= t('forms.name.title', { ns: 'commons' }) %></h3>
+		<input type="text" class="name-field" name="simletName" placeholder="<%= t('simlets.name.placeholder', { ns: 'SIMLETs' }) %>" required>
+		<h3><%= t('simlets.import.input', { ns: 'SIMLETs' }) %></h3>
+		<input type="file" name="jsonFile" accept=".json" required>
+		<input type="submit" value="<%= t('simlets.import.submit', { ns: 'SIMLETs' }) %>">
+	</form>
+
+	<span class="loader" style="display: none">
+		<div class="lds-roller">
+			<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+		</div>
+	</span>
+	<span class="error" id="simlet_form_error"></span>
 </div>
 
 <!-- Manage SIMLET URL form -->
-<div id="simlet_url_settings" class="new_element floating">
-	<div class="floater">
-		<div class="form">
-			<h1 class="formSimletTitle">		</h1>
-			<div id="edit_url_tab" class="subform selected">
-				<input type="button" id="shlink_url_short" class="green" onclick="copyShortURL()" style="white-space: normal; word-wrap: break-word;">
-				<input type="button" id="delete_shlink_url" class="red" value="<%= t('scheduler.shlink.delete.title', { ns : 'SIMLETs' }) %>" onclick="deleteShLink()">
-			</div>
-			<span class="error" id="edit_link_error"></span>
-		</div>
+<div class="form" id="simlet_url_settings_modal">
+	<h1 class="form_simlet_title">		</h1>
+	<div class="subform selected">
+		<button class="copy" id="shlink_url_short" onclick="copyShortURL()"></button>
+		<button class="delete" onclick="deleteShLink()"><%= t('scheduler.shlink.delete.title', { ns: 'SIMLETs' }) %></button>
 	</div>
+	<span class="error" id="edit_link_error"></span>
 </div>
 
 <!-- Genrate SIMLET URL form -->
-<div id="generate_simlet_link_menu" class="new_element floating">
-	<div class="floater">
-		<div class="form" id="generate_simlet_link_form">
-			<h2><%= t('scheduler.shlink.generate.title', { ns : 'SIMLETs' }) %></h2>
-			<div class="tabs">
-				<span id="generate_link_length_tab_button" class="tab selected" type="hidden" onclick="Utils.changeTab(this, 'generate_simlet_link_form','generate_simlet_link_length_tab')"><%= t('scheduler.shlink.generate.random_length.title', { ns : 'SIMLETs' }) %></span>
-				<span class="tab" onclick="Utils.changeTab(this, 'generate_simlet_link_form','generate_simlet_custom_slug_link_tab')"><%= t('scheduler.shlink.generate.custom_slug.title', { ns : 'SIMLETs' }) %></span>
-			</div>
-
-			<div id="generate_simlet_link_length_tab" class="subform selected">
-				<form id="generate_simlet_link_length_form">
-					<h3><%= t('scheduler.shlink.generate.random_length.message', { ns : 'SIMLETs' }) %></h3>
-					<input type="number" step=1 min=4 name="link_length_shlink" id="link_length_shlink" onchange="this.value = Math.max(4, parseInt(this.value));" value=4 required>
-					<input type="submit" value="<%= t('scheduler.shlink.generate.submit', { ns : 'SIMLETs' }) %>">
-				</form>
-			</div>
-
-			<div id="generate_simlet_custom_slug_link_tab" class="subform" style="display: none;">
-				<form id="generate_simlet_custom_slug_link_form">
-					<h3><%= t('scheduler.shlink.generate.custom_slug.message', { ns : 'SIMLETs' }) %></h3>
-					<input type="text" name="custom_slug" id="custom_slug_shlink" placeholder="<%= t('scheduler.shlink.custom_slug.placeholder', { ns : 'SIMLETs' }) %>" required>
-					<input type="submit" value="<%= t('scheduler.shlink.generate.submit', { ns : 'SIMLETs' }) %>">
-				</form>
-			</div>
-
-			<span class="loader" style="display: none"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></span>
-            <span class="error" id="generate_link_error"></span>
-		</div>
+<div class="form" id="simlet_url_generate_modal">
+	<h1><%= t('scheduler.shlink.generate.title', { ns: 'SIMLETs' }) %></h1>
+	<div class="tabs">
+		<button class="tab selected" id="generate_link_length_tab_button" onclick="Utils.changeTab(this, 'simlet_url_generate_modal','generate_simlet_link_length_tab')"><%= t('scheduler.shlink.generate.random_length.title', { ns: 'SIMLETs' }) %></button>
+		<button class="tab" onclick="Utils.changeTab(this, 'simlet_url_generate_modal','generate_simlet_custom_slug_link_tab')"><%= t('scheduler.shlink.generate.custom_slug.title', { ns: 'SIMLETs' }) %></button>
 	</div>
+
+	<div class="subform selected" id="generate_simlet_link_length_tab">
+		<form id="generate_simlet_link_length_form">
+			<h3><%= t('scheduler.shlink.generate.random_length.message', { ns: 'SIMLETs' }) %></h3>
+			<input type="number" id="link_length_shlink" name="link_length_shlink" onchange="this.value = Math.max(4, parseInt(this.value));" step=1 min=4 value=4 required>
+			<input type="submit" value="<%= t('scheduler.shlink.generate.submit', { ns: 'SIMLETs' }) %>">
+		</form>
+	</div>
+
+	<div class="subform" id="generate_simlet_custom_slug_link_tab" >
+		<form id="generate_simlet_custom_slug_link_form">
+			<h3><%= t('scheduler.shlink.generate.custom_slug.message', { ns: 'SIMLETs' }) %></h3>
+			<input type="text" class="name-field" id="custom_slug_shlink" name="custom_slug" placeholder="<%= t('scheduler.shlink.custom_slug.placeholder', { ns: 'SIMLETs' }) %>" required>
+			<input type="submit" value="<%= t('scheduler.shlink.generate.submit', { ns: 'SIMLETs' }) %>">
+		</form>
+	</div>
+
+	<span class="loader" style="display: none">
+		<div class="lds-roller">
+			<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+		</div>
+	</span>
+	<span class="error" id="generate_link_error"></span>
 </div>
 
-<!-- Template for the 3-dot menu of an entire SIMLET  -->
+<!-- Template for the 3-dot menu of an entire SIMLET -->
 <div id="kebab_template" style="display: none;">
 	<ul class="kebab-dropdown" style="display: none;">
-		<li class="text-with-icon icon-edit"><%= t('simlets.kebab.edit.title', { ns : 'SIMLETs' }) %></li>
-		<li class="text-with-icon icon-url"><%= t('simlets.kebab.scheduler.shlink.title', { ns : 'SIMLETs' }) %></li>
-		<li class="text-with-icon icon-export"><%= t('simlets.kebab.export.title', { ns : 'SIMLETs' }) %></li>
-		<li class="text-with-icon icon-archive"><%= t('simlets.kebab.archive.title', { ns : 'SIMLETs' }) %></li>
-		<li class="text-with-icon icon-dearchive"><%= t('simlets.kebab.dearchive.title', { ns : 'SIMLETs' }) %></li>
-		<li class="text-with-icon icon-delete"><%= t('simlets.kebab.delete.title', { ns : 'SIMLETs' }) %></li>
+		<li class="text-with-icon icon-edit"><%= t('simlets.kebab.edit.title', { ns: 'SIMLETs' }) %></li>
+		<li class="text-with-icon icon-url"><%= t('simlets.kebab.scheduler.shlink.title', { ns: 'SIMLETs' }) %></li>
+		<li class="text-with-icon icon-export"><%= t('simlets.kebab.export.title', { ns: 'SIMLETs' }) %></li>
+		<li class="text-with-icon icon-archive"><%= t('simlets.kebab.archive.title', { ns: 'SIMLETs' }) %></li>
+		<li class="text-with-icon icon-dearchive"><%= t('simlets.kebab.dearchive.title', { ns: 'SIMLETs' }) %></li>
+		<li class="text-with-icon icon-delete"><%= t('simlets.kebab.delete.title', { ns: 'SIMLETs' }) %></li>
 	</ul>
 </div>
 
@@ -112,14 +105,14 @@
 <!-- Templates for tags elements -->
 <div id="tags_template" style="display: none;">
 	<!-- No tags message of the tags list -->
-	<div class="sessionTagList">
-		<span class="sessionTagEmpty"><%= t('info.tags.no_tags', { ns : 'commons' }) %></span>
+	<div class="tag-list">
+		<span class="sessionTagEmpty"><%= t('info.tags.no_tags', { ns: 'commons' }) %></span>
 	</div>
 
 	<!-- Tag chip with its color and name -->
-	<span class="sessionTagChip">
-		<span class="sessionTagColor"></span>
-		<span class="sessionTagName"></span>
+	<span class="tag-chip">
+		<span class="tag-color"></span>
+		<span class="tag-name"></span>
 	</span>
 </div>
 
@@ -127,46 +120,20 @@
 <script type="text/javascript" src="/src/kebabs.js"></script>
 <script type="text/javascript" src="/src/tooltips.js"></script>
 
+<!-- CHARACTER COUNTER -->
 <script type="text/javascript">
-	const NAME_FIELD_CLASS = "name_field";					// Class of the input fields that will be used to write names 
-	const DESCRIPTION_DIELD_CLASS = "description_field";	// Class of the input fields that will be used to write descriptions
-	let classesWithCharCount = new Set();					// Classes of elements that will have character counts	
+	const NAME_FIELD_CLASS = "name-field";					// Class of the input fields that will be used to write names 
+	const DESCRIPTION_DIELD_CLASS = "description-field";	// Class of the input fields that will be used to write descriptions
+	const classesWithCharCount = new Set();					// Classes of elements that will have character counts	
 	let classesWithCharCountStr = "";						// classesWithCharCount converted to jquery selector format
 
 	const MAX_NAME_LENGTH = 40;								// Max length of the name input fields
 	const MAX_DESC_LENGTH = 100;							// Max length of the description input fields
 	const START_WARNING_PERCENTAGE = 30;	// When the caracter count has this % of character remaining, its color changes to warn the user 
 
-	let currSimletId = null;	// Id of the SIMLET that is currently being edited
-	let currSimletName = "";
-    let shlink = null;
-	
-	// Functions to call to avoid reloading the whole view when updating info of any SIMLET 
-	let onCreateSimlet = null;
-	let onEditSimlet = null;
-	let onArchiveSimlet = null;
-	let onDeleteSimlet = null;
-	let onEditShlink = null;
-
-	
-	// --- UTILITIEs --- 
-	
-	/**
-	 * Format the raw date to show it in YYYY/MM/DD format on the user's timezone
-	 * @param {number} rawDate - date epoch
-	 * @returns {string} - string with the formatted date
-	 */
-	const getFormattedDate = function(rawDate) {
-		const date = new Date(rawDate);
-		const yyyy = String(date.getFullYear()).slice(-4).padStart(4, '0');
-		const mm = String(date.getMonth() + 1).padStart(2, '0');
-		const dd = String(date.getDate()).padStart(2, '0');
-		return `${yyyy}/${mm}/${dd}`;
-	}
-
 	/**
 	 * Adds the character counter to all elements of the same class
-	 * @param {string} className  - name of the class of the elements that will get the counter added
+	 * @param {string} className - name of the class of the elements that will get the counter added
 	 * @param {number} maxLength - max number of characters
 	 */
 	const addInputCharCountToClass = function(className, maxLength) {
@@ -175,13 +142,13 @@
 		classesWithCharCountStr = Array.from(classesWithCharCount).join(", ");
 
 		// Shared listener. Will be triggered when text changes
-		$(document).on('input', `.${className}`, function() {
+		$(document).on("input", `.${className}`, function() {
 			updateCharCount($(this).next(".char-count"), $(this).val().length, maxLength);
 		});
 
 		// Add a character counter after every instance of the class
 		$(`.${className}`).each(function(index) {
-			const counter = $("#char_count_template .char-count").clone();
+			const counter = $("#char_count_template").find(".char-count").clone();
 
 			// Add the input element classes to the counter so it can appear in floating forms
 			counter.addClass($(this).attr("class"));
@@ -200,22 +167,22 @@
 	
 	// Input and textareas fields shared listeners using event delegation to ensure 
 	// the handler works even if element is added after the document ready event
-	// RUNS BEFORE the $.valHooks set function
-	$(document).on('input', `.${NAME_FIELD_CLASS}, .${DESCRIPTION_DIELD_CLASS}`, function(e) {
+	// RUNS BEFORE THE $.valHooks set function
+	$(document).on("input", `.${NAME_FIELD_CLASS}, .${DESCRIPTION_DIELD_CLASS}`, function(e) {
 		processAllowedCharacters(e);
 	});	
 
 	/**
 	 * Replace the text of the field to only allow alphanumeric characters and spaces
-	 * @param {object} e  - element that triggers the delegate event
+	 * @param {object} e - element that triggers the delegate event
 	 */
 	const processAllowedCharacters = function(e) {
 		const unprocessedValue = $(e.target).val();
-		const processedValue = unprocessedValue.replace(/[^A-Za-z0-9 ]/g, '');
+		const processedValue = unprocessedValue.replace(/[^A-Za-z0-9 ]/g, "");
 		$(e.target).val(processedValue);
 
 		// Get the .error element that is closest in depth to the parent iframe that contains the field
-		const parentIframe = $(e.target).closest(".iframe_content");
+		const parentIframe = $(e.target).closest(".floating-modal-content");
 		const closestError = parentIframe.find(".error").sort(function(a, b) {
 			return $(a).parentsUntil(parentIframe).length - $(b).parentsUntil(parentIframe).length;
 		}).first();
@@ -223,11 +190,11 @@
 		closestError.text("");
 		// Show an error if any character gets removed
 		if (processedValue != unprocessedValue) {
-			closestError.text("<%- t('forms.edit.error.invalid_character', { ns : 'commons' }) %>");
+			closestError.text("<%- t('forms.edit.error.invalid_character', { ns: 'commons' }) %>");
 		}
 	}
 
-	// When changing an input value programatically, the 'input' event must be triggered manually with .trigger('input')
+	// When changing an input value programatically, the input event must be triggered manually with .trigger("input")
 	// To avoid having to do this every time an input field with a character counter changes its value programatically,
 	// the input elements setter is defined via $.valHooks (however the setter will change for all the elements of the same type) 
 	$.valHooks.input = {
@@ -280,31 +247,66 @@
 		}
 	}
 
-
-	// --- MENUS ---
-	
-    $(document).ready(function() {
+	$(document).ready(function() {
 		// Add counter to all name and description fields (must be done after
 		// loading everything to ensure all elements get their counter added)
 		addInputCharCountToClass(NAME_FIELD_CLASS, MAX_NAME_LENGTH);
 		addInputCharCountToClass(DESCRIPTION_DIELD_CLASS, MAX_DESC_LENGTH);
+	});
 
+</script>
+
+<script type="text/javascript">
+	
+	let currSimletId = null;	// Id of the SIMLET that is currently being edited
+	let currSimletName = "";
+	let shlink = null;
+	
+
+	// --- FUNCTIONS TO CALL TO AVOID RELOADING THE WHOLE VIEW WHEN UPDATING INFO OF ANY SIMLET ---
+
+	let onCreateSimlet = null;
+	let onEditSimlet = null;
+	let onArchiveSimlet = null;
+	let onDeleteSimlet = null;
+	let onEditShlink = null;
+
+	
+	// --- UTILITIEs --- 
+	
+	/**
+	 * Format the raw date to show it in YYYY/MM/DD format on the user's timezone
+	 * @param {number} rawDate - date epoch
+	 * @returns {string} - string with the formatted date
+	 */
+	const getFormattedDate = function(rawDate) {
+		const date = new Date(rawDate);
+		const yyyy = String(date.getFullYear()).slice(-4).padStart(4, "0");
+		const mm = String(date.getMonth() + 1).padStart(2, "0");
+		const dd = String(date.getDate()).padStart(2, "0");
+		return `${yyyy}/${mm}/${dd}`;
+	}
+
+
+	// --- MENUS ---
+	
+	$(document).ready(function() {
 		// When submitting the add/edit SIMLET form
-		$(document).on('submit', "#simlet_name_desc_tab", function(event) {
-			let form = Utils.getFormData($("#simlet_name_desc_form"));
-			let errorbox = $("#simlet_form_error");
+		$(document).on("submit", "#simlet_name_desc_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#simlet_form_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 
 			// Creating new SIMLET
 			if (form.editingSimletId == null || form.editingSimletId == "") {
-				Simva.addSimlet({ simlet_name : form.simletName, simlet_description : form.simletDescription }, function(error, result) {
+				Simva.addSimlet({ simlet_name: form.simletName, simlet_description: form.simletDescription }, function(error, result) {
 					Utils.toggleSubmit();
 					if (error) {
-						errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+						errorbox.text(Utils.getErrorMessage(error));
 						return false;
 					}
-					Utils.toggleFormInFloating();
+					Utils.toggleFormInFloatingModal();
 					if (onCreateSimlet != null && typeof onCreateSimlet === "function") {
 						onCreateSimlet(result);
 					}
@@ -318,18 +320,18 @@
 				const descriptionChanged = form.prevSimletDescription != Utils.trimString(form.simletDescription);
 				if (!nameChanged && !descriptionChanged) {
 					Utils.toggleSubmit();
-					errorbox.text("<%- t('forms.edit.error.no_changes', { ns : 'commons' }) %>");
+					errorbox.text("<%- t('forms.edit.error.no_changes', { ns: 'commons' }) %>");
 					return false;
 				}
 				
-				Simva.updateSimlet(form.editingSimletId, { simlet_name : form.simletName, simlet_description : form.simletDescription }, function(error, result) {
+				Simva.updateSimlet(form.editingSimletId, { simlet_name: form.simletName, simlet_description: form.simletDescription }, function(error, result) {
 					Utils.toggleSubmit();
 					if (error) {
-						errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+						errorbox.text(Utils.getErrorMessage(error));
 						return false;
 					}
 					if (onEditSimlet != null && typeof onEditSimlet === "function") {
-						Utils.toggleFormInFloating();
+						Utils.toggleFormInFloatingModal();
 						onEditSimlet(result);
 					}
 				});
@@ -339,44 +341,42 @@
 		});
 
 		// When submitting the generate custom shlink form
-        $(document).on('submit',"#generate_simlet_custom_slug_link_form", function(event) {
-            let form = Utils.getFormData($(this));
-            Utils.toggleSubmit();
+		$(document).on("submit","#generate_simlet_custom_slug_link_form", function(event) {
+			const form = Utils.getFormData($(this));
+			Utils.toggleSubmit();
 
-            Simva.generateShlink(currSimletId, form.custom_slug, null, (error, result) => {
-                onGenerateURL(error, result);
-            });
+			Simva.generateShlink(currSimletId, form.custom_slug, null, (error, result) => {
+				onGenerateURL(error, result);
+			});
 
-            return false;
-        });
-    
+			return false;
+		});
+	
 		// When submitting the generate random shlink form
-		$(document).on('submit',"#generate_simlet_link_length_form", function(event) {
+		$(document).on("submit","#generate_simlet_link_length_form", function(event) {
 			form = Utils.getFormData($(this));
-        	Utils.toggleSubmit();
+			Utils.toggleSubmit();
 
-        	let length = 0;
-        	if (form.link_length_shlink != "") {
-            	length = form.link_length_shlink;
-        	}
-            
-            Simva.generateShlink(currSimletId, null, length, (error, result) => {
-                onGenerateURL(error, result);
-            });
+			let length = 0;
+			if (form.link_length_shlink != "") {
+				length = form.link_length_shlink;
+			}
+			
+			Simva.generateShlink(currSimletId, null, length, (error, result) => {
+				onGenerateURL(error, result);
+			});
 
-            return false;
-        });
+			return false;
+		});
 	});
 
 
-    // --- URL FORM ---
+	// --- URL FORM ---
 
-    const openUrlSettingsForm = function(simletId, simletName) {
-		// Always open form in the generate random link with length tab
-		Utils.changeTab($('#generate_link_length_tab_button'), 'generate_simlet_link_form','generate_simlet_link_length_tab');
-		$(".formSimletTitle").text(`<%- t('simlets.title.single', { ns : 'SIMLETs' }) %>: ${simletName}`);
+	const openUrlSettingsForm = function(simletId, simletName) {
+		$(".form_simlet_title").text(`<%- t('simlets.title.single', { ns: 'SIMLETs' }) %>: ${simletName}`);
 
-        currSimletId = simletId;
+		currSimletId = simletId;
 		shlink = null;
 		$("#edit_link_error").text("");
 		Simva.getShLink(simletId, (error, result) => {
@@ -387,26 +387,29 @@
 			
 			shlink = result;
 			const shortUrl = shlink.shortUrl;
-			Utils.toggleFormInFloating('simlet_url_settings');
-			$('#shlink_url_short').val(`<%- t('scheduler.shlink.copy.message', { ns : 'SIMLETs', shlink : '${shortUrl}' }) %>`);
+			Utils.toggleFormInFloatingModal("simlet_url_settings_modal");
+			$("#shlink_url_short").text(`<%- t('scheduler.shlink.copy.message', { ns: 'SIMLETs', shlink: '${shortUrl}' }) %>`);
 		});
 	}
 
-    const openGenerateLinkForm = function() {
-        Utils.toggleFormInFloating('generate_simlet_link_menu');
-        $('#generate_link_error').text("");
-        $('#custom_slug_shlink').val("");
-        $('#link_length_shlink').val($('#link_length_shlink').prop("min"));
+	const openGenerateLinkForm = function() {
+		// Always open form in the generate random link with length tab
+		Utils.changeTab($("#generate_link_length_tab_button"), "simlet_url_generate_modal","generate_simlet_link_length_tab");
+
+		Utils.toggleFormInFloatingModal("simlet_url_generate_modal");
+		$("#generate_link_error").text("");
+		$("#custom_slug_shlink").val("");
+		$("#link_length_shlink").val($("#link_length_shlink").prop("min"));
 	}
 	
 	const onGenerateURL = function(error, result) {
-		let errorbox = $("#generate_link_error");
+		const errorbox = $("#generate_link_error");
 		errorbox.text("");
 
 		Utils.toggleSubmit();
 		shlink = null;
 		if (error) {
-			errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+			errorbox.text(Utils.getErrorMessage(error));
 			return;
 		}
 
@@ -417,14 +420,9 @@
 		navigator.clipboard.writeText(shortUrl);
 		alert(shortUrl);
 
-		console.log(result)
-		Utils.toggleFormInFloating();
-		$.toast({
-			heading: `<%- t('scheduler.shlink.generate.succesful_toast.heading', { ns : 'SIMLETs', SIMLET : '${currSimletName}' }) %>`,
-			position: 'top-right',
-			icon: 'success',
-			stack: false
-		});
+		Utils.toggleFormInFloatingModal();
+		
+		Utils.showToast(`<%- t('scheduler.shlink.generate.succesful_toast.heading', { ns: 'SIMLETs', SIMLET: '${currSimletName}' }) %>`, "", "success");
 		if (onEditShlink != null && typeof onEditShlink === "function") {
 			onEditShlink();
 		} 
@@ -434,41 +432,39 @@
 		// Copy the text inside the text field
 		navigator.clipboard.writeText(shlink.shortUrl);
 		// Alert Short URL
-		alert(`<%- t('scheduler.shlink.copy.confirm', { ns : 'SIMLETs', SIMLET : '${currSimletName}', shlink : '${shlink.shortUrl}' }) %>`);
+		alert(`<%- t('scheduler.shlink.copy.confirm', { ns: 'SIMLETs', SIMLET: '${currSimletName}', shlink: '${shlink.shortUrl}' }) %>`);
 	}
 
 	
-    const deleteShLink = function() {
+	const deleteShLink = function() {
 		Utils.toggleSubmit();
-        Simva.getSimlet(currSimletId, (error, result) => {
+		Simva.getSimlet(currSimletId, (error, result) => {
 			if (error) {
 				shlink = null;
 				Utils.toggleSubmit();
 				return;
 			}
 
-			let shortCode = shlink.shortCode;
 			const simletName = result.simlet_name;
-			if (confirm(`<%- t('scheduler.shlink.delete.confirm', { ns : 'SIMLETs', shlink : '${shortCode}', SIMLET : '${simletName}' }) %>`)) {
+			if (confirm(`<%- t('scheduler.shlink.delete.confirm', { ns: 'SIMLETs', shlink: '${shlink.shortCode}', SIMLET: '${simletName}' }) %>`)) {
 				Simva.deleteShLink(currSimletId, (error, result) => {
 					Utils.toggleSubmit();
 					if (error) {
-						$("#edit_link_error").text(error.responseJSON ? error.responseJSON.message : error.message || error);
+						$("#edit_link_error").text(Utils.getErrorMessage(error));
 						return;
 					}
 
-					Utils.toggleFormInFloating();
-					$.toast({
-						heading: `<%- t('scheduler.shlink.delete.succesful_toast.heading', { ns : 'SIMLETs', SIMLET : '${simletName}' }) %>`,
-						position: 'top-right',
-						icon: 'success',
-						stack: false
-					});
+					Utils.toggleFormInFloatingModal();
+					Utils.showToast(`<%- t('scheduler.shlink.delete.succesful_toast.heading', { ns: 'SIMLETs', SIMLET: '${simletName}' }) %>`, "", "success");
 					if (onEditShlink != null && typeof onEditShlink === "function") {
 						onEditShlink();
 					}
 				});
 			}
+			else {
+				Utils.toggleSubmit();
+			}
+
 			shlink = null;
 		});
 	}
@@ -477,29 +473,29 @@
 	// --- ARCHIVE/DELETE ---
 	
 	const archiveSimlet = function(simletId, simletName, archive = true) {
-		if(confirm(`<%- t('simlets.archive.confirm', { ns : 'SIMLETs', SIMLET : '${simletName}' }) %>`)){
+		if (confirm(`<%- t('simlets.archive.confirm', { ns: 'SIMLETs', SIMLET: '${simletName}' }) %>`)) {
 			Simva.updateSimlet(simletId, { simlet_archived: archive }, function(error, result) {
-				if (!error && onArchiveSimlet != null && typeof onArchiveSimlet === "function") {
+				if (error) {
+					Utils.showToast(`<%- t('simlets.archive.error_toast.heading', { ns: 'SIMLETs', SIMLET: '${simletName}' }) %>`, Utils.getErrorMessage(error), "error");
+					return;
+				}
+				if (onArchiveSimlet != null && typeof onArchiveSimlet === "function") {
+					Utils.showToast(`<%- t('simlets.archive.succesful_toast.heading', { ns: 'SIMLETs', SIMLET: '${simletName}' }) %>`, "", "success");
 					onArchiveSimlet(result);
 				}
 			});
 		}
 	}
 
-	const deleteSimlet = function(simletId, simletName){
-		if(confirm(`<%- t('simlets.delete.confirm', { ns : 'SIMLETs', SIMLET : '${simletName}' }) %>`)){
+	const deleteSimlet = function(simletId, simletName) {
+		if (confirm(`<%- t('simlets.delete.confirm', { ns: 'SIMLETs', SIMLET: '${simletName}' }) %>`)) {
 			Simva.deleteSimlet(simletId, function(response) {
 				if (response.status !== 200) {
-					$.toast({
-						heading: `<%- t('simlets.delete.error_toast.heading', { ns : 'SIMLETs', SIMLET : '${simletName}' }) %>`,
-						text: response.responseJSON ? response.responseJSON.message : response.message || response,
-						position: 'top-right',
-						icon: 'error',
-						stack: false
-					});
+					Utils.showToast(`<%- t('simlets.delete.error_toast.heading', { ns: 'SIMLETs', SIMLET: '${simletName}' }) %>`, Utils.getErrorMessage(response), "error");
 					return;
 				}
 				if (onDeleteSimlet != null && typeof onDeleteSimlet === "function") {
+					Utils.showToast(`<%- t('simlets.delete.succesful_toast.heading', { ns: 'SIMLETs', SIMLET: '${simletName}' }) %>`, "", "success");
 					onDeleteSimlet(simletId);
 				}
 			});
@@ -512,13 +508,7 @@
 	const exportSimlet = function(simletId) {
 		Simva.exportSimlet(simletId, function(error, result) {
 			if (error) {
-				$.toast({
-					heading: "<%- t('export.error_toast.heading', { ns : 'commons' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
+				Utils.showToast("<%- t('export.error_toast.heading', { ns: 'commons' }) %>", Utils.getErrorMessage(error), "error");
 				return;
 			}
 
@@ -529,19 +519,130 @@
 	}
 
 
+	// --- POST EDIT/CREATION/DELETION RENDER ---
+
+	/**
+	 * Update the elements (SIMLETS/sessions/groups) list after creating or editing one of them
+	 * @param elems {Array} - array with all the refetched elements of the currently painted pages
+	 * @param newElemInfo {obejct} - object that contains the new element info
+	 * @param elemIdParamName {string} - name of the parameter for the element id
+	 * @param elemIdPrefix {string} - prefix of the element card id
+	 * @param paintBatchFn {function} - function that paints the elements batch
+	 * @param parentId {string} - id of the element that contains the cards
+	 * @param refetchParams {object} - objet with the info used to fetch the elements
+	 */
+	const afterElementCreationOrEdition = function(elems, newElemInfo, elemIdParamName, elemIdPrefix, paintBatchFn, parentId, refetchParams) {
+		let visible = false;
+		let toPaint = [];
+		for (const elem of elems) {
+			// If the element is included in the results, mark it as visible and as pending to paint
+			if (elem[elemIdParamName] == newElemInfo[elemIdParamName]) {
+				visible = true;
+				toPaint.push(elem);
+			}
+			// If another element is in the results and it hasn't been painted, add it as pending to paint
+			else if ($(`#${elemIdPrefix}_${elem[elemIdParamName]}`).length <= 0) {
+				toPaint.push(elem);
+			}
+		}
+
+		// Paint/update the cards (which also updates the stored info)
+		paintBatchFn(toPaint);
+		
+		const elemList = $(`#${parentId}`);
+		const card = $(`#${elemIdPrefix}_${newElemInfo[elemIdParamName]}`);
+		const currentMaxVisible = refetchParams.limit;
+		// If the element won't be visible, remove its card (in case it changes position after being edited)
+		if (!visible) {
+			card.remove();
+		}
+		else {
+			// Determine what position will take the new card 
+			const sortedIds = elems.map(elem => elem[elemIdParamName]);
+			const cardPosition = sortedIds.indexOf(newElemInfo[elemIdParamName]);
+			// If the new card should take the first place, move it before the first card of the list
+			if (cardPosition == 0) {
+				elemList.children().first().before(card);
+			}
+			// Otherwise, move it after the card that goes before 
+			else if (cardPosition > 0 && cardPosition < currentMaxVisible) {
+				const prevId = sortedIds[cardPosition - 1];
+				$(`#${elemIdPrefix}_${prevId}`).after(card);
+			}
+		}
+		
+		// If now there are more cards than the maximum that should be painted, remove all the exceeding cards
+		while (elemList.children().length > currentMaxVisible) {
+			elemList.children().last().remove();
+		}
+	}
+	
+	/**
+	 * Update the elements (SIMLETS/sessions/groups) list after deleting one of them
+	 * @param filterPaginationParams {object} - objet with the info used to fetch the current pages of elements
+	 * @param elemIdPrefix {string} - prefix of the element card id
+	 * @param elemId {number} - id of the element that is getting deleted
+	 * @param parentId {string} - id of the element that contains the cards
+	 * @param createGetElemsPromiseFn {function} - function that fetches the elements of the last painted page
+	 * 											   (needs to be passed as a promise instead of as a function name because the
+	 * 												functions for getting the SIMLETs, sessions and groups need different parameters)
+	 * @param elemIdParamName {string} - name of the parameter for the element id
+	 * @param paintBatchFn {function} - function that paints the elements batch
+	 * @param paintNoElemsMsgFn {function} - function that paints the no elements message
+	 */
+	const afterElementDeletion = function(filterPaginationParams, elemIdPrefix, elemId, parentId, createGetElemsPromiseFn, elemIdParamName, paintBatchFn, paintNoElemsMsgFn) {
+		// Update the pagination parameters
+		filterPaginationParams.totalResults--;
+		filterPaginationParams.updateSearchOptions();
+		
+		// If the SIMLET card was painted, remove it
+		const card = $(`#${elemIdPrefix}_${elemId}`);
+		if (card.length > 0) {
+			card.remove();
+		}
+
+		// If there are any spaces left after deleting the card and there are enough results to fetch, fill them
+		const elemList = $(`#${parentId}`);
+		const currentMaxVisible = filterPaginationParams.searchParams.limit * filterPaginationParams.currentPage;
+		if (elemList.children().length < currentMaxVisible && filterPaginationParams.totalResults >= currentMaxVisible) {
+			// After deletion, the new results will end up in the same page as the last one that was loaded
+			createGetElemsPromiseFn().then((result) => {
+				let toPaint = [];
+				for (const elem of result) {
+					if ($(`#${elemIdPrefix}_${elem[elemIdParamName]}`).length <= 0) {
+						toPaint.push(elem);
+					}
+				}
+				
+				// Paint/update the cards (which also updates the info in simletsById)
+				paintBatchFn(toPaint);
+
+				// If now there are more cards than the maximum that should be painted, remove all the exceeding cards
+				while (elemList.children().length > currentMaxVisible) {
+					elemList.children().last().remove();
+				}
+			});
+		}
+
+		// Potentially paint the no SIMLETs message
+		paintNoElemsMsgFn();
+	}
+
+	
 	// --- TAGS --- 
 
-	let assignedTagsIds = new Set();
-	let tagsById = new Map();
+	const assignedTagsIds = new Set();
+	const tagsById = new Map();
 
-	// Get all the existing tags and store them in allTags, tagsById
-	
+	/**
+	 * Replace the stored tags for the ones passed as parameter 
+	*/
 	const onTagsUpdate = function(error, result) {
 		if (error) return;
 		tagsById.clear();
-		result.forEach((tag) => {
+		for (const tag of result) {
 			tagsById.set(tag.tag_id, tag);
-		});
+		}
 	}
 
 	
@@ -551,11 +652,11 @@
 	 * @returns {object} - jquery object reference of the created tag chip 
 	*/
 	const createTagChip = function(tag) {
-		const tagChip = $("#tags_template .sessionTagChip").clone();
-		tagChip.find(".sessionTagColor").css({
-            background: tag.tag_color
-        });
-        tagChip.find(".sessionTagName").text(tag.tag_name);
+		const tagChip = $("#tags_template").find(".tag-chip").clone();
+		tagChip.find(".tag-color").css({
+			background: tag.tag_color
+		});
+		tagChip.find(".tag-name").text(tag.tag_name);
 		return tagChip;
 	}
 	
@@ -565,12 +666,12 @@
 	 * @returns {object} - jquery object reference of the created tags list
 	*/
 	const createTagsList = function(tags) {
-		const tagList = $("#tags_template .sessionTagList").clone();
+		const tagList = $("#tags_template").find(".tag-list").clone();
 		if (tags.length > 0) {
 			tagList.empty();
-			tags.forEach((tag) => {
+			for (const tag of tags) {
 				tagList.append(createTagChip(tag));
-			});
+			}
 		}
 		return tagList;
 	}

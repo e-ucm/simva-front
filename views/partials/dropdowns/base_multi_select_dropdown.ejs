@@ -3,27 +3,27 @@
 <!-- Elements and base class for a multi select dropdown -->
 
 <!-- Template for the multi select dropdown -->
-<div class="multiSelect">
-	<select class="multiSelectSelector">
+<div class="multi-select">
+	<select class="multi-select-selector">
 		<!-- Default option to show a value in the dropdown -->
 		<option value="" selected disabled hidden></option>
 	</select>
 	
-	<div class="multiSelectDropdown" style="display: none;">
-		<input type="text" class="searchBar"></input>
+	<div class="multi-select-dropdown" style="display: none;">
+		<input type="text" class="search-bar"></input>
 		<ul class="options">
 			
 		</ul>
-		<span class="dropdownMessage noOptions">	</span>
-		<span class="dropdownMessage allMatching"><%= t('filters.search.all_matching.message', { ns : 'commons' }) %></span>
-		<span class="dropdownMessage noMatches"><%= t('filters.search.no_matches.message', { ns : 'commons' }) %></span>
+		<span class="dropdown-message no-options">	</span>
+		<span class="dropdown-message all-matching"><%= t('filters.search.all_matching.message', { ns: 'commons' }) %></span>
+		<span class="dropdown-message no-matches"><%= t('filters.search.no_matches.message', { ns: 'commons' }) %></span>
 	</div>
 </div>
 
 
 <!-- Ensure the partial only gets included once and that the document event delegates
 that hide the dropdown and that dispatch the window resize only get registered once -->
-<%  let nestedPartialsResources = partialsResources; %>
+<%  const nestedPartialsResources = partialsResources; %>
 <% if (!nestedPartialsResources["base_multi_select_dropdown.ejs"]) { %>
     <% nestedPartialsResources["base_multi_select_dropdown.ejs"] = true; %>
 
@@ -54,16 +54,15 @@ that hide the dropdown and that dispatch the window resize only get registered o
 			this.$rootElem = $rootElem;
 			this.$rootElem.data(MULTI_SELECT_DROPDOWN_DATA_KEY, this);
 			
-			this.$selector = $rootElem.find(".multiSelectSelector");
+			this.$selector = $rootElem.find(".multi-select-selector");
 			this.$selectorPlaceholder = this.$selector.find("option");
-			this.$dropdown = $rootElem.find(".multiSelectDropdown");
-			this.$dropdown.hide();
+			this.$dropdown = $rootElem.find(".multi-select-dropdown");
 
-			this.$searchBar = this.$dropdown.find(".searchBar");
+			this.$searchBar = this.$dropdown.find(".search-bar");
 			
-			this.$noOptionsMessage = this.$dropdown.find(".noOptions");
-			this.$allMatchingMessage = this.$dropdown.find(".allMatching");
-			this.$noMatchesMessage = this.$dropdown.find(".noMatches");
+			this.$noOptionsMessage = this.$dropdown.find(".no-options");
+			this.$allMatchingMessage = this.$dropdown.find(".all-matching");
+			this.$noMatchesMessage = this.$dropdown.find(".no-matches");
 			this.$options = this.$dropdown.find(".options");
 			
 			this.setupDropdownEvents();
@@ -73,12 +72,12 @@ that hide the dropdown and that dispatch the window resize only get registered o
 			this.allOptions.clear();
 			this.unselectedOptions.clear();
 
-			newAllOptions.forEach((option) => {
+			for (const option of newAllOptions) {
 				this.allOptions.add(option);
 				if (!this.selectedOptions.has(option)) {
 					this.unselectedOptions.add(option);
 				}
-			});
+			}
 		}
 		
 		setupDropdownEvents() {
@@ -97,19 +96,25 @@ that hide the dropdown and that dispatch the window resize only get registered o
 		onSelectorClick(e) {
 			// Prevent the default select dropdown to open
 			e.preventDefault();
-
-			// If the dropdown isn't visible, hide all other dropdowns and show this one
-			if (!this.$dropdown.is(":visible")) {
-				$(".multiSelectDropdown:visible").fadeOut(100);
+			
+			// If there's any dropdown visible, hide all visible dropdowns and do nothing else to replicate the native select behavior
+			if ($(".multi-select-dropdown:visible").length) {
+				hideMultiSelectDropdowns(e);
+				return;
 			}
-			this.$dropdown.fadeToggle(100);
+			// Otherwise, show the dropdown
 
-			// If the dropdown is being shown, reset the search, focus the search bar and show the options
-			if (this.$dropdown.is(":visible")) {
-				this.$searchBar.val("");
-				this.$searchBar.focus();
-				this.showMatchingResults();
-			}
+			// Adjust the anchor to correctly display the dropdown 
+			const anchorName = "--multiSelect-anchor";
+			this.$selector.css("anchor-name", anchorName);
+			this.$dropdown.css("position-anchor", anchorName);
+
+			this.$dropdown.fadeIn(100);
+
+			// Reset the search, focus the search bar and show the options
+			this.$searchBar.val("");
+			this.$searchBar.focus();
+			this.showMatchingResults();
 		}
 		
 		filterOptions(options, query) {
@@ -119,7 +124,7 @@ that hide the dropdown and that dispatch the window resize only get registered o
 			}
 
 			return Array.from(options).filter((optionText) => {
-				const name = (String(optionText) || '').toLowerCase();
+				const name = (String(optionText) || "").toLowerCase();
 				return name.includes(query);
 			});
 		}
@@ -144,33 +149,35 @@ that hide the dropdown and that dispatch the window resize only get registered o
                 return;
             }
             
-            // Render the sorted selected options on top
-            const sortedSelectedOptions = this.sortOptions(this.selectedOptions);
-            sortedSelectedOptions.forEach((option) => {
-                this.$options.append(this.createOption(option))
-            });
-
 			const matchingUnselectedOptions = this.filterOptions(this.unselectedOptions, this.$searchBar.val());
+			const matchingSelectedOptions = this.filterOptions(this.selectedOptions, this.$searchBar.val());
 
-			// If searching for any option when there are no unselected options that match the search,
-			if (this.$searchBar.val() != "" && matchingUnselectedOptions.length == 0) {
-				// If there are seleced options, all matching options are selected
-				if (this.selectedOptions.size > 0) {
+            // Render the sorted matching selected options on top
+            const sortedSelectedOptions = this.sortOptions(matchingSelectedOptions);
+			for (const option of sortedSelectedOptions) {
+				this.$options.append(this.createOption(option));
+			}
+
+			// If searching for any option
+			if (this.$searchBar.val() != "") {
+				// when there are matching selected options and no matching unselected options, AND there are selected options, 
+				// AND there are more selected options than matching selected options, all matching results are already selected
+				if (matchingSelectedOptions.length > 0 && matchingUnselectedOptions.length == 0 && this.selectedOptions.size > 0 && this.selectedOptions.size >= matchingSelectedOptions.length) {
 					this.$allMatchingMessage.show();
 				}
-				// Otherwise, there are no matches for the search
-				else {
+				// Otherwise, there are no matches for the search, so no need to do anything else
+				else if (matchingUnselectedOptions.length == 0) {
 					this.$options.hide();
 					this.$noMatchesMessage.show();
+					return;
 				}
-                return;
 			}
 
             // Render the sorted unselected options
             const sortedUnselectedOptions = this.sortOptions(matchingUnselectedOptions);
-            sortedUnselectedOptions.forEach((option) => {
-                this.$options.append(this.createOption(option));
-            });
+			for (const option of sortedUnselectedOptions) {
+				this.$options.append(this.createOption(option));
+			}
 		}
 
 		createOption(optionText) {
@@ -188,27 +195,31 @@ that hide the dropdown and that dispatch the window resize only get registered o
 	// triggers before and runs before the default select dropdown appears
 	
 	// Since the multiselect doesn't behave as the regular select dropdown, make it not hide
-	// automatically after clicking outside of it or when pressing another select element
+	// automatically after clicking outside of it or when pressing another select element that
+	// isn't a multi select selector
 	$(document).on("click", (e) => {
-		hideMultiSelectDropdown(e);
+		if (!$(e.target).closest(".multi-select, select").length) {
+			hideMultiSelectDropdowns(e);
+		}
 	});
-	$(document).on("mousedown", "select", (e) => {
-		hideMultiSelectDropdown(e);
+	$(document).on("mousedown", "select:not(.multi-select-selector)", (e) => {
+		hideMultiSelectDropdowns(e);
 	});
 
-	// Hide any visible dropdowns if the interacted element is not on the multiselect hierarchy
-	const hideMultiSelectDropdown = function(e) {
-		if (!$(e.target).closest(".multiSelect").length) {
-			if ($(e.target).closest("select").length && $(".multiSelectDropdown:visible").length) {
-				e.preventDefault();
-			}
-			$(".multiSelectDropdown:visible").fadeOut(100);
+	// Hide any visible dropdowns and reset their anchor positions
+	const hideMultiSelectDropdowns = function(e) {
+		const visibleDropdowns = $(".multi-select-dropdown:visible");
+		if (visibleDropdowns.length) {
+			visibleDropdowns.fadeOut(100, ()=> {
+				$(".multi-select-selector").css("anchor-name", "");
+			});
+			e.preventDefault();
 		}
 	}
 	
 	// When clicking an option on the option list, call the onOptionClick of its MultiSelectDropdown instance
-	$(document).on("click", ".multiSelectDropdown .options li", function(e) {
-		const multiSelect = $(e.target).closest(".multiSelect");
+	$(document).on("click", ".multi-select-dropdown .options li", function(e) {
+		const multiSelect = $(e.target).closest(".multi-select");
 		if (multiSelect && multiSelect.data()[MULTI_SELECT_DROPDOWN_DATA_KEY]) {
 			// Stop the event propagation to avoid closing the dropdown
 			e.stopPropagation();

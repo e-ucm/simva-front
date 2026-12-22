@@ -1,70 +1,68 @@
-<% extend('layout', { isLoggedIn: true, withDeviceAuth: false, withSSE: true, withMenu: true }) %>
-
 <% 
-const loggedIn = typeof isLoggedIn !== 'undefined' && isLoggedIn; 
-const schedulerMode = typeof isScheduler !== 'undefined' && isScheduler; 
-const schedulerTestMode = typeof testMode !== 'undefined' && testMode;
+const loggedIn = typeof isLoggedIn !== "undefined" && isLoggedIn; 
+const schedulerMode = typeof isScheduler !== "undefined" && isScheduler; 
+const schedulerTestMode = typeof testMode !== "undefined" && testMode;
 %>
-<div class="tooltipLine">
-	<h1>
-		<%= (archived !== 'undefined' && !archived) ? t('simlets.active.title', { ns : 'SIMLETs' }) : t('simlets.archived.title', { ns: 'SIMLETs' }) %>
-	</h1>
-	<div class="tooltip">
-		&#x1F6C8;
-		<span class="tooltiptext">
-			<%= (archived !== 'undefined' && !archived) ? t('simlets.active.description', { ns : 'SIMLETs' }) : t('simlets.archived.description', { ns: 'SIMLETs' }) %>
-			<br><br>
-			<%= (archived !== 'undefined' && !archived) ? t('about.simlet.description', { ns : 'about' }) : t('archived_simlet.description', { ns: 'about' }) %>
-		</span>
-	</div>
-</div>
+<% extend("layout", { isLoggedIn: true, withDeviceAuth: false, withSSE: true, withMenu: true }) %>
 
 <!-- Needs to be added before other partials to allow them to use
 the elements and scripts defined in the simlet_commons partial -->
-<%- include('partials/simlet_commons') %>
-<% 
-const FILTERING_PAGINATION_ID = "simlets_filtering"
-const SEARCH_BAR_PLACEHOLDER = t('simlets.search_bar.placeholder', { ns : 'SIMLETs' }); 
-let partialsResources = { }
-%>
-<%- include('partials/filtering_pagination_commons', { id: FILTERING_PAGINATION_ID, partialsResources: partialsResources, searchBarPlaceholderText: SEARCH_BAR_PLACEHOLDER }) %>
+<%- include("partials/simlet_commons") %>
 
-<span id="no_simlets_msg"></span>
-<div id="simlets_list" class="simletsCardsList">
-</div>
+<div class="card">
+	<div class="tooltip-line">
+		<h1>
+			<%= (archived !== "undefined" && !archived) ? t('simlets.active.title', { ns: 'SIMLETs' }) : t('simlets.archived.title', { ns: 'SIMLETs' }) %>
+		</h1>
+		<div class="tooltip">
+			<div class="tooltip-text">
+				<%= (archived !== "undefined" && !archived) ? t('simlets.active.description', { ns: 'SIMLETs' }) : t('simlets.archived.description', { ns: 'SIMLETs' }) %>
+				<br><br>
+				<%= (archived !== "undefined" && !archived) ? t('about.simlet.description', { ns: 'about' }) : t('archived_simlet.description', { ns: 'about' }) %>
+			</div>
+		</div>
+	</div>
 
-<div id="loader" class="loader">
-	<div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+	<% 
+	const FILTERING_PAGINATION_ID = "simlets_filtering"
+	const SEARCH_BAR_PLACEHOLDER = t('simlets.search_bar.placeholder', { ns: 'SIMLETs' }); 
+	const partialsResources = { }
+	%>
+	<%- include("partials/filtering_pagination_commons", { id: FILTERING_PAGINATION_ID, partialsResources: partialsResources, searchBarPlaceholderText: SEARCH_BAR_PLACEHOLDER }) %>
+
+	<p id="no_simlets_msg"></p>
+	<div class="simlets-list" id="simlets_list">
+	</div>
+
+	<div class="loader" id="loader">
+		<div class="lds-roller">
+			<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+		</div>
+	</div>
 </div>
 
 <!-- Template for each card of the SIMLETs list -->
 <div id="simlet_card_template" style="display: none;">
-	<a class="cardColumn">
-		<div class="selectable card">
-			<div class="simletCardTitle">
-				<h1 class="cardTitle"></h1>
-				<div class="kebab"></div>
-			</div>
-			<p class="cardDescription"> 	</p>
-			<p><strong><%= t('info.created_at', { ns : 'commons' }) %>: </strong><span class="cardCreationDate">		</span></p>
-			<p><strong><%= t('info.updated_at', { ns : 'commons' }) %>: </strong><span class="cardUpdateDate">		</span></p>
-			<p><strong><%= t('sessions.title', { ns : 'sessions' }) %>: </strong><span class="cardSessions">		</span></p>
-			<p>
-				<strong><%= t('groups.title', { ns : 'groups' }) %>: </strong><span class="cardGroups">		</span>
-				&nbsp; 
-				<strong><%= t('participants.title', { ns : 'groups' }) %>: </strong><span class="cardUsers">		</span>
-			</p>
-			<div class="simletTagsRow">
-				<strong><%= t('info.tags', { ns : 'commons' }) %>:</strong>
-				
-			</div>
+	<a class="card">
+		<div class="card-top">
+			<h1 class="card-title"></h1>
+			<div class="kebab"></div>
 		</div>
+		<p class="card-description"> 	</p>
+		<p><b><%= t('info.created_at', { ns: 'commons' }) %>: </b><span class="card-creation-date">		</span></p>
+		<p><b><%= t('info.updated_at', { ns: 'commons' }) %>: </b><span class="card-update-date">		</span></p>
+		<p><b><%= t('sessions.title', { ns: 'sessions' }) %>: </b><span class="card-sessions">		</span></p>
+		<p><b><%= t('groups.title', { ns: 'groups' }) %>: </b><span class="card-groups">		</span></p>
+		<p><b><%= t('participants.title', { ns: 'groups' }) %>: </b><span class="card-users">		</span></p>
+		<p class="card-tags"><b><%= t('info.tags', { ns: 'commons' }) %>:</b></p>
 	</a>
 </div>
 
-<% if (typeof archived !== 'undefined' && !archived) { %>
-	<div class="floating_buttons">
-		<a unselectable="on" class="basic" onclick="openSimletForm()">+</a>
+<% if (typeof archived !== "undefined" && !archived) { %>
+	<div class="floating-buttons">
+		<div class="floating-button" onclick="openSimletForm()">
+			<img src="../images/icons/plus.png">
+		</div>
 	</div>
 <% } %>
 
@@ -73,25 +71,21 @@ let partialsResources = { }
 	const ARCHIVED = "<%= archived %>" === "true";
 
 	if (ARCHIVED) {
-		$("#navbar_archived_simlets").addClass("selected");
+		$("#sidebar_archived_simlets").closest("li").addClass("selected");
 	}
 	else {
-		$("#navbar_active_simlets").addClass("selected");
+		$("#sidebar_active_simlets").closest("li").addClass("selected");
 	}
 
 	const SIMLET_DATA_ID_KEY = "simletId"
 	const SIMLET_DATA_NAME_KEY = "simletName"
 	const SIMLET_DATA_DESCRIPTION_KEY = "simletDescription"
 
-	let simletsById = new Map();
+	const simletsById = new Map();
 	
 	// Assign properties and functions of filtering_pagination_commons partial
 	const SHOW_AT_ONCE = 9;
-	let filteringPagination = $("#<%= FILTERING_PAGINATION_ID %>").data()[FILTERS_PAGINATION_DATA_KEY];
-	
-	// Add the floating class to the content element to add space at the bottom 
-	// of the page so the floating button doesnt cover any other element
-	$(".content").addClass("floating");
+	const filteringPagination = $("#<%= FILTERING_PAGINATION_ID %>").data()[FILTERS_PAGINATION_DATA_KEY];
 	
 	
 	$(document).ready(function() {
@@ -108,35 +102,35 @@ let partialsResources = { }
 
 
 		// When submitting the import SIMLET form
-		$(document).on('submit', "#simlet_import_form", function(event) {
-			let form = Utils.getFormData($(this));
-			let errorbox = $("#simlet_form_error");
+		$(document).on("submit", "#simlet_import_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#simlet_form_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 
 			// Only process the input if a file has been uploaded
-			const fileInput = $(this).find('input[name="jsonFile"]').get(0);
+			const fileInput = $(this).find("input[name='jsonFile']").get(0);
 			if (fileInput && fileInput.files[0]) {
 				const reader = new FileReader();
 				reader.onload = function() {
 					try {
 						let raw = reader.result;
 						// Always extract base64 payload from data URL
-						raw = raw.substr(raw.indexOf(',') + 1);
+						raw = raw.substr(raw.indexOf(",") + 1);
 						const newStudy = raw;
 						Simva.importSimlet({ file: newStudy, simlet_name: form.simletName}, function(error, result) {
 							Utils.toggleSubmit();
 							if (error) {
-								errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+								errorbox.text(Utils.getErrorMessage(error));
 								return false;
 							}
-							Utils.toggleFormInFloating();
+							Utils.toggleFormInFloatingModal();
 							onCreateSimlet(result);
 						});
 					} catch (parseError) {
 						Utils.toggleSubmit();
-						console.error('Import error:', parseError);
-						errorbox.text("<%- t('simlets.import.error.invalid_file', { ns : 'SIMLETs' }) %> " + (parseError.message ? (': ' + parseError.message) : ''));
+						console.error("Import error:", parseError);
+						errorbox.text(`<%- t('simlets.import.error.invalid_file', { ns: 'SIMLETs' }) %>: ${Utils.getErrorMessage(parseError)}`);
 						return false;
 					}
 				};
@@ -145,7 +139,7 @@ let partialsResources = { }
 			// If no file has been uploaded (shouldn't happen unless the html gets altered since the file field has the required attribute)
 			else {
 				Utils.toggleSubmit();
-				errorbox.text("<%- t('forms.import.error.no_file', { ns : 'commons' }) %>");
+				errorbox.text("<%- t('forms.import.error.no_file', { ns: 'commons' }) %>");
 				return false;
 			}
 			
@@ -155,55 +149,52 @@ let partialsResources = { }
 	});
 	
 
-	// Menus
+	// --- MENUS --- 
 	
 	const openSimletForm = function(simletId) {
 		// Always open form in the create/edit common tab
-		Utils.changeTab($('#simlet_name_desc_tab_button'), 'simlet_form','simlet_name_desc_tab');
+		Utils.changeTab($("#simlet_name_desc_tab_button"), "simlet_modal","simlet_name_desc_tab");
+		$("#simlet_modal").find("form").each(function() {
+			this.reset();
+		});
 
-		$('#simlet_form_error').text("");
+		$("#simlet_form_error").text("");
 
 		// Creating new SIMLET
 		if (simletId == null) {
 			// Open form always and show the add new/import tabs
-			Utils.toggleFormInFloating("simlet_form_menu");
+			Utils.toggleFormInFloatingModal("simlet_modal");
 			$("#add_simlet_tabs").show();
 			
-			$("#simlet_form_title").text("<%- t('simlets.form.add.title', { ns : 'SIMLETs' }) %>");
-			$("#simlet_name_desc_submit").val("<%- t('simlets.new.submit', { ns : 'SIMLETs' }) %>");
-
-			$('#prev_simlet_name').val("");
-			$('#prev_simlet_description').val("");
-
-			$('#simlet_name').val("");
-			$('#simlet_description').val("");
+			$("#simle_form_title").text("<%- t('simlets.form.add.title', { ns: 'SIMLETs' }) %>");
+			$("#simlet_name_desc_submit").val("<%- t('simlets.new.submit', { ns: 'SIMLETs' }) %>");
 		}
 		// Editing SIMLET
 		else {
 			const simlet = simletsById.get(simletId);
 			if (simlet != null) {
 				// Open form only if the SIMLET exists and hide the add new/import tabs (only the name/description tab is needed)
-				Utils.toggleFormInFloating('simlet_form_menu');
-				$('#edit_simlet_id').val(simletId);
+				Utils.toggleFormInFloatingModal("simlet_modal");
+				$("#edit_simlet_id").val(simletId);
 
 				$("#add_simlet_tabs").hide();
 
-				$("#simlet_form_title").text("<%- t('simlets.form.edit.title', { ns : 'SIMLETs' }) %>");
-				$("#simlet_name_desc_submit").val("<%- t('simlets.form.edit.submit', { ns : 'SIMLETs' }) %>");
+				$("#simle_form_title").text("<%- t('simlets.form.edit.title', { ns: 'SIMLETs' }) %>");
+				$("#simlet_name_desc_submit").val("<%- t('simlets.form.edit.submit', { ns: 'SIMLETs' }) %>");
 
-				$('#prev_simlet_name').val(simlet.simlet_name);
-				$('#prev_simlet_description').val(simlet.simlet_description);
+				$("#prev_simlet_name").val(simlet.simlet_name);
+				$("#prev_simlet_description").val(simlet.simlet_description);
 
-				$('#simlet_name').val(simlet.simlet_name);
-				$('#simlet_description').val(simlet.simlet_description);
+				$("#simlet_name").val(simlet.simlet_name);
+				$("#simlet_description").val(simlet.simlet_description);
 			}
 		}
 	}
 
 
 	// Sync add SIMLET and import SIMLET name input 
-	$(document).on("input", $(`#simlet_form .${NAME_FIELD_CLASS}`), function(e) {
-		$(`#simlet_form .${NAME_FIELD_CLASS}`).each(function() {
+	$(document).on("input", $(`#simlet_modal .${NAME_FIELD_CLASS}`), function(e) {
+		$("#simlet_modal").find(`.${NAME_FIELD_CLASS}`).each(function() {
 			if (this != e.target && $(e.target).is("input:text") && $(e.target).is(`.${NAME_FIELD_CLASS}`)) {
 				$(this).val($(e.target).val());
 			} 
@@ -213,25 +204,25 @@ let partialsResources = { }
 	// 3-dot menus buttons shared listeners using event delegation to ensure 
 	// the handler works even if element is added after the document ready event
 
-	$(document).on('click', ".simletCardTitle .icon-edit", function(e) {
+	$(document).on("click", ".card-top .icon-edit", function(e) {
 		const data = $(this).closest("a").data();
 		openSimletForm(data[SIMLET_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".simletCardTitle .icon-url", function(e) {
+	$(document).on("click", ".card-top .icon-url", function(e) {
 		const data = $(this).closest("a").data();
 		// Defined in the simlet_commons partial
 		currSimletName = data[SIMLET_DATA_NAME_KEY];
 		openUrlSettingsForm(data[SIMLET_DATA_ID_KEY], data[SIMLET_DATA_NAME_KEY]);
 	});
 
-	$(document).on('click', ".simletCardTitle .icon-export", function(e) {
+	$(document).on("click", ".card-top .icon-export", function(e) {
 		const data = $(this).closest("a").data();
 		// Defined in the simlet_commons partial
 		exportSimlet(data[SIMLET_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".simletCardTitle .icon-archive", function(e) {
+	$(document).on("click", ".card-top .icon-archive", function(e) {
 		if (!$(this).hasClass("li-disabled")) {
 			const data = $(this).closest("a").data();
 			// Defined in the simlet_commons partial
@@ -239,37 +230,36 @@ let partialsResources = { }
 		}
 	});
 
-	$(document).on('click', ".simletCardTitle .icon-dearchive", function(e) {
+	$(document).on("click", ".card-top .icon-dearchive", function(e) {
 		const data = $(this).closest("a").data();
 		// Defined in the simlet_commons partial
 		archiveSimlet(data[SIMLET_DATA_ID_KEY], data[SIMLET_DATA_NAME_KEY], false);
 	});
 
-	$(document).on('click', ".simletCardTitle .icon-delete", function(e) {
+	$(document).on("click", ".card-top .icon-delete", function(e) {
 		const data = $(this).closest("a").data();
 		// Defined in the simlet_commons partial
 		deleteSimlet(data[SIMLET_DATA_ID_KEY], data[SIMLET_DATA_DESCRIPTION_KEY]);
 	});	
 	
 	
-	// Render
+	// --- RENDER ---
 	
 	/**
 	 * When updating any filter parameter, remove all the painted SIMLETs and update the pagination parameters
 	 * (called by updateSearch in filtering_pagination_commons)
 	 */
 	const onSearch = function() {
-		$('#simlets_list').empty();
+		$("#simlets_list").empty();
 
+		// Recalculate the total count of matching results and number of pages
 		Simva.getSimletsCount(filteringPagination.searchParams, function(error, result) {
 			if (!error) {
-				// Update the total results and recalculate the number of pages (but don't perform the search again)
 				filteringPagination.totalResults = result.count;
 				filteringPagination.updateSearchOptions();
 				loadSimletBatch();
 			}
 		});
-
 	}
 
 	/**
@@ -297,26 +287,27 @@ let partialsResources = { }
 	 * @param {Array} batch - Array of objects containing the SIMLETs info
 	 */
 	const paintSimletBatch = function(batch) {
-		batch.forEach((simlet) => {
+		for (const simlet of batch) {
 			// Store the SIMLET by id for fast access to its parameters when opening the edit menu
 			simletsById.set(simlet.simlet_id, simlet);
 
 			// If the SIMLET card is not already painted, add it synchronously to ensure it appears in order
 			const elemId = `simlet_${simlet.simlet_id}`;
-			if ($(`#${elemId}`).length == 0) {
-				const card = $("#simlet_card_template a").clone();
-				$('#simlets_list').append(card);
+			let card = $(`#${elemId}`);
+			if (card.length == 0) {
+				card = $("#simlet_card_template").find(".card").clone();
+				$("#simlets_list").append(card);
 				card.attr("id", elemId);
 
 				card.data(SIMLET_DATA_ID_KEY, simlet.simlet_id);
 				card.data(SIMLET_DATA_NAME_KEY, simlet.simlet_name);
 				card.data(SIMLET_DATA_DESCRIPTION_KEY, simlet.simlet_description);
-
-				// Then, fill its details asynchronously since the order of execution doesn't matter once the card has been added
-				paintSimletStatusAndPermissions(simlet.simlet_id, card);
-				fillSimletCard(simlet, card);
 			}
-		});
+
+			// Then, fill its details asynchronously since the order of execution doesn't matter once the card has been added
+			paintSimletStatusAndPermissions(simlet.simlet_id, card);
+			fillSimletCard(simlet, card);
+		};
 
 		paintNoSimletsMessage();
 	}
@@ -328,14 +319,19 @@ let partialsResources = { }
 	 * @param {object} card - jquery object reference of the card element
 	 */
 	const paintSimletStatusAndPermissions = async function(simletId, card) {
-		const kebab = $("#kebab_template .kebab-dropdown").clone();
-		card.find(".kebab").append(kebab);
+		const kebabButton = card.find(".kebab");
+		const kebabDropdown = $("#kebab_template").find(".kebab-dropdown").clone();
+		kebabButton.append(kebabDropdown);
+
+		const anchorName = `--kebab-button-simlet-${simletId}`;
+		kebabButton.css("anchor-name", anchorName);
+		kebabDropdown.css("position-anchor", anchorName);
 		
-		const editButton = kebab.find(".icon-edit");
-		const urlButton = kebab.find(".icon-url");
-		const archiveButton = kebab.find(".icon-archive");
-		const dearchiveButton = kebab.find(".icon-dearchive");
-		const deleteButton = kebab.find(".icon-delete");
+		const editButton = kebabDropdown.find(".icon-edit");
+		const urlButton = kebabDropdown.find(".icon-url");
+		const archiveButton = kebabDropdown.find(".icon-archive");
+		const dearchiveButton = kebabDropdown.find(".icon-dearchive");
+		const deleteButton = kebabDropdown.find(".icon-delete");
 
 		// By default, hide every button that can modify the SIMLET info 
 		editButton.hide();
@@ -344,51 +340,46 @@ let partialsResources = { }
 		archiveButton.addClass("li-disabled");
 		dearchiveButton.hide();
 		deleteButton.hide();
+
+		const simlet = simletsById.get(simletId);
+		if (simletId == null) return;
 		
-		Simva.getCurrentUser((error, user) => {
-			if (error) return;
+		// Only the users with permissions other than read can use the edit and url buttons
+		if (simlet.current_user_permission !== "READ") {
+			editButton.show();
+			urlButton.show();
+		}
 
-			Simva.getSimletPermissionsForUser(simletId, user.user_id, (error, result) => {
-				if (error) return;
+		// Only the users with full permissions can see the archive and delete buttons
+		if (simlet.current_user_permission === "FULL") {
+			deleteButton.show();
 
-				// Only the users with permissions other than read can use the edit and url buttons
-				if (result.permission !== "READ") {
-					editButton.show();
-					urlButton.show();
-				}
+			// If the SIMLET is active (not archived)
+			if (!ARCHIVED) {
+				archiveButton.show();
 
-				// Only the users with full permissions can see the archive and delete buttons
-				if (result.permission === "FULL") {
-					deleteButton.show();
+				Simva.getSimletSessions(simletId, function(error, result) {
+					if (error) return;
 
-					// If the SIMLET is active (not archived)
-					if (!ARCHIVED) {
-						archiveButton.show();
+					// Check if all sessions are finished
+					let allSessionsFinished = true;
 
-						Simva.getSimletSessions(simletId, function(error, result) {
-							if (error) return;
-
-							// Check if all sessions are finished
-							let allSessionsFinished = true;
-
-							result.forEach((session, id) => {
-								allSessionsFinished = allSessionsFinished && (result.session_status == "terminated");
-							});
-							
-							// If all sessions are finished, enable the archive button
-							if (allSessionsFinished) {
-								archiveButton.removeClass("li-disabled");
-							}
-						});
-						
+					for (const session of result) {
+						allSessionsFinished = allSessionsFinished && (session.session_status == "terminated");
+					};
+					
+					// If all sessions are finished, enable the archive button
+					if (allSessionsFinished) {
+						archiveButton.removeClass("li-disabled");
 					}
-					else {
-						// TEST: Uncomment to allow dearchivation
-						// dearchiveButton.show();
-					}
-				}
-			});
-		});
+				});
+				
+			}
+			else {
+				// TEST: Uncomment to allow dearchivation
+				// dearchiveButton.show();
+			}
+		}
 	}
 	
 	/**
@@ -398,134 +389,83 @@ let partialsResources = { }
 	 */
 	const fillSimletCard = async function(simlet, card) {
 		card.attr("href", `/simlets/${simlet.simlet_id}`);
-		card.find(".simletCardTitle h1").text(simlet.simlet_name);
-		card.find(".cardDescription").text(simlet.simlet_description);
-		card.find(".cardCreationDate").text(getFormattedDate(simlet.createdAt, currentlanguageCode));
-		card.find(".cardUpdateDate").text(getFormattedDate(simlet.updatedAt, currentlanguageCode));
-		card.find(".cardSessions").text(simlet.sessions.length);
-		card.find(".simletTagsRow").append(createTagsList(simlet.tags));
+		card.find(".card-top").find("h1").text(simlet.simlet_name);
+		card.find(".card-description").text(simlet.simlet_description);
+		card.find(".card-creation-date").text(getFormattedDate(simlet.createdAt, currentlanguageCode));
+		card.find(".card-update-date").text(getFormattedDate(simlet.updatedAt, currentlanguageCode));
+		card.find(".card-sessions").text(simlet.sessions.length);
+		card.find(".card-tags").empty();
+		card.find(".card-tags").append(createTagsList(simlet.tags));
 		
 		Simva.getSimletGroupsParticipantsCount(simlet.simlet_id, function(error, result) {
 			if (!error) {
-				card.find(".cardGroups").text(Object.keys(result).length);
+				card.find(".card-groups").text(Object.keys(result).length);
 				let total = 0;
-				Object.entries(result).forEach(([group, count]) => {
-					total += count;
-				});
-				card.find(".cardUsers").text(total);
+				for (const [group, count] of Object.entries(result)) {
+					total += Number(count);
+				}
+				card.find(".card-users").text(total);
 			}
 		});
 	}
 
 	const paintNoSimletsMessage = async function() {
 		if (filteringPagination.totalResults == 0) {
+			$("#no_simlets_msg").show();
+			$("#simlets_list").hide();
+			
 			// There are no SIMLETs in the current section (active/archived)
 			if (simletsById.size == 0) {
 				if (!ARCHIVED) {
-					$('#no_simlets_msg').text("<%- t('simlets.active.no_simlets.message', { ns : 'SIMLETs' }) %>");
+					$("#no_simlets_msg").text("<%- t('simlets.active.no_simlets.message', { ns: 'SIMLETs' }) %>");
 				}
 				else {
-					$('#no_simlets_msg').text("<%- t('simlets.archived.no_simlets.message', { ns : 'SIMLETs' }) %>");
+					$("#no_simlets_msg").text("<%- t('simlets.archived.no_simlets.message', { ns: 'SIMLETs' }) %>");
 				}
 			}
 			// There are SIMLETs, but none of them matched the search parameters
 			else {
-				$('#no_simlets_msg').text("<%- t('filters.search.no_matches.message', { ns : 'commons' }) %>");
+				$("#no_simlets_msg").text("<%- t('filters.search.no_matches.message', { ns: 'commons' }) %>");
 			}
 		}
 		else {
-			$('#no_simlets_msg').text("");
+			$("#no_simlets_msg").hide();
+			$("#simlets_list").show();
 		}
 	}
 
 
 	// Declared on the simlet_commons partial
 	onCreateSimlet = function(newSimletInfo) {
-		if (!simletsById.has(newSimletInfo.simlet_id)) {
-			simletsById.set(newSimletInfo.simlet_id, newSimletInfo);
-
-			filteringPagination.totalResults++;
-			filteringPagination.updateSearchOptions();
-			
-			// Determine sort order callback
-			let sortOrder = (a, b) => a.simlet_id - b.simlet_id;
-			// From lower to higher
-			if (filteringPagination.searchParams.order.toLowerCase() == "asc") {
-				if (filteringPagination.searchParams.orderBy.toLowerCase() == "id") {
-					sortOrder = (a, b) => a.simlet_id - b.simlet_id;
-				}
-				else if (filteringPagination.searchParams.orderBy.toLowerCase() == "name") {
-					sortOrder = (a, b) => a.simlet_name.localeCompare(b.simlet_name);
-				}
-				else if (filteringPagination.searchParams.orderBy.toLowerCase() == "createdAt") {
-					sortOrder = (a, b) => a.createdAt - b.createdAt;
-				}
-				else if (filteringPagination.searchParams.orderBy.toLowerCase() == "updatedAt") {
-					sortOrder = (a, b) => a.updatedAt - b.updatedAt;
-				} 
-			}
-			// From higher to lower
-			else {
-				if (filteringPagination.searchParams.orderBy.toLowerCase() == "id") {
-					sortOrder = (a, b) => b.simlet_id - a.simlet_id;
-				}
-				else if (filteringPagination.searchParams.orderBy.toLowerCase() == "name") {
-					sortOrder = (a, b) => b.simlet_name.localeCompare(a.simlet_name);
-				}
-				else if (filteringPagination.searchParams.orderBy.toLowerCase() == "createdAt") {
-					sortOrder = (a, b) => b.createdAt - a.createdAt;
-				}
-				else if (filteringPagination.searchParams.orderBy.toLowerCase() == "updatedAt") {
-					sortOrder = (a, b) => b.updatedAt - a.updatedAt;
-				} 
-			}
-
-			// Sort simletsById and get an array of only the sorted ids
-			const sorted = Array.from(simletsById.values()).sort(sortOrder);
-			const sortedIds = sorted.map(obj => obj.simlet_id);
-
-			// Determine what position will take the new card 
-			const cardPosition = sortedIds.indexOf(newSimletInfo.simlet_id);
-			const currentMaxVisible = filteringPagination.searchParams.limit;
-
-			// If the card should be visible after being added
-			if (cardPosition < currentMaxVisible) {
-				// If all the cards that should be visible are painted, remove the last one
-				if ($("#simlets_list").children().length == currentMaxVisible) {
-					$("#simlets_list").children().last().remove();
-				}
-				
-				// Add the new card at the end
-				paintSimletBatch([newSimletInfo]);
-
-				// If the new card should take the first place, move it before the first card of the list
-				if (cardPosition == 0) {
-					$("#simlets_list").children().first().before($(`#simlet_${newSimletInfo.simlet_id}`));
-				}
-				// Otherwise, move it after the card that goes before 
-				else if (cardPosition < currentMaxVisible) {
-					const prevId = sortedIds[cardPosition - 1];
-					$(`#simlet_${prevId}`).after($(`#simlet_${newSimletInfo.simlet_id}`));
-				}
-			}
-		}
+		onCreateOrEditSimlet(newSimletInfo);
 	}
 
 	// Declared on the simlet_commons partial
 	onEditSimlet = function(newSimletInfo) {
-		if (simletsById.has(newSimletInfo.simlet_id)) {
-			simletsById.set(newSimletInfo.simlet_id, newSimletInfo);
-			
-			const card = $(`#simlet_${newSimletInfo.simlet_id}`);
-			card.data(SIMLET_DATA_NAME_KEY, newSimletInfo.simlet_name);
-			card.data(SIMLET_DATA_DESCRIPTION_KEY, newSimletInfo.simlet_description);
-
-			card.find(".simletCardTitle h1").text(newSimletInfo.simlet_name);
-			card.find(".cardDescription").text(newSimletInfo.simlet_description);
-			card.find(".cardUpdateDate").text(getFormattedDate(newSimletInfo.updatedAt, currentlanguageCode));
-		}
+		onCreateOrEditSimlet(newSimletInfo);
 	}
 	
+	onCreateOrEditSimlet = function(newSimletInfo) {
+		// Recalculate the total count of matching results and number of pages
+		Simva.getSimletsCount(filteringPagination.searchParams, function(error, result) {
+			if (!error) {
+				filteringPagination.totalResults = result.count;
+				filteringPagination.updateSearchOptions();
+
+				// Refetch all the results of the already fetched pages to check for changes
+				const refetchParams = { ...filteringPagination.searchParams };
+				refetchParams.skip = 0;
+				refetchParams.limit = filteringPagination.searchParams.limit * filteringPagination.currentPage;
+				Simva.getSimlets(refetchParams, function(error, result) {
+					if (!error) {
+						// Declared on the simlet_commons partial
+						afterElementCreationOrEdition(result, newSimletInfo, "simlet_id", "simlet", paintSimletBatch, "simlets_list", refetchParams);
+					}
+				});
+			}
+		});
+	}
+
 	// Declared on the simlet_commons partial
 	onArchiveSimlet = function(newSimletInfo) {
 		onDeleteSimlet(newSimletInfo.simlet_id);
@@ -533,28 +473,19 @@ let partialsResources = { }
 	
 	// Declared on the simlet_commons partial
 	onDeleteSimlet = function(simletId) {
-		simletsById.delete(simletId);
+		if (simletsById.delete(simletId)) {
+			// Declared on the simlet_commons partial
+			afterElementDeletion(filteringPagination, "simlet", simletId, "simlets_list", () => {
+				return new Promise((resolve) => {
+					Simva.getSimlets(filteringPagination.searchParams, function(error, result) {
+						if (!error) resolve(result);
+					});
+				});
+			}, "simlet_id", paintSimletBatch, paintNoSimletsMessage);
 
-		// Update the pagination parameters
-		filteringPagination.totalResults--;
-		filteringPagination.updateSearchOptions();
-
-		// If the SIMLET card was painted, remove it and potentially paint the one that will take the free space or the no SIMLETs message
-		const card = $(`#simlet_${simletId}`);
-		if (card.length > 0) {
-			card.remove();
-
-			const currentMaxVisible = filteringPagination.searchParams.limit;
-
-			// If there could be more cards painted after removing the SIMLET AND there are at least enough total results to fill the maximum, 
-			// load a new batch of SIMLETs (the page will be the same as the current one, but the already painted SIMLETs will be omitted and 
-			// only the new ones will be added to the page)
-			if ($("#simlets_list").find(".cardColumn").length < currentMaxVisible && filteringPagination.totalResults >= currentMaxVisible) {
-				loadSimletBatch();
-			}
-			// Otherwise, the already existing cards will just move to take the removed one position
-
-			paintNoSimletsMessage();
+			// Update the tags list of the filters in case the deleted SIMLET affects the tags
+			// Declared on the filtering_pagination_commons partial
+			updateAssignedTags();
 		}
 	}
 	

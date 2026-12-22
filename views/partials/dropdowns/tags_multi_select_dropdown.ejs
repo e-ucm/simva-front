@@ -3,16 +3,16 @@
 <!-- Elements and class for a multi select dropdown that renders a tag list -->
 
 <!-- Ensure the partial only gets included once -->
-<% let nestedPartialsResources = partialsResources; %>
-<%- include('base_multi_select_dropdown', { partialsResources: nestedPartialsResources }) %>
+<% const nestedPartialsResources = partialsResources; %>
+<%- include("base_multi_select_dropdown", { partialsResources: nestedPartialsResources }) %>
 
 <% if (!nestedPartialsResources["tags_multi_select_dropdown.ejs"]) { %>
     <% nestedPartialsResources["tags_multi_select_dropdown.ejs"] = true; %>
 
 <!-- Template for each element of the tags list -->
 <div id="search_tag_template" style="display: none;">
-    <li class="searchTag">
-        <input type="checkbox" style="pointer-events: none;"></input>
+    <li class="search-tag">
+        <input type="checkbox"></input>
     </li>
 </div>
 
@@ -23,7 +23,7 @@
         constructor($rootElem) {
             super($rootElem);
 
-            this.$noOptionsMessage.text("<%- t('filters.tags.no_tags.message', { ns : 'commons' }) %>");
+            this.$noOptionsMessage.text("<%- t('filters.tags.no_tags.message', { ns: 'commons' }) %>");
         }
 
 		/**
@@ -46,7 +46,7 @@
         createOption(tagId) {
             const tag = tagsById.get(tagId);
 
-            const listOption = $("#search_tag_template .searchTag").clone();
+            const listOption = $("#search_tag_template").find(".search-tag").clone();
             listOption.data(LIST_ELEM_DATA_ID_KEY, tagId);
 
             const checkbox = $(listOption).find("input[type='checkbox']");
@@ -55,8 +55,8 @@
             // Defined on the simlets_commons partial
             const tagChip = createTagChip(tag);
             tagChip.css("pointer-events", "none");
-            tagChip.find(".sessionTagColor").css("pointer-events", "none");
-            tagChip.find(".sessionTagName").css("pointer-events", "none");
+            tagChip.find(".tag-color").css("pointer-events", "none");
+            tagChip.find(".tag-name").css("pointer-events", "none");
             listOption.append(tagChip);
 
             return listOption;
@@ -81,7 +81,7 @@
         }
 
 		updateSelectorPlaceholder()  {
-            this.$selectorPlaceholder.text(`<%- t('filters.tags.selected.title', { ns : 'commons', count: '${this.selectedOptions.size}' }) %>`);
+            this.$selectorPlaceholder.text(`<%- t('filters.tags.selected.title', { ns: 'commons', count: '${this.selectedOptions.size}' }) %>`);
         }
     }
 

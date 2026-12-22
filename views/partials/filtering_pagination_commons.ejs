@@ -3,50 +3,50 @@
 <!-- Elements that are common for all views that include a search bar + filters for filtering and pagination -->
 
 <% 
-const INCLUDE_SESSIONS_STATUS = typeof id !== 'undefined' && (id.toLowerCase()).includes("sessions");
-const INCLUDE_TAGS_FILTERING = typeof id !== 'undefined' && ((id.toLowerCase()).includes("simlets") || INCLUDE_SESSIONS_STATUS);
-let nestedPartialsResources = partialsResources;
+const INCLUDE_SESSIONS_STATUS = typeof id !== "undefined" && (id.toLowerCase()).includes("sessions");
+const INCLUDE_TAGS_FILTERING = typeof id !== "undefined" && ((id.toLowerCase()).includes("simlets") || INCLUDE_SESSIONS_STATUS);
+const nestedPartialsResources = partialsResources;
 %>
 
-<div id="<%= id %>" class="filtering">
-	<input type="text" class="filteringSearchBar" placeholder="<%= searchBarPlaceholderText %>">
+<div class="filtering" id="<%= id %>">
+	<input type="text" class="search-bar filtering-search-bar" placeholder="<%= searchBarPlaceholderText %>">
     
 	<div class="filters">
-		<span><%= t('filters.sort_by.title', { ns : 'commons' }) %></span>
-		<select class="filteringSortBy">
-			<option value="id" data-order="asc" ><%= t('filters.sort_by.id', { ns : 'commons' }) %></option>
-			<option value="name" data-order="asc"><%= t('filters.sort_by.name.asc', { ns : 'commons' }) %></option>
-			<option value="name" data-order="desc"><%= t('filters.sort_by.name.desc', { ns : 'commons' }) %></option>
-			<option value="createdAt" data-order="desc"><%= t('filters.sort_by.created_at.desc', { ns : 'commons' }) %></option>
-			<option value="createdAt" data-order="asc"><%= t('filters.sort_by.created_at.asc', { ns : 'commons' }) %></option>
-			<option value="updatedAt" data-order="desc"><%= t('filters.sort_by.updated_at.desc', { ns : 'commons' }) %></option>
-			<option value="updatedAt" data-order="asc"><%= t('filters.sort_by.updated_at.asc', { ns : 'commons' }) %></option>
+		<span><%= t('filters.sort_by.title', { ns: 'commons' }) %></span>
+		<select class="filtering-sort-by">
+			<option value="id" data-order="asc" ><%= t('filters.sort_by.id', { ns: 'commons' }) %></option>
+			<option value="name" data-order="asc"><%= t('filters.sort_by.name.asc', { ns: 'commons' }) %></option>
+			<option value="name" data-order="desc"><%= t('filters.sort_by.name.desc', { ns: 'commons' }) %></option>
+			<option value="createdAt" data-order="desc"><%= t('filters.sort_by.created_at.desc', { ns: 'commons' }) %></option>
+			<option value="createdAt" data-order="asc"><%= t('filters.sort_by.created_at.asc', { ns: 'commons' }) %></option>
+			<option value="updatedAt" data-order="desc"><%= t('filters.sort_by.updated_at.desc', { ns: 'commons' }) %></option>
+			<option value="updatedAt" data-order="asc"><%= t('filters.sort_by.updated_at.asc', { ns: 'commons' }) %></option>
 		</select>
 	</div>
 
 <!-- Session status filtering -->
 <% if (INCLUDE_SESSIONS_STATUS) { %>
     <div class="filters">
-		<span><%= t('sessions.status.title', { ns : 'sessions' }) %></span>
-		<select class="filteringStatus">
-			<option value=""><%= t('filters.status.all', { ns : 'sessions' }) %></option>
-			<option value="active"><%= t('sessions.status.active.title', { ns : 'sessions' }) %></option>
-			<option value="inactive"><%= t('sessions.status.paused.title', { ns : 'sessions' }) %></option>
-			<option value="terminated"><%= t('sessions.status.finished.title', { ns : 'sessions' }) %></option>
+		<span><%= t('sessions.status.title', { ns: 'sessions' }) %></span>
+		<select class="filtering-status">
+			<option value=""><%= t('filters.status.all', { ns: 'sessions' }) %></option>
+			<option value="active"><%= t('sessions.status.active.title', { ns: 'sessions' }) %></option>
+			<option value="inactive"><%= t('sessions.status.paused.title', { ns: 'sessions' }) %></option>
+			<option value="terminated"><%= t('sessions.status.finished.title', { ns: 'sessions' }) %></option>
 		</select>
 	</div>
 <% } %>
 
 <!-- Tags filtering -->
 <% if (INCLUDE_TAGS_FILTERING) { %>
-    <%- include('dropdowns/tags_multi_select_dropdown', { partialsResources: nestedPartialsResources }) %>
+    <%- include("dropdowns/tags_multi_select_dropdown", { partialsResources: nestedPartialsResources }) %>
 <% } %>
 
 </div>
 
 <!-- Ensure the filteringPagination script only gets included once, that the FILTERS_PAGINATION_DATA_KEY variable only get 
 declared once, and that the document event delegate that blurs the select elements focus only gets registered once -->
-<% if (nestedPartialsResources !== 'undefined' && !nestedPartialsResources["filteringPagination.js"]) { %>
+<% if (nestedPartialsResources !== "undefined" && !nestedPartialsResources["filteringPagination.js"]) { %>
 
 <script type="text/javascript" src="/src/filteringPagination.js"></script>
 <% nestedPartialsResources["filteringPagination.js"] = true; %>
@@ -55,13 +55,11 @@ declared once, and that the document event delegate that blurs the select elemen
 
     const FILTERS_PAGINATION_DATA_KEY = "filteringPagination";
 
-    $(document).on("click", function(e) {
-        // Force select elements of the filtering options to lose focus when clicking anywhere 
-        // else, since they don't automatically lose focus after clicking anywhere else and they 
-        // don't detect hovering until clicking outside again
-        if (!$(e.target).is("select")) {
-            $(".filtering select").blur();
-        }
+    // Force select elements of the filtering options to lose focus when clicking anywhere 
+    // else, since they don't automatically lose focus after clicking anywhere else and they 
+    // don't detect hovering until clicking outside again
+    $(document).on("click", ":not(select)", function(e) {
+        $(".filtering").find("select").blur();
     });
     
 </script>
@@ -80,14 +78,14 @@ declared once, and that the document event delegate that blurs the select elemen
 <% if (INCLUDE_TAGS_FILTERING) { %>
 
 <script type="text/javascript">
-    const filteringPaginationTagsMultiSelect = $("#<%- id %>").find(".multiSelect");
+    const filteringPaginationTagsMultiSelect = $("#<%- id %>").find(".multi-select");
 
     // Add the class and title for the filtering and pagination dropdown
     filteringPaginationTagsMultiSelect.addClass("filters filtersTags");
-    filteringPaginationTagsMultiSelect.prepend($("<span>", { text: "<%- t('filters.tags.title', { ns : 'commons' }) %>" }));
+    filteringPaginationTagsMultiSelect.prepend($("<span>", { text: "<%- t('filters.tags.title', { ns: 'commons' }) %>" }));
 
     // Change the search bar placeholder text
-    filteringPaginationTagsMultiSelect.find(".searchBar").attr("placeholder", "<%- t('filters.tags.search_bar.placeholder', { ns : 'commons' }) %>");
+    filteringPaginationTagsMultiSelect.find(".search-bar").attr("placeholder", "<%- t('filters.tags.search_bar.placeholder', { ns: 'commons' }) %>");
 
     // Define a specific TagsMultiSelectDropdown child class that updates 
     // the original behavior to make selecting tags also update the filters
@@ -108,58 +106,42 @@ declared once, and that the document event delegate that blurs the select elemen
     filteringPaginationTagsMultiSelectInstance = new FiltersTagsMultiSelectDropdown(filteringPaginationTagsMultiSelect);
     filteringPaginationTagsMultiSelectInstance.updateSelectorPlaceholder();
 
-
-
+    
 	// Get and store the tags that are assigned to any SIMLET/session
     const updateAssignedTags = function() {
         Simva.getTagsForSimlets(function(error, result) {
             onTagsUpdate(error, result);
-
             if (error) return;
+
             assignedTagsIds.clear();
-            result.forEach(tag => {
+            for (const tag of result) {
                 assignedTagsIds.add(tag.tag_id);
                 filteringPaginationTagsMultiSelectInstance.updateTotalOptions(Array.from(result.map(tag => tag.tag_id)));
-            });
+            }
+
+            let updateSearch = false;
+            
+            // Delete any selected tags that no longer are assigned
+            for (const option of filteringPaginationTagsMultiSelectInstance.selectedOptions) {
+                if (!assignedTagsIds.has(option)) {
+                    filteringPaginationTagsMultiSelectInstance.selectedOptions.delete(option);
+                    updateSearch = true;
+                }
+            }
+
+            // If any tag gets unselected, update the multiselect and perform the search again
+            if (updateSearch) {
+                filteringPaginationTagsMultiSelectInstance.updateSelectorPlaceholder();
+                filteringPaginationTagsMultiSelectInstance.showMatchingResults();
+                
+                const filters = $("#<%= id %>").data()[FILTERS_PAGINATION_DATA_KEY];
+                filters.searchParams.searchTags = Array.from(filteringPaginationTagsMultiSelectInstance.selectedOptions);
+                filters.updateSearchCallback();
+            }
         });
     }
     
-	// When changing the window size, place the dropdown to the 
-    // left or to the right bellow the select depending on its position
-    $(window).on("resize", () => {
-        $(".filtering .multiSelect .multiSelectDropdown").each(function() {
-			const dropdown = $(this);
-            
-            const visible =  dropdown.is(":visible");
-            if (!visible) {
-                dropdown.show();
-            }
-
-            if (dropdown[0].getBoundingClientRect().left > window.innerWidth / 2) {
-                dropdown.css({
-                    right: 0,
-                    left: "auto"
-                });
-            }
-            else {
-                dropdown.css({
-                    left: 0,
-                    right: "auto"
-                });
-            }
-
-            if (!visible) {
-                dropdown.hide();
-            }
-        });
-    });
-    
-	// Trigger the resize window event to adjust the dropdown for the first time
-	$(document).ready(() => {
-		window.dispatchEvent(new Event("resize"));
-
-        updateAssignedTags();
-	});
+    updateAssignedTags();
     
 </script>
     

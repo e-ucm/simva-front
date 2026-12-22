@@ -6,24 +6,46 @@
  */
 
 var Utils = {
-	// JQUERY AJAX WRAPPERS
+	/**
+	 * Show a toast with a message
+	 * @param {string} header - text of the toast header
+	 * @param {string} message - text of the toast message
+	 * @param {string} type - type of the icon/color the toast will have
+	 * @param {string} position - side of the viewport where the toast will appear
+	 * @param {boolean | number} stack - false if the messages can't stack on top of each other. 
+	 * 									 Otherwise, max amount of messages that can be stacked at a time
+	 */
+	showToast: function(header, message, type, position = "top-right", stack = 5) {
+		if (typeof $ !== "undefined" && $.toast) {
+			$.toast({
+				heading: header,
+				text: message,
+				icon: type,
+				position: position,
+				stack: stack
+			});
+		}
+	},
+	
+	
+	// --- JQUERY AJAX WRAPPERS ---
 	
 	/**
 	 * Send a GET request to the specified url
 	 * @param {RequestUrl} url
 	 * @param {RequestCallback} callback
 	 */
-	get: function(url, callback){
+	get: function(url, callback) {
 		$.ajax({
-			type: 'GET',
+			type: "GET",
 			url: url,
-			contentType: 'application/json',
-			dataType: 'json',
+			contentType: "application/json",
+			dataType: "json",
 			cache: false,
-			success: function(data){
+			success: function(data) {
 				callback(null, data);
 			},
-			error: function(error){
+			error: function(error) {
 				callback(error);
 			},
 		});
@@ -35,18 +57,18 @@ var Utils = {
 	 * @param {JsonRequestBody} body
 	 * @param {RequestCallback} callback
 	 */
-	post: function(url, body, callback){
+	post: function(url, body, callback) {
 		$.ajax({
-			type: 'POST',
+			type: "POST",
 			url: url,
 			data: JSON.stringify(body),
-			contentType: 'application/json',
-			dataType: 'json',
+			contentType: "application/json",
+			dataType: "json",
 			cache: false,
-			success: function(data){
+			success: function(data) {
 				callback(null, data);
 			},
-			error: function(error){
+			error: function(error) {
 				callback(error);
 			},
 		});
@@ -58,18 +80,18 @@ var Utils = {
 	 * @param {FormDataRequestBody} body
 	 * @param {RequestCallback} callback
 	 */
-	postForm: function(url, formData, callback){
+	postForm: function(url, formData, callback) {
 	    $.ajax({
-	       type: 'POST',
+	       type: "POST",
 	       url: url,
 	       data: formData,
 	       processData: false,
 	       contentType: false,
 	       cache: false,
-	       success: function(data){
+	       success: function(data) {
 		       callback(null, data);
 	       },
-	       error: function(error){
+	       error: function(error) {
 		       callback(error);
 	       },
 	    });
@@ -81,18 +103,18 @@ var Utils = {
 	 * @param {JsonRequestBody} body
 	 * @param {RequestCallback} callback
 	 */
-	patch: function(url, body, callback){
+	patch: function(url, body, callback) {
 		$.ajax({
-			type: 'PATCH',
+			type: "PATCH",
 			url: url,
 			data: JSON.stringify(body),
-			contentType: 'application/json',
-			dataType: 'json',
+			contentType: "application/json",
+			dataType: "json",
 			cache: false,
-			success: function(data){
+			success: function(data) {
 				callback(null, data);
 			},
-			error: function(error){
+			error: function(error) {
 				callback(error);
 			},
 		});
@@ -104,18 +126,18 @@ var Utils = {
 	 * @param {FormDataRequestBody} body
 	 * @param {RequestCallback} callback
 	 */
-	patchForm: function(url, formData, callback){
+	patchForm: function(url, formData, callback) {
 	    $.ajax({
-	       type: 'PATCH',
+	       type: "PATCH",
 	       url: url,
 	       data: formData,
 	       processData: false,
 	       contentType: false,
 	       cache: false,
-	       success: function(data){
+	       success: function(data) {
 		       callback(null, data);
 	       },
-	       error: function(error){
+	       error: function(error) {
 		       callback(error);
 	       },
 	    });
@@ -127,18 +149,18 @@ var Utils = {
 	 * @param {JsonRequestBody} body
 	 * @param {RequestCallback} callback
 	 */
-	put: function(url, body, callback){
+	put: function(url, body, callback) {
 		$.ajax({
-			type: 'PUT',
+			type: "PUT",
 			url: url,
 			data: JSON.stringify(body),
-			contentType: 'application/json',
-			dataType: 'json',
+			contentType: "application/json",
+			dataType: "json",
 			cache: false,
-			success: function(data){
+			success: function(data) {
 				callback(null, data);
 			},
-			error: function(error){
+			error: function(error) {
 				callback(error);
 			},
 		});
@@ -150,24 +172,24 @@ var Utils = {
 	 * @param {RequestUrl} url
 	 * @param {RequestCallback} callback
 	 */
-	delete: function(url, callback){
+	delete: function(url, callback) {
 		$.ajax({
-			type: 'DELETE',
+			type: "DELETE",
 			url: url,
-			contentType: 'application/json',
-			dataType: 'json',
+			contentType: "application/json",
+			dataType: "json",
 			cache: false,
-			success: function(data){
+			success: function(data) {
 				callback(null, data);
 			},
-			error: function(error){
+			error: function(error) {
 				callback(error);
 			},
 		});
 	},
+		
 	
-	
-	// FLOATING MENUS
+	// --- FLOATING MODAL ---
 
 	/**
 	 * Convert a html form into an object containing its data. For a form field to
@@ -175,14 +197,14 @@ var Utils = {
 	 * @param {object} $form - jquery object of the form
 	 * @returns {object} - object containing the form data, where each key is the "name" property of each form field
 	 */
-	getFormData: function($form){
+	getFormData: function($form) {
 		// Get an array of objects where each object contains the data of each form field
 	    const unindexed_array = $form.serializeArray();
 		
 		// Convert the array into an object, using the "name" property of the form field as the key
 	    let indexed_array = {};
-	    $.map(unindexed_array, function(n, i){
-	        indexed_array[n['name']] = n['value'];
+	    $.map(unindexed_array, function(n, i) {
+	        indexed_array[n["name"]] = n["value"];
 	    });
 		
 	    return indexed_array;
@@ -311,7 +333,7 @@ var Utils = {
 	 * @param {string} parentContainer - id / html element reference of the element containing both the tab buttons and each tab's contents to show
 	 * @param {string} tabContents - id / html element reference of the element to show
 	 */
-	changeTab : function(tabButton, parentContainer, tabContents){
+	changeTab : function(tabButton, parentContainer, tabContents) {
 		// Support both string id and direct element reference
 		let $parent = typeof parentContainer === "string" ? $(`#${parentContainer}`) : $(parentContainer);
 		let $tabButton = typeof tabButton === "string" ? $(`#${tabButton}`) : $(tabButton);
@@ -341,7 +363,7 @@ var Utils = {
 	},
 
 
-	// DOWNLOAD DATA
+	// --- DOWNLOAD DATA ---
 
 	/**
 	 * Check if the url is a download url
@@ -349,11 +371,11 @@ var Utils = {
 	 * @returns {boolean} - true if the URL is an absolute or protocol-relative URL 
 	 * (like https://example.com or //cdn.example.com) or a root-relative path (like /home)
 	 */
-	isDownloadUrl: function(url){
-		if(typeof url !== 'string') {
+	isDownloadUrl: function(url) {
+		if (typeof url !== "string") {
 			return false;
 		}
-		return /^(https?:)?\/\//.test(url) || url.startsWith('/');
+		return /^(https?:)?\/\//.test(url) || url.startsWith("/");
 	},
 
 	/**
@@ -362,11 +384,11 @@ var Utils = {
 	 * @param {string} text - Text content to download
 	 */
 	download: function(filename, text) {
-		let element = document.createElement('a');
-		element.setAttribute('href', `data:text/plain;charset=utf-8, ${encodeURIComponent(text)}`);
-		element.setAttribute('download', filename);
+		let element = document.createElement("a");
+		element.setAttribute("href", `data:text/plain;charset=utf-8, ${encodeURIComponent(text)}`);
+		element.setAttribute("download", filename);
 
-		element.style.display = 'none';
+		element.style.display = "none";
 		document.body.appendChild(element);
 
 		element.click();
@@ -380,40 +402,32 @@ var Utils = {
 	 * @param {string} filename - Name of the file to download
 	 * @param {string} errorHeading - Heading to display in case of error
 	 */
-	downloadContent: function(source, filename, errorHeading){
-		if(!this.isDownloadUrl(source)) {
+	downloadContent: function(source, filename, errorHeading) {
+		if (!this.isDownloadUrl(source)) {
 			this.download(filename, source);
 			return;
 		}
 
 		fetch(source)
 			.then((response) => {
-				if(!response.ok) {
+				if (!response.ok) {
 					throw new Error(`HTTP ${response.status}`);
 				}
 				return response.blob();
 			})
 			.then((blob) => {
 				const objectUrl = window.URL.createObjectURL(blob);
-				const link = document.createElement('a');
+				const link = document.createElement("a");
 				link.href = objectUrl;
 				link.download = filename;
-				link.style.display = 'none';
+				link.style.display = "none";
 				document.body.appendChild(link);
 				link.click();
 				document.body.removeChild(link);
 				window.URL.revokeObjectURL(objectUrl);
 			})
 			.catch((error) => {
-				if(errorHeading && typeof $ !== 'undefined' && $.toast) {
-					$.toast({
-						heading: errorHeading,
-						text: error.message,
-						position: 'top-right',
-						icon: 'error',
-						stack: false
-					});
-				}
+				showToast(errorHeading, error.message, "error");
 			});
 	},
 
@@ -422,28 +436,28 @@ var Utils = {
 	 * @param {string} content - Content to display
 	 * @param {string} floatingId - ID of the floating element
 	 */
-	displayResultInFloatingFrame: function(content, floatingId){
+	displayResultInFloatingFrame: function(content, floatingId) {
 		const stringifyres = String(content)
-			.replace(/</g, '&lt;')
-			.replace(/>/g, '&gt;');
+			.replace(/</g, "&lt;")
+			.replace(/>/g, "&gt;");
 
 		const renderedContent = `<pre style="padding: 20px; background-color: #f0f0f0; color: #333; font-family: monospace; white-space: pre-wrap; word-wrap: break-word;">${stringifyres}</pre>`;
-		Utils.toggleHTMLInFloating(renderedContent);
+		Utils.toggleHTMLInFloatingModal(renderedContent);
 	},
 
 	/**
 	 * Open content result in a floating frame
 	 * @param {string} source - Source of the content to open
 	 */
-	openResultContent: function(source){
-		if(!this.isDownloadUrl(source)) {
+	openResultContent: function(source) {
+		if (!this.isDownloadUrl(source)) {
 			this.displayResultInFloatingFrame(source);
 			return;
 		}
 
 		fetch(source)
 			.then((response) => {
-				if(!response.ok) {
+				if (!response.ok) {
 					throw new Error(`HTTP ${response.status}`);
 				}
 				return response.text();
@@ -452,18 +466,12 @@ var Utils = {
 				this.displayResultInFloatingFrame(content);
 			})
 			.catch((error) => {
-				if(errorHeading && typeof $ !== 'undefined' && $.toast) {
-					$.toast({
-						heading: error.message,
-						text: error.message,
-						position: 'top-right',
-						icon: 'error',
-						stack: false
-					});
-				}
+				showToast(errorHeading, error.message, "error");
 			});
 	},
 
+
+	// --- MISC FUNCTIONALITIES ---
 
 	/**
 	 * Decode a JWT token
@@ -471,11 +479,11 @@ var Utils = {
 	 * @returns {object} - Decoded JWT payload
 	 */
 	decodeJWT: function(token) {
-	    let base64Url = token.split('.')[1];
-	    let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-	    let jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
-	        return `%${('00' + c.charCodeAt(0).toString(16)).slice(-2)}`;
-	    }).join(''));
+	    let base64Url = token.split(".")[1];
+	    let base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+	    let jsonPayload = decodeURIComponent(window.atob(base64).split("").map(function(c) {
+	        return `%${("00" + c.charCodeAt(0).toString(16)).slice(-2)}`;
+	    }).join(""));
 
 	    return JSON.parse(jsonPayload);
 	},
@@ -486,7 +494,7 @@ var Utils = {
 	 * @returns {string} - trimmed text
 	 */
 	trimString: function(string) {
-		return string.replace(/^\s+|\s+$/g, '');
+		return string.replace(/^\s+|\s+$/g, "");
 	},
 
 	/**
@@ -503,11 +511,11 @@ var Utils = {
 			|| (error && error.statusText)
 			|| error;
 
-		if (message && typeof message === 'object') {
+		if (message && typeof message === "object") {
 			message = message.message || JSON.stringify(message);
-			if (message === '{}' || message === '[]') message = null;
+			if (message === "{}" || message === "[]") message = null;
 		}
 
-		return message ? String(message) : 'Unknown error';
+		return message ? String(message) : "Unknown error";
 	}
 }
