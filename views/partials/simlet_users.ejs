@@ -2,314 +2,297 @@
 
 <% 
 	const FILTERING_PAGINATION_ID = "groups_filtering"
-	const SEARCH_BAR_PLACEHOLDER = t('groups.search_bar.placeholder', { ns : 'groups' }); 
-	let nestedPartialsResources = partialsResources;
+	const SEARCH_BAR_PLACEHOLDER = t('groups.search_bar.placeholder', { ns: 'groups' }); 
+	const nestedPartialsResources = partialsResources;
 %>
 
 <!-- Section where all users will be painted -->
-<div class="users">
-	<!-- Supervisors table -->
-    <div class="card supervisors">
-        <div class="groupTop">
-			<div class="tooltipLine">
-	            <h2><%= t('supervisors.title', { ns : 'groups' }) %></h2>
-				<div class="tooltip">
-					&#x1F6C8;
-					<span class="tooltiptext">
-						<%= t('about.users.supervisor.description', { ns : 'about' }) %>
-					</span>
-				</div>
-			</div>
-            <div class="expandButton" onclick="toggleSupervisors()"></div>
-        </div>
-        <table class="owners" id="supervisors">
-            <thead>
-                <th><%= t('users.username.tile', { ns : 'groups' }) %></th>
-                <th><%= t('users.permissions.title', { ns : 'groups' }) %></th>
-                <th></th>
-            </thead>
-            <tbody>
-                
-            </tbody>
-        </table>
-    </div>
-
-	<!-- Template for each row of the supervisors table -->
-	<div id="supervisor_template" style="display: none;">
-		<!-- tr needs to be contained inside a table, otherwise the 
-		browser will delete it and won't be able to be cloned -->
-		<table>
-			<tr>
-				<td class="username">-</td>
-				<td>
-					<select class="permissions">
-						<option value="FULL" disabled hidden><%= t('users.permissions.full', { ns : 'groups' }) %></option>
-						<option value="READ"><%= t('users.permissions.read', { ns : 'groups' }) %></option>
-						<option value="WRITE"><%= t('users.permissions.write', { ns : 'groups' }) %></option>
-					</select>
-				</td>
-				<td><input class="red" type="button" value="<%= t('users.delete.title', { ns : 'groups' }) %>"></td>
-			</tr>
-		</table>
-	</div>
-
+<%- include("simlet_owners", { partialsResources: nestedPartialsResources }) %>
     
-	<div class="card groups">
-		<div class="top groupTop">
-			<div class="tooltipLine">
-				<h2><%= t('groups.title', { ns : 'groups' }) %></h2>
-				<div class="tooltip">
-					&#x1F6C8;
-					<span class="tooltiptext">
-						<%= t('about.group.description', { ns : 'about' }) %>
-					</span>
+<div class="card">
+	<div class="top group-top">
+		<div class="tooltip-line">
+			<h2><%= t('groups.title', { ns: 'groups' }) %></h2>
+			<div class="tooltip">
+				<div class="tooltip-text">
+					<%= t('about.group.description', { ns: 'about' }) %>
 				</div>
 			</div>
 		</div>
+	</div>
+	
+	
+	<%- include("filtering_pagination_commons", { id: FILTERING_PAGINATION_ID, partialsResources: nestedPartialsResources, searchBarPlaceholderText: SEARCH_BAR_PLACEHOLDER }) %>
+
+
+	<!-- Container for all the groups cards -->
+	<p id="no_groups_msg"></p>
+	<div id="groups">
 		
-		
-		<%- include('filtering_pagination_commons', { id: FILTERING_PAGINATION_ID, partialsResources: nestedPartialsResources, searchBarPlaceholderText: SEARCH_BAR_PLACEHOLDER }) %>
-
-
-		<!-- Container for all the groups cards -->
-		<span id="no_groups_msg"></span>
-		<div id="groups">
-            
-		</div>
-
-		<div id="groups_loader" class="loader" style="margin-bottom: 20px;">
-			<div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
-		</div>
 	</div>
 
-	<!-- Template for each element of the groups list -->
-	<div id="group_template" style="display: none;">
-        <div class="test">
-            <div class="groupTop">
-                <h2 class="groupTitle">		</h2>
-                <div class="expandButton"></div>
-                <div class="kebab">
-                    <ul class="kebab-dropdown">
-                        <li class="text-with-icon icon-edit"><%= t('groups.kebab.edit.title', { ns : 'groups' }) %></li>
-                        <li class="text-with-icon icon-add"><%= t('groups.kebab.add_participants.title', { ns : 'groups' }) %></li>
-                        <li class="text-with-icon icon-gear"><%= t('groups.kebab.allocator.title', { ns : 'groups' }) %></li>
-						<li class="text-with-icon icon-download"><%= t('groups.kebab.print.title', { ns : 'groups' }) %></li>
-						<li class="text-with-icon icon-export"><%= t('groups.kebab.export.title', { ns : 'groups' }) %></li>
-                        <li class="text-with-icon icon-delete"><%= t('groups.kebab.delete.title', { ns : 'groups' }) %></li>
-                    </ul>
-                </div>
-            </div>
-			<div class="deprecated_generation">
-				<p><%= t('deprecated.message', { ns : 'groups' }) %></p>
-            </div>
-            <div class="allocatorContent">
-            </div>
-			<strong><%= t('participants.title', { ns : 'groups' }) %>: </strong><span  class="groupParticipantsCount">-</span>
-			<div class="tooltipLine participantsTitle" style="margin-top: 15px; margin-bottom: 15px;">
-				<h3><%= t('participants.title', { ns : 'groups' }) %></h3>
-				<div class="tooltip">
-					&#x1F6C8;
-					<span class="tooltiptext">
-						<%= t('about.users.participant.description', { ns : 'about' }) %>
-					</span>
-				</div>
+	<div id="groups_loader">
+		<div class="loader">
+			<div class="lds-roller">
+				<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
 			</div>
-
-            <div class="participants_container">
-				<span class="no_participants_msg"></span>
-                <table class="participants">
-                    <thead>
-                        <th><%= t('users.username.tile', { ns : 'groups' }) %></th>
-                        <th><%= t('participants.table.token.title', { ns : 'groups' }) %></th>
-                        <th><%= t('participants.table.email.title', { ns : 'groups' }) %></th>
-                        <th><%= t('participants.table.role.title', { ns : 'groups' }) %></th>
-                        <th></th>
-                    </thead>
-                    <tbody>
-                
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-	<!-- Template for each row of the participants table -->
-	<div id="participant_template" style="display: none;">
-		<!-- tr needs to be contained inside a table, otherwise the 
-		browser will delete it and won't be able to be cloned -->
-		<table>
-			<tr>
-				<td class="username">	</td>
-				<td class="token">	</td>
-				<td><a class="email">	</a></td>
-				<td class="role">	</td>
-				<td><input class="red" type="button" value="<%= t('users.delete.title', { ns : 'groups' }) %>"></td>
-			</tr>
-		</table>
+		</div>
 	</div>
-
 </div>
 
-<!-- Add/edit groups + Add supervisor/coordinator menu -->
-<div id ="users_form_menu" class="new_element floating">
-	<div class="floater">
-		<div class="form" id="group_form">
-			<h1 id="users_form_title">  </h1>
-			<div class="tabs" id="add_group_tabs">
-				<span id="group_name_desc_tab_button" class="tab selected" onclick="Utils.changeTab(this, 'group_form','group_name_desc_tab')"><%= t('groups.new.tab', { ns : 'groups' }) %></span>
-				<span class="tab" onclick="Utils.changeTab(this, 'group_form','import_group_tab')"><%= t('groups.import.tab', { ns : 'groups' }) %></span>
-				<span class="tab" onclick="Utils.changeTab(this, 'group_form','supervisors_tab')"><%= t('supervisors.add.title', { ns : 'groups' }) %></span>
+<!-- Template for each element of the groups list -->
+<div id="group_template" style="display: none;">
+	<div class="card group">
+		<div class="card-top group-top">
+			<h2 class="group-title">		</h2>
+			<div class="card-top-options">
+				<span class="expand-button"></span>
+				<div class="kebab">
+					<ul class="kebab-dropdown" style="display: none;">
+						<li class="text-with-icon icon-edit"><%= t('groups.kebab.edit.title', { ns: 'groups' }) %></li>
+						<li class="text-with-icon icon-add"><%= t('groups.kebab.add_participants.title', { ns: 'groups' }) %></li>
+						<li class="text-with-icon icon-gear"><%= t('groups.kebab.allocator.title', { ns: 'groups' }) %></li>
+						<li class="text-with-icon icon-download"><%= t('groups.kebab.print.title', { ns: 'groups' }) %></li>
+						<li class="text-with-icon icon-export"><%= t('groups.kebab.export.title', { ns: 'groups' }) %></li>
+						<li class="text-with-icon icon-delete"><%= t('groups.kebab.delete.title', { ns: 'groups' }) %></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="card-summary group-summary">
+			<div class="deprecated-generation">
+				<p><%= t('deprecated.message', { ns: 'groups' }) %></p>
 			</div>
 
-			<!-- Create/edit group -->
-			<div id="group_name_desc_tab" class="subform selected">
-				<form id="group_form">
-					<input hidden type="text" name="editingGroupId" id="edit_group_id">
-					<input hidden type="text" name="prevGroupName" id="prev_group_name">
-					<h3><%= t('forms.name.title', { ns : 'commons' }) %></h3>
-					<input type="text" class="name_field" name="groupName" id="group_name" placeholder="<%= t('groups.name.placeholder', { ns : 'groups' }) %>" required>
-					<h3 class="group_allocate_title"><%= t('groups.allocate_to.title', { ns : 'groups' }) %></h3>
-					<select class="group_allocate_dropdown"></select>
-					<!-- TEST -->
-					<!-- <h3><%= t('deprecated.title', { ns : 'groups' }) %></h3> -->
-					<!-- <input type="checkbox" name="group_use_deprecated_generation" id="group_use_deprecated_generation" title="<%= t('deprecated.tooltip', { ns : 'groups' }) %>"><label for="group_use_deprecated_generation" ><%= t('deprecated.title', { ns : 'groups' }) %></label> -->
-					<!-- <br><br> -->
-					<input type="submit" id="group_submit" value="<%= t('groups.new.submit', { ns : 'groups' }) %>">
-				</form>
-			</div>
-
-			<!-- Import group -->
-			<div id="import_group_tab" class="subform" style="display: none;">
-				<form id="import_group_form_modal">
-					<h3><%= t('forms.name.title', { ns : 'commons' }) %></h3>
-					<input type="text" class="name_field" name="groupName" id="import_group_name_modal" placeholder="<%= t('groups.name.placeholder', { ns : 'groups' }) %>" required>
-					<h3 class="group_allocate_title"><%= t('groups.allocate_to.title', { ns : 'groups' }) %></h3>
-					<select class="group_allocate_dropdown"></select>
-					<h3><%= t('groups.import.input', { ns : 'groups' }) %></h3>
-					<input type="file" name="jsonFile" accept=".json" required>
-					<input type="submit" value="<%= t('groups.import.submit', { ns : 'groups' }) %>">
-				</form>
-			</div>
-
-			<!-- Add supervisor -->
-			<div id="supervisors_tab" class="subform">
-				<form id="existing_supervisor_form">
-					<h3><%= t('users.username.tile', { ns : 'groups' }) %></h3>
-					<input type="text" class="name_field" id="supervisor_name" name="name" placeholder="<%= t('supervisors.name.placeholder', { ns : 'groups' }) %>" required>
-					<div class="tooltipLine">
-						<h3><%= t('users.permissions.title', { ns : 'groups' }) %></h3>
-						<div class="tooltip">
-							&#x1F6C8;
-							<span class="tooltiptext">
-								<%= t('about.users.supervisor.description', { ns : 'about' }) %>
-							</span>
-						</div>
-					</div>
-					<select name="permission" required>
-						<option selected disabled hidden value=""><%= t('users.permission.placeholder', { ns : 'groups' }) %></option>
-						<option value="READ"><%= t('users.permissions.read', { ns : 'groups' }) %></option>
-						<option value="WRITE"><%= t('users.permissions.write', { ns : 'groups' }) %></option>
-					</select>
-					<input type="submit" value="<%= t('supervisors.add.title', { ns : 'groups' }) %>">
-				</form>
+			<div class="allocator-content">
 			</div>
 			
-			<span class="loader" style="display: none"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></span>
-			<span class="error" id="users_error"></span>
+			<span><b><%= t('participants.title', { ns: 'groups' }) %>: </b><span  class="group-participants">-</span></span>
+		</div>
+
+		<div class="tooltip-line participants-title">
+			<h3><%= t('participants.title', { ns: 'groups' }) %></h3>
+			<div class="tooltip">
+				<div class="tooltip-text">
+					<%= t('about.users.participant.description', { ns: 'about' }) %>
+				</div>
+			</div>
+		</div>
+		<div class="participants">
+			<p class="no-participants-msg" style="display: none;"><%- t('participants.no_participants.message', { ns: 'groups' }) %></p>
+
+			<div class="scrollable">
+				<table class="participants-table">
+					<thead>
+						<th><%= t('users.username.tile', { ns: 'groups' }) %></th>
+						<th><%= t('participants.table.token.title', { ns: 'groups' }) %></th>
+						<th><%= t('participants.table.email.title', { ns: 'groups' }) %></th>
+						<th><%= t('participants.table.role.title', { ns: 'groups' }) %></th>
+						<th></th>
+					</thead>
+					<tbody>
+				
+					</tbody>
+				</table>
+			</div>
+
+		<div class="loader participants-loader">
+				<div class="loader">
+					<div class="lds-roller">
+						<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
+</div>
+
+<!-- Template for each row of the participants table -->
+<div id="participant_template" style="display: none;">
+	<!-- tr needs to be contained inside a table, otherwise the 
+	browser will delete it and won't be able to be cloned -->
+	<table>
+		<tr>
+			<td class="username">	</td>
+			<td class="token">	</td>
+			<td><a class="email">	</a></td>
+			<td class="role">	</td>
+			<td><button class="delete"><%= t('users.delete.title', { ns: 'groups' }) %></button></td>
+		</tr>
+	</table>
+</div>
+
+
+<!-- Add/edit groups + Add supervisor/coordinator menu -->
+<div id="users_modal" class="form" >
+	<h1 id="users_form_title">  </h1>
+	<div class="tabs" id="add_group_tabs">
+		<button class="tab selected" id="group_name_desc_tab_button" onclick="Utils.changeTab(this, 'users_modal','group_name_desc_tab')"><%= t('groups.new.tab', { ns: 'groups' }) %></button>
+		<button class="tab" onclick="Utils.changeTab(this, 'users_modal','import_group_tab')"><%= t('groups.import.tab', { ns: 'groups' }) %></button>
+		<button class="tab" onclick="Utils.changeTab(this, 'users_modal','supervisors_tab')"><%= t('supervisors.add.title', { ns: 'groups' }) %></button>
+		<button class="tab" onclick="openCoordinatorsTab(this)"><%= t('coordinators.add.title', { ns: 'groups' }) %></button>
+	</div>
+
+	<!-- Create/edit group -->
+	<form class="subform selected" id="group_name_desc_tab">
+		<input type="text" id="edit_group_id" name="editingGroupId" hidden>
+		<input type="text" id="prev_group_name" name="prevGroupName" hidden>
+		
+		<h3><%= t('forms.name.title', { ns: 'commons' }) %></h3>
+		<input type="text" class="name-field" id="group_name" name="groupName" placeholder="<%= t('groups.name.placeholder', { ns: 'groups' }) %>" required>
+		<h3 class="group-allocate-to-title"><%= t('groups.allocate_to.title', { ns: 'groups' }) %></h3>
+		<select class="group-allocate-to-dropdown"></select>
+		<!-- TEST -->
+		<!-- <h3><%= t('deprecated.title', { ns: 'groups' }) %></h3> -->
+		<!-- <input type="checkbox" id="group_use_deprecated_generation" name="group_use_deprecated_generation" title="<%= t('deprecated.tooltip', { ns: 'groups' }) %>"><label for="group_use_deprecated_generation" ><%= t('deprecated.title', { ns: 'groups' }) %></label> -->
+		<input type="submit" id="group_submit" value="<%= t('groups.new.submit', { ns: 'groups' }) %>">
+	</form>
+
+	<!-- Import group -->
+	<form class="subform" id="import_group_tab">
+		<h3><%= t('forms.name.title', { ns: 'commons' }) %></h3>
+		<input type="text" class="name-field" name="groupName" placeholder="<%= t('groups.name.placeholder', { ns: 'groups' }) %>" required>
+		<h3 class="group-allocate-to-title"><%= t('groups.allocate_to.title', { ns: 'groups' }) %></h3>
+		<select class="group-allocate-to-dropdown"></select>
+		<h3><%= t('groups.import.input', { ns: 'groups' }) %></h3>
+		<input type="file" name="jsonFile" accept=".json" required>
+		<input type="submit" value="<%= t('groups.import.submit', { ns: 'groups' }) %>">
+	</form>
+
+	<!-- Add supervisor -->
+	<form class="subform" id="supervisors_tab">
+		<h3><%= t('users.username.tile', { ns: 'groups' }) %></h3>
+		<input type="text" class="name-field" id="supervisor_name" name="name" placeholder="<%= t('supervisors.name.placeholder', { ns: 'groups' }) %>" required>
+		<div class="tooltip-line">
+			<h3><%= t('users.permissions.title', { ns: 'groups' }) %></h3>
+			<div class="tooltip">
+				<div class="tooltip-text">
+					<%= t('about.users.supervisor.description', { ns: 'about' }) %>
+				</div>
+			</div>
+		</div>
+		<select name="permission" required>
+			<option selected disabled hidden value=""><%= t('users.permission.placeholder', { ns: 'groups' }) %></option>
+			<option value="READ"><%= t('users.permissions.read', { ns: 'groups' }) %></option>
+			<option value="WRITE"><%= t('users.permissions.write', { ns: 'groups' }) %></option>
+		</select>
+		<input type="submit" value="<%= t('supervisors.add.title', { ns: 'groups' }) %>">
+	</form>
+
+	<!-- Add coordinator -->
+	<form class="subform" id="coordinators_tab">
+		<h3><%= t('users.username.tile', { ns: 'groups' }) %></h3>
+		<input type="text" class="name-field" id="coordinator_name" name="name" placeholder="<%= t('coordinators.name.placeholder', { ns: 'groups' }) %>" required>
+		<div class="tooltip-line">
+			<h3><%= t('users.permissions.title', { ns: 'groups' }) %></h3>
+			<div class="tooltip">
+				<div class="tooltip-text">
+					<%= t('about.users.coordinators.description', { ns: 'about' }) %>
+				</div>
+			</div>
+		</div>
+		<select name="permission" required>
+			<option selected disabled hidden value=""><%= t('users.permission.placeholder', { ns: 'groups' }) %></option>
+			<option value="READ"><%= t('users.permissions.read', { ns: 'groups' }) %></option>
+			<option value="WRITE"><%= t('users.permissions.write', { ns: 'groups' }) %></option>
+		</select>
+		<h3><%= t('sessions.title', { ns: 'sessions' }) %></h3>
+		<div class="coordinators-dropdown" id="coordinators_sessions_dropdown">
+			<%- include("dropdowns/base_multi_select_dropdown", { partialsResources: nestedPartialsResources }) %>
+		</div>
+
+		<input type="submit" value="<%= t('coordinators.add.title', { ns: 'groups' }) %>">
+	</form>
+	
+	<span class="loader" style="display: none">
+		<div class="lds-roller">
+			<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+		</div>
+	</span>
+	<span class="error" id="users_error"></span>
 </div>
 
 <!-- Add participants menu -->
-<div id="add_participant" class="new_element floating">
-	<div class="floater">
-		<div class="form" id="add_participant_form">
-			<h1><%= t('groups.form.add_participants.title' , { ns : 'groups' }) %></h1>
-			<div class="tabs">
-				<span id="existing_participant_tab_button" class="tab selected" onclick="Utils.changeTab(this, 'add_participant_form','existing_participant_tab')"><%= t('participants.add_existing.tab' , { ns : 'groups' }) %></span>
-				<!-- <span class="tab" onclick="Utils.changeTab(this, 'add_participant_form','new_participant_tab')"><%= t('participants.add_new.tab' , { ns : 'groups' }) %></span> -->
-				<span id="add_batch_tab_button" class="tab" onclick="Utils.changeTab(this, 'add_participant_form','batch_participant_tab')"><%= t('participants.add_batch.tab' , { ns : 'groups' }) %></span>
-			</div>
+<div class="form" id="participants_modal">
+	<h1><%= t('groups.form.add_participants.title', { ns: 'groups' }) %></h1>
 
-			<!-- Add existing participants -->
-			<div id="existing_participant_tab" class="subform selected">
-				<form id="existing_participant_form">
-					<br>
-					<textarea type="text" name="name" style="max-height: 10rem; " placeholder="<%= t('participants.username.placeholder.batch', { ns : 'groups' }) %>" required></textarea>
-					<input type="submit" value="<%= t('participants.add_existing.submit' , { ns : 'groups' }) %>">
-				</form>
-			</div>
-
-			<!-- Add new participant -->
-			<div id="new_participant_tab" class="subform" style="display: none;">
-				<form id="new_participant_form">
-					<br>
-					<input type="text" class="name_field" name="username" placeholder="<%= t('participants.username.placeholder', { ns : 'groups' }) %>" value="" required>
-					<br>
-					<input type="email" class="name_field" name="email" placeholder="<%= t('participants.add_new.email.placeholder', { ns : 'groups' }) %>" value="" required>
-					<br>
-					<input type="password" class="name_field" name="password" placeholder="<%= t('participants.add_new.password.placeholder', { ns : 'groups' }) %>" required>
-					<br>
-					<div class="role_selector">
-						<input id="teacher_role" type="radio" name="role" value="teacher"><label for="teacher_role"><%= t('teacher' , { ns : 'roles' }) %></label>
-						<input id="student_role" type="radio" name="role" value="student" checked><label for="student_role"><%= t('student' , { ns : 'roles' }) %></label>
-					</div>
-
-					<input type="submit" value="<%= t('participants.add_new.submit' , { ns : 'groups' }) %>">
-				</form>
-			</div>
-
-			<!-- Add batch of tokens -->
-			<div id="batch_participant_tab" class="subform" style="display: none;">
-				<form id="batch_participant_form">
-					<p><%= t('participants.add_batch.number.title' , { ns : 'groups' }) %></p>
-					<input type="number" step="1" min='1' max="100" name="amount" value="1">
-					<p><%= t('participants.add_batch.algorithm' , { ns : 'groups' }) %></p>
-					<select name="algorithm">
-						<option value="letters"><%= t('participants.add_batch.algorithm.letters' , { ns : 'groups' }) %></option>
-						<option value="alphanumeric"><%= t('participants.add_batch.algorithm.alphanumeric' , { ns : 'groups' }) %></option>
-						<option value="base58"><%= t('participants.add_batch.algorithm.base58' , { ns : 'groups' }) %></option>
-					</select>
-					<p><%= t('participants.add_batch.length.title' , { ns : 'groups' }) %></p>
-					<input type="number" step="1" min='4' max="10" name="length" value="4">
-					<input type="submit" value="<%= t('participants.add_batch.submit' , { ns : 'groups' }) %>">
-				</form>
-			</div>
-
-			<span class="loader" style="display: none"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></span>
-			<span class="error" id="participants_error"></span>
-
-		</div>
+	<div class="tabs">
+		<button class="tab selected" id="existing_participant_tab_button" onclick="Utils.changeTab(this, 'participants_modal','existing_participant_tab')"><%= t('participants.add_existing.tab', { ns: 'groups' }) %></button>
+		<!-- <button class="tab" onclick="Utils.changeTab(this, 'participants_modal','new_participant_tab')"><%= t('participants.add_new.tab', { ns: 'groups' }) %></button> -->
+		<button class="tab" id="add_batch_tab_button" onclick="Utils.changeTab(this, 'participants_modal','batch_participant_tab')"><%= t('participants.add_batch.tab', { ns: 'groups' }) %></button>
 	</div>
+
+	<!-- Add existing participants -->
+	<form class="subform selected" id="existing_participant_tab">
+		<textarea type="text" name="name" placeholder="<%= t('participants.username.placeholder.batch', { ns: 'groups' }) %>" required></textarea>
+		<input type="submit" value="<%= t('participants.add_existing.submit', { ns: 'groups' }) %>">
+	</form>
+
+	<!-- Add new participant -->
+	<form class="subform" id="new_participant_tab">
+		<input type="text" class="name-field" name="username" placeholder="<%= t('participants.username.placeholder', { ns: 'groups' }) %>" value="" required>
+		<input type="email" class="name-field" name="email" placeholder="<%= t('participants.add_new.email.placeholder', { ns: 'groups' }) %>" value="" required>
+		<input type="password" class="name-field" name="password" placeholder="<%= t('participants.add_new.password.placeholder', { ns: 'groups' }) %>" required>
+		<div class="role-selector">
+			<input type="radio" id="teacher_role" name="role" value="teacher"><label for="teacher_role"><%= t('teacher', { ns: 'roles' }) %></label>
+			<input type="radio" id="student_role" name="role" value="student" checked><label for="student_role"><%= t('student', { ns: 'roles' }) %></label>
+		</div>
+
+		<input type="submit" value="<%= t('participants.add_new.submit', { ns: 'groups' }) %>">
+	</form>
+
+	<!-- Add batch of tokens -->
+	<form class="subform" id="batch_participant_tab">
+		<p><%= t('participants.add_batch.number.title', { ns: 'groups' }) %></p>
+		<input type="number" step="1" min="1" max="100" name="amount" value="1">
+		<p><%= t('participants.add_batch.algorithm', { ns: 'groups' }) %></p>
+		<select name="algorithm">
+			<option value="letters"><%= t('participants.add_batch.algorithm.letters', { ns: 'groups' }) %></option>
+			<option value="alphanumeric"><%= t('participants.add_batch.algorithm.alphanumeric', { ns: 'groups' }) %></option>
+			<option value="base58"><%= t('participants.add_batch.algorithm.base58', { ns: 'groups' }) %></option>
+		</select>
+		<p><%= t('participants.add_batch.length.title', { ns: 'groups' }) %></p>
+		<input type="number" step="1" min="4" max="10" name="length" value="4">
+		<input type="submit" value="<%= t('participants.add_batch.submit', { ns: 'groups' }) %>">
+	</form>
+
+	<span class="loader" style="display: none">
+		<div class="lds-roller">
+			<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+		</div>
+	</span>
+	<span class="error" id="participants_error"></span>
+
 </div>
 
 <!-- Change allocator menu -->
-<div id="change_allocator_menu" class="new_element floating">
-	<div class="floater">
-		<div class="form" id="change_allocator_tab">
-			<h1><%= t('allocators.type.title' , { ns : 'groups' }) %></h1>
+<div class="form" id="allocator_modal">
+	<h1 id="change_allocator_title">	</h1>
 
-			<div id="change_allocator" class="subform selected">
-				<form id="change_allocator_form">
-					
-					<input type="submit" value="<%= t('allocators.form.submit', { ns : 'groups' }) %>">
-				</form>
-			</div>
+	<form class="subform selected" id="change_allocator_form">
+		<div class="allocator-types">
 
-			<span class="loader" style="display: none"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></span>
-			<span class="error" id="allocator_error"></span>
 		</div>
-    </div>
+		<input type="submit" value="<%= t('allocators.form.submit', { ns: 'groups' }) %>">
+	</form>
+
+	<span class="loader" style="display: none">
+		<div class="lds-roller">
+			<div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+		</div>
+	</span>
+	<span class="error" id="allocator_error"></span>
 </div>
 
 <!-- TODO PLATFORMS -->
 <!--  <% if (config.lti.enabled == 'true') { %>
 	<div class="graybox lti_platforms default">
-		<h2><%= t('lti_platform.title', { ns : 'groups' }) %></h2>
+		<h2><%= t('lti_platform.title', { ns: 'groups' }) %></h2>
 		<p></p>
 		<table id="lti_platforms">
 		</table>
-		<input class="violet" type="button" value="<%= t('lti_platform.add.title', { ns : 'groups' }) %>" onclick="Utils.toggleFormInFloating('add_platform')">
+		<input class="violet" type="button" value="<%= t('lti_platform.add.title', { ns: 'groups' }) %>" onclick="Utils.toggleFormInFloatingModal('add_platform')">
 	</div>
 <% } %>
 -->
@@ -318,22 +301,22 @@
 	<div class="floater">
 		<div class="form">
 			<div id="add_platform_tab" class="subform selected">
-				<h2><%= t('lti_platforms.add.title', { ns : 'SIMLETs' }) %></h2>
+				<h2><%= t('lti_platforms.add.title', { ns: 'SIMLETs' }) %></h2>
 				<form id="add_platform_form">
-					<p><%= t('lti_platforms.add.name.title', { ns : 'SIMLETs' }) %>:</p>
+					<p><%= t('lti_platforms.add.name.title', { ns: 'SIMLETs' }) %>:</p>
 					<input type="text" name="name" placeholder="imsglobal">
-					<p><%= t('lti_platforms.add.url.title', { ns : 'SIMLETs' }) %>:</p>
+					<p><%= t('lti_platforms.add.url.title', { ns: 'SIMLETs' }) %>:</p>
 					<input type="text" name="url" placeholder="https://lti-ri.imsglobal.org/platforms/2056">
-					<p><%= t('lti_platforms.add.client_id.title', { ns : 'SIMLETs' }) %>:</p>
+					<p><%= t('lti_platforms.add.client_id.title', { ns: 'SIMLETs' }) %>:</p>
 					<input type="text" name="clientId" placeholder="lti-test">
-					<p><%= t('lti_platforms.add.authentication_endpoint.title', { ns : 'SIMLETs' }) %>:</p>
+					<p><%= t('lti_platforms.add.authentication_endpoint.title', { ns: 'SIMLETs' }) %>:</p>
 					<input type="text" name="authenticationEndpoint" placeholder="https://lti-ri.imsglobal.org/platforms/2056/authorizations/new">
-					<p><%= t('lti_platforms.add.accesstoken_endpoint.title', { ns : 'SIMLETs' }) %>Accesstoken Endpoint:</p>
+					<p><%= t('lti_platforms.add.accesstoken_endpoint.title', { ns: 'SIMLETs' }) %>Accesstoken Endpoint:</p>
 					<input type="text" name="accesstokenEndpoint" placeholder="https://lti-ri.imsglobal.org/platforms/2056/access_tokens">
-					<p><%= t('lti_platforms.add.jkws_url.title', { ns : 'SIMLETs' }) %>:</p>
+					<p><%= t('lti_platforms.add.jkws_url.title', { ns: 'SIMLETs' }) %>:</p>
 					<input type="text" name="jkwsUrl" placeholder="https://lti-ri.imsglobal.org/platforms/2056/platform_keys/1952.json">
 
-					<input type="submit" value="<%= t('lti_platforms.add.title', { ns : 'SIMLETs' }) %>">
+					<input type="submit" value="<%= t('lti_platforms.add.title', { ns: 'SIMLETs' }) %>">
 					<span class="loader" style="display: none"><div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></span>
 					<span class="error"></span>
 				</form>
@@ -345,11 +328,28 @@
 
 
 <!-- Add group floating button -->
-<div class="floating_buttons">
-    <div unselectable="on" class="basic" onclick="openAddUsersForm()">
+<div class="floating-buttons">
+    <div class="floating-button floating-button_simlet" onclick="openAddUsersForm()">
 		<img src="../images/icons/group.png" style="filter: invert(100%);">
 		<span>+</span>
 	</div>
+</div>
+
+
+<!-- Invisible table that gets filled when exporting a group as PDF. Needs to be moved
+ outside of the .content container to ensure it correctly renders on the print window-->
+<div id="pdf_printable">
+	<h3 id="printable_group_name">	</h3>
+	<table id="printable_table">
+		<thead>
+			<th style="width: 6%;"><%= t('print_table.number_col.title', { ns: 'groups' }) %></th>
+			<th style="width: 46%;"><%= t('print_table.name_col.title', { ns: 'groups' }) %></th>
+			<th style="width: 46%;" colspan="4"><%= t('print_table.code_col.title', { ns: 'groups' }) %></th>
+		</thead>
+		<tbody>
+
+		</tbody>
+	</table>
 </div>
 
 <!-- Template for each row of the group printable table -->
@@ -366,20 +366,24 @@
 </div>
 
 
-<!-- <script type="text/javascript" src="/src/allocators/defaultallocatorpainter.js"></script>
-<script type="text/javascript" src="/src/allocators/groupallocatorpainter.js"></script>
+<!-- 
 <script type="text/javascript" src="/src/allocators/sessionallocatorpainter.js"></script>
-<script type="text/javascript" src="/src/allocators/randomallocatorpainter.js"></script> -->
+<script type="text/javascript" src="/src/allocators/randomallocatorpainter.js"></script> 
+-->
 
-<%- include('allocators/base_allocator') %>
-<%- include('allocators/default_allocator') %>
-<%- include('allocators/group_allocator') %>
+<%- include("allocators/base_allocator") %>
+<%- include("allocators/default_allocator") %>
+<%- include("allocators/group_allocator") %>
 
 <script type="text/javascript">
-	let allocators = new Map();  
+	// Move the printable table outside the layout
+	$(".content").after($("#pdf_printable"));
+
+	
+	const allocatorTypes = new Map();  
 
 	const addAllocator = function(allocator) {
-        allocators.set(allocator.supportedType, allocator);
+        allocatorTypes.set(allocator.supportedType, allocator);
     }
 
 	addAllocator(new BaseAllocator());
@@ -387,8 +391,8 @@
     addAllocator(new DefaultAllocator());
 
 	const getAllocatorPainterByType = function(allocatorType) {
-		if (allocators.has(allocatorType)) {
-			return allocators.get(allocatorType);
+		if (allocatorTypes.has(allocatorType)) {
+			return allocatorTypes.get(allocatorType);
 		}
 		return null;
 	}
@@ -412,7 +416,8 @@
 	
 	const NO_SESSION_ID = -1;
 
-	// Menus
+
+	// --- MENUS --- 
 	
 	$(document).ready(function() {
 
@@ -420,93 +425,45 @@
 		Simva.getAllocatorTypes(function(error, result) {
 			if (error) return;
 			
-			result.forEach((allocatorType) => {
+			for (const allocatorType of result) {
 				const painter = getAllocatorPainterByType(allocatorType.allocator_type);
 				if (painter != null) {
-					painter.paintExtraForm();
+					painter.addTypeToForm();
 				}
-			});
-		});
-
-
-		// When submitting the add supervisor form
-		$(document).on('submit', "#existing_supervisor_form", function(event) {
-			let form = Utils.getFormData($(this));
-			let errorbox = $('#users_error');
-			errorbox.text("");
-			Utils.toggleSubmit();
-			
-			const supervisors = simlet.direct_permissions || simlet.owners || [];
-			supervisors.forEach((supervisor) => {
-				if (supervisor.username == form.name) {
-					Utils.toggleSubmit();
-					errorbox.text("<%- t('supervisors.error.already_in', { ns : 'groups' }) %>");
-					return false;
-				}
-			});
-			
-			// If the permissions are other than READ or WRITE (shouldn't happen unless 
-			// the html gets altered since the selectable options values are hardcoded
-			if (form.permission !== "READ" && form.permission !== "WRITE") {
-				Utils.toggleSubmit();
-				errorbox.text("<%- t('users.permissions.error', { ns : 'groups' }) %>");
-				return false;
 			}
-
-			Simva.getUser(form.name, function(error, users) {
-				if (error) {
-					Utils.toggleSubmit();
-					errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
-					return false;
-				}
-				
-				const foundUser = Array.isArray(users) ? users[0] : users;
-				Simva.createSimletPermissions(simletId, { user_id: foundUser.user_id, permission: form.permission }, function(error) {
-					Utils.toggleSubmit();
-					if (error) {
-						errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
-						return false;
-					}
-
-					Utils.toggleFormInFloating();
-					onSupervisorsChanged();
-				});
-			});
-
-			return false;
 		});
-		
-		
+
+
 		// When submitting the import group from
-		$(document).on('submit', '#import_group_form_modal', function(event) {
-			let form = Utils.getFormData($(this));
-			let errorbox = $('#users_error');
+		$(document).on("submit", "#import_group_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#users_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 
 			// Only process the input if a file has been uploaded
-			const fileInput = $(this).find('input[name="jsonFile"]').get(0);
-			if(fileInput && fileInput.files[0]){
+			const fileInput = $(this).find("input[name='jsonFile']").get(0);
+			if (fileInput && fileInput.files[0]) {
 				const reader = new FileReader();
-				reader.onload = function(){
+				reader.onload = function() {
 					try {
 						let raw = reader.result;
 						// Always extract base64 payload from data URL
-						raw = raw.substr(raw.indexOf(',') + 1);
+						raw = raw.substr(raw.indexOf(",") + 1);
 						const newGroup = raw;
 						Simva.importGroup(simletId, {file: newGroup, group_name: form.groupName}, function(error, result) {
 							Utils.toggleSubmit();
 							if (error) {
-								errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+								errorbox.text(Utils.getErrorMessage(error));
 								return false;
 							}
-							Utils.toggleFormInFloating();
+							Utils.toggleFormInFloatingModal();
 							onCreateOrEditGroup(result);
 						});
 					} catch (parseError) {
 						Utils.toggleSubmit();
-						console.error('Import error:', parseError);
-						errorbox.text("<%- t('groups.import.error.invalid_file', { ns : 'groups' }) %> " + (parseError.message ? (': ' + parseError.message) : ''));
+						console.error("Import error:", parseError);
+						errorbox.text(`<%- t('groups.import.error.invalid_file', { ns: 'groups' }) %>: ${Utils.getErrorMessage(parseError)}`);
 						return false;
 					}
 				};
@@ -515,7 +472,7 @@
 			// If no file has been uploaded (shouldn't happen unless the html gets altered since the file field has the required attribute)
 			else {
 				Utils.toggleSubmit();
-				errorbox.text("<%- t('forms.import.error.no_file', { ns : 'commons' }) %>");
+				errorbox.text("<%- t('forms.import.error.no_file', { ns: 'commons' }) %>");
 				return false;
 			}
 			
@@ -523,28 +480,28 @@
 		});
 
 		// When submitting the create/edit group form
-		$(document).on('submit', "#group_form", function(event) {
-			let form = Utils.getFormData($(this));
-			let errorbox = $('#users_error');
+		$(document).on("submit", "#group_name_desc_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#users_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 			
 			// Creating new group
 			if (form.editingGroupId == null || form.editingGroupId == "") { 
-				let newGeneration = !Boolean(form.group_use_deprecated_generation);
-				Simva.addGroup(simletId, { group_name : form.groupName, group_sandbox : false, group_use_new_generation : newGeneration }, function(error, result) {
+				const newGeneration = !Boolean(form.group_use_deprecated_generation);
+				Simva.addGroup(simletId, { group_name: form.groupName, group_sandbox: false, group_use_new_generation: newGeneration }, function(error, result) {
 					if (error) {
 						Utils.toggleSubmit();
-						errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+						errorbox.text(Utils.getErrorMessage(error));
 						return false;
 					}
 					
 					// Fake a wait time and open the add participants form in the batch tab
 					setTimeout(() => {
 						Utils.toggleSubmit();
-						Utils.toggleFormInFloating();
+						Utils.toggleFormInFloatingModal();
 						openParticipantForm(result.group_id);
-						Utils.changeTab($('#add_batch_tab_button'), 'add_participant_form','batch_participant_tab');
+						Utils.changeTab($("#add_batch_tab_button"), "participants_modal","batch_participant_tab");
 						onCreateOrEditGroup(result);
 					}, 200);
 				});
@@ -556,16 +513,19 @@
 				const nameChanged = form.prevGroupName != Utils.trimString(form.groupName);
 				if (!nameChanged) {
 					Utils.toggleSubmit();
-					errorbox.text("<%- t('forms.edit.error.no_changes', { ns : 'commons' }) %>");
+					errorbox.text("<%- t('forms.edit.error.no_changes', { ns: 'commons' }) %>");
 					return false;
 				}
 				
-				Simva.updateGroup(simletId, form.editingGroupId, { group_name : form.groupName }, function(error, result) {
+				Simva.updateGroup(simletId, form.editingGroupId, { group_name: form.groupName }, function(error, result) {
 					Utils.toggleSubmit();
-					if (!error) {
-						Utils.toggleFormInFloating();
-						onCreateOrEditGroup(result);
+					if (error) {
+						errorbox.text(Utils.getErrorMessage(error));
+						return false;
 					}
+					
+					Utils.toggleFormInFloatingModal();
+					onCreateOrEditGroup(result);
 				});
 			}
 			return false;
@@ -573,9 +533,9 @@
 		
 
 		// When submitting the add existing user as participant form
-		$(document).on('submit', "#existing_participant_form", function(event){
-			let form = Utils.getFormData($(this));
-			let errorbox = $("#participants_error");
+		$(document).on("submit", "#existing_participant_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#participants_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 			
@@ -588,48 +548,48 @@
 			}
 			
 			// Get all users in the group and store them by username
-			let groupParticipants = new Map(
+			const groupParticipants = new Map(
 				group.completeParticipants.map(obj => [obj.username, obj])
 			);
 
 			// Remove all the white spaces from the text area and reset the field
 			// if nothing was written or if the commas separate blank names
-			const noWhitespaces = form.name.replaceAll(/\s/g, '');
-			const usernames = new Set(noWhitespaces.split(",").filter(s => s !== ''));
+			const noWhitespaces = form.name.replaceAll(/\s/g, "");
+			const usernames = new Set(noWhitespaces.split(",").filter(s => s !== ""));
 			if (noWhitespaces.length == 0 || usernames.size == 0) {
 				Utils.toggleSubmit();
 
-				$("#existing_participant_form textarea").val("");
+				$("#existing_participant_tab").find("textarea").val("");
 				// Trigger the please fill this field message
-				$("#existing_participant_form textarea")[0].reportValidity();
+				$("#existing_participant_tab").find("textarea")[0].reportValidity();
 				return false;
 			}
 			
 			// Try getting all the users info from their usernames
 			let promises = [];
-			let foundUsers = new Map();		
-			usernames.forEach((username) => {
+			const foundUsers = new Map();
+			for (const username of usernames) {
 				const participant = getUserFromUsername(username);
 
 				// If any participant is already in the group
 				if (groupParticipants.has(username)) {
-					errorText += `<%- t("participants.add_existing.error.already_in_group", { ns : "groups", group : "${group.group_name}", participant : "${username}" }) %>\n`;
+					errorText += `<%- t('participants.add_existing.error.already_in_group', { ns: 'groups', group: '${group.group_name}', participant: '${username}' }) %>\n`;
 				}
 				// If any user has already been stored and belongs to another group
 				else if (participant != null && participant.group_id != null && participant.group_id != currGroupId) {
-					errorText += `<%- t("participants.add_existing.error.already_in_other_group", { ns : "groups", group : "${group.group_name}", participant : "${username}" }) %>\n`;
+					errorText += `<%- t('participants.add_existing.error.already_in_other_group', { ns: 'groups', group: '${group.group_name}', participant: '${username}' }) %>\n`;
 				}
 				// Otherwise, try to fetch an user from the database with said username
 				else {
 					promises.push(new Promise((resolve) => {
 						Simva.getUser(username, function(error, result) {
 							if (error) {
-								errorText += `${(error.responseJSON ? error.responseJSON.message : error.message || error)}\n` 
+								errorText += `${(Utils.getErrorMessage(error))}\n` 
 							}
 							else {
 								const foundUser = Array.isArray(result) ? result[0] : result;
-								if (!foundUser || !foundUser.user_id){
-									errorText += `<%- t("participants.add_existing.error.already_in_group", { ns : "groups", participant : "${username}" }) %>\n`
+								if (!foundUser || !foundUser.user_id) {
+									errorText += `<%- t('participants.add_existing.error.already_in_group', { ns: 'groups', participant: '${username}' }) %>\n`
 								}
 								// If there's a user with that username, add it to the found users
 								else {
@@ -640,18 +600,18 @@
 						});
 					}));
 				}
-			});
+			}
 
 			// Once all the users info has been fetched
 			Promise.all(promises).then(() => {
 				// Try adding all the fetched users
 				promises = [];
-				let createdUsersInfo = new Set();
-				foundUsers.forEach((user, username) => {
+				const createdUsersInfo = new Set();
+				for (const [username, user] of foundUsers) {
 					promises.push(new Promise((resolve) => {
-						Simva.addGroupParticipant(simletId, currGroupId, user.user_id, function(error, result){
+						Simva.addGroupParticipant(simletId, currGroupId, user.user_id, function(error, result) {
 							if (error) {
-								errorText += `${error.responseJSON ? error.responseJSON.message : error.message || error}\n`
+								errorText += `${Utils.getErrorMessage(error)}\n`
 							}
 							else {
 								createdUsersInfo.add(user);
@@ -659,7 +619,7 @@
 							resolve();
 						});
 					}));
-				});
+				}
 				
 				// Once all users have been tried to get added
 				Promise.all(promises).then(() => {
@@ -667,7 +627,7 @@
 
 					// If all users have been correctly added, close the form
 					if (createdUsersInfo.size == usernames.size) {
-						Utils.toggleFormInFloating();
+						Utils.toggleFormInFloatingModal();
 						onCreateParticipants(ADD_METHOD_EXISTING, currGroupId, createdUsersInfo);
 					}
 					// Otherwise, don't close it and show the error
@@ -675,9 +635,9 @@
 						// If some users have been added, add an extra message asking for 
 						// manual refreshing (to allow the user to see the error message)
 						if (createdUsersInfo.size > 0) {
-							errorText += `<%- t("participants.add_existing.error.reload_manually", { ns : "groups" }) %>\n`
+							errorText += "\n<%- t('participants.add_existing.error.reload_manually', { ns: 'groups' }) %>\n"
 						}
-						errorbox.html(errorText.replace(/\n/g, '<br>'));
+						errorbox.html(errorText.replace(/\n/g, "<br>"));
 						return false;
 					}
 				});
@@ -687,20 +647,20 @@
 		});
 
 		// When submitting the create and add new participant form
-		$(document).on('submit', "#new_participant_form", function(event){
-			let form = Utils.getFormData($(this));
-			let errorbox = $("#participants_error");
+		$(document).on("submit", "#new_participant_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#participants_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 
-			Simva.register(simletId, currGroupId, form.username.toLowerCase(), form.email, form.password, form.role, function(error, result){
+			Simva.register(simletId, currGroupId, form.username.toLowerCase(), form.email, form.password, form.role, function(error, result) {
 				Utils.toggleSubmit();
 				if (error) {
-					errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+					errorbox.text(Utils.getErrorMessage(error));
 					return false;
 				}
 				
-				Utils.toggleFormInFloating();
+				Utils.toggleFormInFloatingModal();
 				onCreateParticipants(ADD_METHOD_NEW, currGroupId, result);
 			});
 
@@ -708,29 +668,29 @@
 		});
 
 		// When submitting the add batch of new users as participants form
-		$(document).on('submit', "#batch_participant_form", function(event){
-			let form = Utils.getFormData($(this));
-			let errorbox = $("#participants_error");
+		$(document).on("submit", "#batch_participant_tab", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#participants_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 
 			Simva.generateAndRegister(simletId, currGroupId, form.algorithm, form.length, form.amount, (error, result) => {
 				if (error) {
 					Utils.toggleSubmit();
-					errorbox.text(error.responseJSON ? error.responseJSON.message : error.message || error);
+					errorbox.text(Utils.getErrorMessage(error));
 					return false;
 				}
 				
-				Utils.toggleFormInFloating();
+				Utils.toggleFormInFloatingModal();
 				onCreateParticipants(ADD_METHOD_BATCH, currGroupId, result);
 			});
 			return false;
 		});
 
 		// When submitting the change allocator form
-		$(document).on('submit', '#change_allocator_form', function(event) {
-			let form = Utils.getFormData($(this));
-			let errorbox = $("#allocator_error");
+		$(document).on("submit", "#change_allocator_form", function(event) {
+			const form = Utils.getFormData($(this));
+			const errorbox = $("#allocator_error");
 			errorbox.text("");
 			Utils.toggleSubmit();
 
@@ -741,25 +701,25 @@
 				// selectable options are only added if their names match with the existing painters supportedType)
 				if (painter == null) {
 					Utils.toggleSubmit();
-					errorbox.text("<%- t('allocators.type.error.invalid_type', { ns : 'groups' }) %>");
+					errorbox.text("<%- t('allocators.type.error.invalid_type', { ns: 'groups' }) %>");
 					return false;
 				}
 
-				const group = completeGroupsById.get(currGroupId);
+				const group = getGroupFromId(currGroupId);
 				if (group != null && group.group_allocator_type == form.type) {
 					Utils.toggleSubmit();
-					errorbox.text("<%- t('forms.edit.error.no_changes', { ns : 'commons' }) %>");
+					errorbox.text("<%- t('forms.edit.error.no_changes', { ns: 'commons' }) %>");
 					return false;
 				}
 
 				Simva.updateGroup(simletId, currGroupId, { group_allocator_type: form.type }, function(error, result) {
 					Utils.toggleSubmit();
 					if (error) {
-						errorbox.text(error.responseJSON ? error.responseJSON.message : error.message);
+						errorbox.text(Utils.getErrorMessage(error));
 						return false;
 					} 
 					
-					Utils.toggleFormInFloating();
+					Utils.toggleFormInFloatingModal();
 					onChangeGroupAllocator(result);
 				});
 			}
@@ -770,8 +730,8 @@
 		// TODO
 		// When submitting the add platfom form
 		// $(document).on('submit', "#add_platform_form", function(event) {
-		// 	let form = Utils.getFormData($(this));
-		// 	let errorbox = $("#participants_error");
+		// 	const form = Utils.getFormData($(this));
+		// 	const errorbox = $("#participants_error");
 
 		// 	let platform = {
 		// 		url: form.url,
@@ -787,7 +747,7 @@
 		// 		if (error && error.responseJSON) {
 		// 			errorbox.text(error.responseJSON.message);
 		// 		} else {
-		// 			Utils.toggleFormInFloating('add_platform');
+		// 			Utils.toggleFormInFloatingModal('add_platform');
 		// 			reloadSimlet();
 		// 		}
 		// 	});
@@ -797,104 +757,108 @@
 
 	});
 
-	// Expand/hide the supervisors table
-    const toggleSupervisors = function() {
-		$(".card.supervisors .expandButton").toggleClass('collapsed');
-		$(".card.supervisors .owners").toggle();
-	}
 
 	// Expand/hide group info
     const toggleGroup = function(groupId) {
-		$(`#group_${groupId} .expandButton`).toggleClass('collapsed');
-		$(`#group_${groupId} .tooltipLine.participantsTitle`).toggle();
-		$(`#group_${groupId} .participants_container`).toggle();
+		$(`#group_${groupId}`).find(".group-top").find(".expand-button").toggleClass("collapsed");
+		$(`#group_${groupId}`).find(".participants-title").toggle();
+		$(`#group_${groupId}`).find(".participants").toggle();
     }
+	
+	
 	
 	const openAddUsersForm = function() {
 		// Always open form in the create/edit common tab
-		Utils.changeTab($('#group_name_desc_tab_button'), 'group_form','group_name_desc_tab');
-		Utils.toggleFormInFloating("users_form_menu");
+		Utils.changeTab($("#group_name_desc_tab_button"), "users_modal","group_name_desc_tab");
+
+		$("#users_modal").find("form").each(function() {
+			this.reset();
+		});
+		
+		Utils.toggleFormInFloatingModal("users_modal");
 
 		// Reset tab state when opening modal
-		$("#supervisor_name").val("");
-		$('#users_error').text("");
-		$('#edit_group_id').val("");
-		$('#group_name').val("");
-		$('#prev_group_name').val("");
-		$('#users_error').text("");
-		$('#import_group_name_modal').val("");
-		$('#import_group_error_modal').text("");
+		$("#users_error").text("");
+		$("#users_error").text("");
 
 		// Set form title to common title
-		$("#users_form_title").text("<%- t('users.form.add.title', { ns : 'groups' }) %>");
+		$("#users_form_title").text("<%- t('users.form.add.title', { ns: 'groups' }) %>");
 
-		const dropdown = $(".group_allocate_dropdown");
+		const dropdown = $(".group-allocate-to-dropdown");
 		fillSessionsDropdown(dropdown);
 		// dropdown.children().first().prop("hidden", false).prop("disabled", false);
-		let session = getLatestCreatedSession();
+		const session = getLatestCreatedSession();
 		if (session != null) {
 			selectAllocatedSession(dropdown, session.session_id);
 		}
-		$(".group_allocate_title").show();
+		$(".group-allocate-to-title").show();
 		dropdown.show();
 	}
 
 	const openEditGroupForm = function(groupId) {
 		// Always open form in the create/edit common tab
-		Utils.changeTab($('#group_name_desc_tab_button'), 'group_form','group_name_desc_tab');
-		Utils.toggleFormInFloating("users_form_menu");
+		Utils.changeTab($("#group_name_desc_tab_button"), "users_modal","group_name_desc_tab");
+		Utils.toggleFormInFloatingModal("users_modal");
 
 		// Reset tab state when opening modal
-		$('#edit_group_id').val(groupId || "");
-		$('#prev_group_name').val("");
-		$('#group_name').val("");
-		$('#users_error').text("");
+		$("#edit_group_id").val(groupId || "");
+		$("#prev_group_name").val("");
+		$("#group_name").val("");
+		$("#users_error").text("");
 
 		const group = getGroupFromId(groupId);
 		$("#add_group_tabs").hide();
 		// Set form title to edit title
-		$("#users_form_title").text("<%- t('groups.form.edit.title', { ns : 'groups' }) %>");
-		$("#group_submit").val("<%- t('groups.form.edit.submit', { ns : 'groups' }) %>");
+		$("#users_form_title").text("<%- t('groups.form.edit.title', { ns: 'groups' }) %>");
+		$("#group_submit").val("<%- t('groups.form.edit.submit', { ns: 'groups' }) %>");
 		if (group) {
-			$('#prev_group_name').val(group.group_name);
-			$('#group_name').val(group.group_name);
+			$("#prev_group_name").val(group.group_name);
+			$("#group_name").val(group.group_name);
 		}
 		
-		$(".group_allocate_title").hide();
-		$(".group_allocate_dropdown").hide();
+		$(".group-allocate-to-title").hide();
+		$(".group-allocate-to-dropdown").hide();
 	}
 
 	const openParticipantForm = function(groupId) {
 		currGroupId = groupId;
 		// Always open form in the add existing participant tab
-		Utils.changeTab($('#existing_participant_tab_button'), 'add_participant_form','existing_participant_tab');
-		Utils.toggleFormInFloating("add_participant");
+		Utils.changeTab($("#existing_participant_tab_button"), "participants_modal","existing_participant_tab");
+		Utils.toggleFormInFloatingModal("participants_modal");
 	}
 	
 	const openChangeAllocatorForm = function(groupId, currentAllocatorType) {
 		currGroupId = groupId;
-		let currentGroup = getGroupFromId(groupId);
+		const currentGroup = getGroupFromId(groupId);
 
-		Utils.changeTab(null, 'change_allocator_tab','change_allocator')
-		Utils.toggleFormInFloating('change_allocator_menu');
-		console.log("Current group for allocator change:", currentGroup.group_allocator_type);
-		$('#change_allocator_form input:radio[name=type]').prop('checked', false);
-		$(`#${currentGroup.group_allocator_type}_allocator_option`).prop('checked', true);
+		Utils.changeTab(null, "allocator_modal","change_allocator_form")
+		Utils.toggleFormInFloatingModal("allocator_modal");
+		
+		$("#change_allocator_title").text(`<%= t('allocators.type.title', { ns: 'groups' }) %>: ${currentGroup.group_name}`);
+		$("#change_allocator_form").find("input:radio[name=type]").prop("checked", false);
+		$(`#${currentGroup.group_allocator_type}_allocator_option`).prop("checked", true);
 	}
 
 	// Sync add group and import group name input 
-	$(document).on("input", $(`#group_form .${NAME_FIELD_CLASS}`), function(e) {
-		$(`#group_form .${NAME_FIELD_CLASS}`).each(function() {
-			// Ignore the add supervisor input box
-			if (this != e.target && $(e.target).is("input:text") && $(e.target).is(`.${NAME_FIELD_CLASS}`) && $(this).closest("#supervisors_tab").length == 0) {
+	$(document).on("input", $(`#users_modal .${NAME_FIELD_CLASS}`), function(e) {
+		// Do nothing when changing the supervisor and coordinator input boxes
+		if ($(e.target).is("#supervisor_name") || $(e.target).is("#coordinator_name")) {
+			return;
+		}
+		
+		$("#users_modal").find(`.${NAME_FIELD_CLASS}`).each(function() {
+			// Omit the supervisor and coordinator input boxes when changing any other input boxes
+			if (this != e.target && $(e.target).is("input:text") && $(e.target).is(`.${NAME_FIELD_CLASS}`) && 
+				!$(this).is("#supervisor_name") && !$(this).is("#coordinator_name")) 
+			{
 				$(this).val($(e.target).val());
 			} 
 		});
 	});
 	
 	// Sync add group and import group session allocation 
-	$(document).on("change", $(`#group_form .group_allocate_dropdown`), function(e) {
-		$(`#group_form .group_allocate_dropdown`).each(function() {
+	$(document).on("change", "#users_modal .group-allocate-to-dropdown select", function(e) {
+		$("#users_modal").find(".group-allocate-to-dropdown").each(function() {
 			$(this).val($(e.target).val());
 		});
 	});
@@ -903,139 +867,86 @@
 	// Groups buttons shared listeners using event delegation to ensure 
 	// the handler works even if element is added after the document ready event
 
-    $(document).on('click', "#groups .groupTop .expandButton", function(e) {
-		const data = $(this).closest(".test").data();
+    $(document).on("click", "#groups .group-top .expand-button", function(e) {
+		const data = $(this).closest(".group").data();
 		toggleGroup(data[GROUP_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".groupTop .icon-edit", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".group-top .icon-edit", function(e) {
+		const data = $(this).closest(".group").data();
 		openEditGroupForm(data[GROUP_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".groupTop .icon-add", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".group-top .icon-add", function(e) {
+		const data = $(this).closest(".group").data();
 		openParticipantForm(data[GROUP_DATA_ID_KEY]);
 	});
 	
-	$(document).on('click', ".groupTop .icon-gear", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".group-top .icon-gear", function(e) {
+		const data = $(this).closest(".group").data();
 		openChangeAllocatorForm(data[GROUP_DATA_ID_KEY]);
 	});
 
-	$(document).on('click', ".groupTop .icon-export", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".group-top .icon-export", function(e) {
+		const data = $(this).closest(".group").data();
 		exportGroup(data[GROUP_DATA_ID_KEY]);
 	});
 
 	// Export group to PDF printable table
-	$(document).on('click', ".groupTop .icon-download", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".group-top .icon-download", function(e) {
+		const data = $(this).closest(".group").data();
 		const group = getGroupFromId(data[GROUP_DATA_ID_KEY]);
 		
 		// Change the table group name and clear it
-		$("#printable_group_name").text(`<%- t('print_table.title', { ns : 'groups' }) %> ${data[GROUP_DATA_NAME_KEY]}`);
+		$("#printable_group_name").text(`<%- t('print_table.title', { ns: 'groups' }) %> ${data[GROUP_DATA_NAME_KEY]}`);
 		clearTableBody($("#printable_table"));
 
 		// Add each participant as a row
 		let i = 0;
-		group.participants.forEach((participantId) => {
-			i++;
-
+		for (const participantId of group.participants) {
 			const participant = getUserFromId(participantId);
 			let username = participant.username;
 			if (participant.isToken) {
 				username = participant.token;
 			}
 			
-			const row = $("#participant_printable_template tr").clone()
-			$('#printable_table').append(row);
+			const row = $("#participant_printable_template").find("tr").clone()
+			$("#printable_table").append(row);
 			
+			i++;
 			row.find(".index").text(i)
 			row.find(".username").text(username)
-		});
+		};
 
 		window.print();
 	});
 
-	$(document).on('click', ".groupTop .icon-delete", function(e) {
-		const data = $(this).closest(".test").data();
+	$(document).on("click", ".group-top .icon-delete", function(e) {
+		const data = $(this).closest(".group").data();
 		deleteGroup(data[GROUP_DATA_ID_KEY], data[GROUP_DATA_NAME_KEY]);
 	});
 
-	$(document).on('change', ".owners .permissions", function(e) {
-		const data = $(this).closest("tr").data();
-		changeSupervisorPermissions(data[USER_DATA_ID_KEY], data[USER_DATA_NAME_KEY], $(this));
-	});
-	
-	
-	// Delete supervisor
-	$(document).on('click', ".owners .red", function(e) {
-		const data = $(this).closest("tr").data();
-		deleteSupervisor(data[USER_DATA_ID_KEY], data[USER_DATA_NAME_KEY]);
-	});
-	
+		
 	// Delete participant
-	$(document).on('click', ".participants .red", function(e) {
-		const groupData = $(this).closest(".test").data();
+	$(document).on("click", ".participants-table .delete", function(e) {
+		const groupData = $(this).closest(".group").data();
 		const userData = $(this).closest("tr").data();
 		deleteParticipant(userData[USER_DATA_ID_KEY], userData[USER_DATA_NAME_KEY], groupData[GROUP_DATA_ID_KEY], groupData[GROUP_DATA_NAME_KEY]);
 	});
 
 	// Block page refresh when clicking the participant email href 
-	$(document).on('click', ".participants .email", function(e) {
+	$(document).on("click", ".participants-table .email", function(e) {
 		e.preventDefault();
 	});
 
 
-	// Functionality
+	// --- FUNCTIONALITY ---
     
-	const changeSupervisorPermissions = function(userId, username, dropdown) {
-		Simva.patchSimletPermissionsForUser(simletId, userId, { user_id: userId, username: username, permission: dropdown.val(), isCurrentUser: false }, function(error, result) {
-			if (error) {
-				$.toast({
-					heading: "<%- t('supervisors.change_permissions.error_toast.heading', { ns : 'groups' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
-				return;
-			}
-			
-			$.toast({
-				heading: "<%- t('supervisors.change_permissions.toast.heading', { ns : 'groups' }) %>",
-				position: 'top-right',
-				icon: 'success',
-				stack: false
-			});
-		});
-	}
-
-	const deleteSupervisor = function(userId, supervisorName) {
-		if (confirm(`<%- t('supervisors.delete.confirm', { ns : 'groups', supervisor : '${supervisorName}', SIMLET : '${simlet.simlet_name}' }) %>`)) {
-			Simva.deleteSimletPermissionsForUser(simletId, userId, function(response) {
-				if (response.status === 200) {
-					onSupervisorsChanged();
-				}
-				else {
-					
-				}
-			});
-		}
-	}
-
 	const deleteGroup = function(groupId, groupName) {
-		if (confirm(`<%- t('groups.delete.confirm', { ns : 'groups', group : '${groupName}', SIMLET : '${simlet.simlet_name}' }) %>`)) {
+		if (confirm(`<%- t('groups.delete.confirm', { ns: 'groups', group: '${groupName}', SIMLET: '${simlet.simlet_name}' }) %>`)) {
 			Simva.deleteStudyGroup(simletId, groupId, function(response) {
 				if (response.status !== 200) {
-					$.toast({
-						heading: `<%- t('groups.delete.error_toast.heading', { ns : 'groups', group : '${groupName}', SIMLET : '${simlet.simlet_name}' }) %>`,
-						text: response.responseJSON ? response.responseJSON.message : response.message || response,
-						position: 'top-right',
-						icon: 'error',
-						stack: false
-					});
+					Utils.showToast(`<%- t('groups.delete.error_toast.heading', { ns: 'groups', group: '${groupName}', SIMLET: '${simlet.simlet_name}' }) %>`, Utils.getErrorMessage(response), "error");
 					return;
 				}
 				onDeleteGroup(groupId);
@@ -1043,18 +954,12 @@
 		}
 	}
 
-	const deleteParticipant = function(participantId, participantName, groupId, groupName){
-		if(confirm(`<%- t('participants.delete.confirm', { ns : 'groups',  participant : '${participantName}', group : '${groupName}' }) %>`)) {
+	const deleteParticipant = function(participantId, participantName, groupId, groupName) {
+		if (confirm(`<%- t('participants.delete.confirm', { ns: 'groups',  participant: '${participantName}', group: '${groupName}' }) %>`)) {
 			// A participant will only be removed from keycloak if it's been generated as a token
 			Simva.deleteGroupParticipant(simletId, groupId, participantId, getUserFromId(participantId).isToken, function(response) {
 				if (response.status !== 200) {
-					$.toast({
-						heading: `<%- t('participants.delete.error_toast.heading', { ns : 'groups',  participant : '${participantName}', group : '${groupName}' }) %>`,
-						text: response.responseJSON ? response.responseJSON.message : response.message || response,
-						position: 'top-right',
-						icon: 'error',
-						stack: false
-					});
+					Utils.showToast(`<%- t('participants.delete.error_toast.heading', { ns: 'groups',  participant: '${participantName}', group: '${groupName}' }) %>`, Utils.getErrorMessage(response), "error");
 					return;
 				}
 				onDeleteParticipant(groupId, participantId, participantName);
@@ -1063,9 +968,9 @@
 	}
 	
 	// const deletePlatform = function(platform) {
-	// 	if (confirm(`<%- t('lti_platform.delete.confirm', { ns : 'groups', platform : '${platform}', SIMLET : '${simlet.simlet_name}' }) %>`)) {
+	// 	if (confirm(`<%- t('lti_platform.delete.confirm', { ns: 'groups', platform : '${platform}', SIMLET : '${simlet.simlet_name}' }) %>`)) {
 	// 		Simva.removePlatform(platform, function(error, result) {
-	// 			if(!error){
+	// 			if (!error) {
 	// 				reloadSimlet();
 	// 			}
 	// 		});
@@ -1075,13 +980,7 @@
 	const exportGroup = function(groupId) {
 		Simva.exportGroup(simletId, groupId, true, function(error, result) {
 			if (error) {
-				$.toast({
-					heading: "<%- t('export.error_toast.heading', { ns : 'commons' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
+				Utils.showToast("<%- t('export.error_toast.heading', { ns: 'commons' }) %>", Utils.getErrorMessage(error), "error");
 				return;
 			}
 			
@@ -1091,18 +990,28 @@
 		});
 	}
 
-
 	const getCurrentAllocation = function(groupId, participantId = null) {
-		const participant = getUserFromId(participantId);
-		if (participant != null && participant.session_id) {
-			return participant.session_id;
-		}
+		const group = getGroupFromId(groupId) || sandboxGroupsByOwnerId.get(participantId);
+		if (group == null) return null;
 
-		const group = getGroupFromId(groupId);
-		if (group != null && group.allocations != null && group.allocations[group.group_id] != null) {
-			return group.allocations[group.group_id];
+		// Check by allocator type
+		const allocatorType = allocatorTypes.get(group.group_allocator_type);
+		if (allocatorType != null) {
+			return allocatorType.getCurrentAllocation(group, participantId);
 		}
-
+		// Otherwise, check manually
+		else {
+			// Check if the participant has its own session stored
+			const participant = getUserFromId(participantId);
+			if (participant != null && participant.session_id) {
+				return participant.session_id;
+			}
+			
+			// Otherwise, check the group
+			if (group != null && group.allocations != null) {
+				return group.allocations[groupId];
+			}
+		}
 		return null;
 	}
 
@@ -1110,39 +1019,49 @@
 		// Determine the current session the group/participant is allocated to
 		const prevSessionId = getCurrentAllocation(groupId, participantId);
 
-		let participantInfo = participantId == null ? { } : { participant_id: participantId };
+		const participantInfo = participantId == null ? { } : { participant_id: participantId };
 		Simva.allocateToSession(simletId, groupId, sessionId, participantInfo, function(error, result) {
 			if (error) {
-				const dropdown = participantId == null ? $(`#allocation_group_${groupId}`) : $(`#allocation_${groupId}_${participantId}`);
+				const dropdown = participantId == null ? $(`#group_${groupId}`).find(".allocator-content").find("select") : $(`#group_${groupId}_participant_${participantId}`).find(".allocator-col").find("select");
 				dropdown.val(prevSessionId);
 				
-				$.toast({
-					heading: "<%- t('allocators.update.error_toast.heading', { ns : 'groups' }) %>",
-					text: error.responseJSON ? error.responseJSON.message : error.message || error,
-					position: 'top-right',
-					icon: 'error',
-					stack: false
-				});
+				Utils.showToast("<%- t('allocators.update.error_toast.heading', { ns: 'groups' }) %>", Utils.getErrorMessage(error), "error");
 				return;
 			}
-
-			// Update both the previous and the current session users
-			if (prevSessionId > NO_SESSION_ID) {
-				onSessionUsersChange(prevSessionId);
-			}
-			onSessionUsersChange(sessionId);
 			
-			$.toast({
-				heading: "<%- t('allocators.update.toast.heading', { ns : 'groups' }) %>",
-				position: 'top-right',
-				icon: 'success',
-				stack: false
+			// Manually update the modified group to update the allocations
+			const promises = [
+				new Promise((resolve) => {
+					Simva.getGroup(simletId, groupId, (error, result) => {
+						if (!error) {
+							groupsById.set(groupId, result);
+							resolve();
+						}
+					});
+				}),
+				new Promise((resolve) => {
+					Simva.getGroupComplete(simletId, groupId, (error, result) => {
+						if (!error) {
+							completeGroupsById.set(groupId, result);
+							resolve();
+						}
+					});
+				})
+			];
+			
+			// Then, update both the previous and the current session users
+			Promise.all(promises).then(() => {
+				if (prevSessionId > NO_SESSION_ID) {
+					onSessionUsersChange(prevSessionId);
+				}
+				onSessionUsersChange(sessionId);
+				Utils.showToast("<%- t('allocators.update.succesful_toast.heading', { ns: 'groups' }) %>", "", "success");
 			});
 		});
 	}
 
 
-	// Render
+	// --- RENDER + FILTERING + PAGINATION ---
 
 	/**
 	 * Remove all rows (except for the header rows) from a table
@@ -1166,53 +1085,26 @@
 			disabled: true,
 			hidden: true,
             value: NO_SESSION_ID,
-            text: "<%- t('allocators.no_session.title', { ns : 'groups' }) %>",
+            text: "<%- t('allocators.no_session.title', { ns: 'groups' }) %>",
         }));
         
-        sessionsById.forEach((session, id) => {
-            dropdown.append($("<option>", {
-                value: id,
-                text: session.session_name,
-            }));
-        });
+		for (const [sessionId, session] of sessionsById) {
+			dropdown.append($("<option>", {
+				value: sessionId,
+				text: session.session_name,
+			}));
+		}
     }
 
+	// Selecth the indicated session on the dropdown or the placeholder option if the session doesn't exist 
 	const selectAllocatedSession = function(dropdown, sessionId) {
-		if (sessionsById.has(sessionId)) {
+		if (getSessionFromId(sessionId) != null) {
 			dropdown.val(sessionId);
 		}
 		else {
-			dropdown.children().first().prop('disabled', false);
+			dropdown.val(NO_SESSION_ID);
 		}
 	}
-	
-
-	/**
-	 * Fill the supervisor table
-	 */
-	const paintSupervisors = async function() {
-		clearTableBody($("#supervisors"));
-		supervisorsIds.forEach((supervisor) => {
-			const row = $("#supervisor_template tr").clone()
-			$('#supervisors').append(row);
-
-			row.data(USER_DATA_ID_KEY, supervisor.user_id);
-			row.data(USER_DATA_NAME_KEY, supervisor.username);
-			
-			// Fill the supervisor row info programatically to avoid XSS
-			row.find(".username").text(supervisor.username);
-
-			const dropdown = row.find(".permissions"); 
-			dropdown.val(supervisor.permission);
-			
-			// Block the delete button if the added supervisor is the same as the current user, 
-			// if it has full permissions, or if the current user only has read permissions
-			const blockChanges = supervisor.isCurrentUser || supervisor.permission === "FULL" || simlet.current_user_permission === "READ";
-			dropdown.prop("disabled", blockChanges);
-			row.find(".red").prop("disabled", blockChanges);
-		});
-	}
-	
 	
 
 	const GROUPS_SHOW_AT_ONCE = 4;
@@ -1232,12 +1124,11 @@
 	// When updating any filter parameter, remove all the groups studies and load a new batch
 	// (called by updateSearch in filtering_pagination_commons)
 	const onGroupSearch = function() {
-		$('#groups').empty();
+		$("#groups").empty();
 
-		// Recalculate the total count of matching results
+		// Recalculate the total count of matching results and number of pages
 		Simva.getSimletGroupsCount(simletId, groupsFilteringPagination.searchParams, function(error, result) {
 			if (!error) {
-				// Update the total results and recalculate the number of pages (but don't perform the search again)
 				groupsFilteringPagination.totalResults = result.count;
 				groupsFilteringPagination.updateSearchOptions();
 				loadGroupBatch();
@@ -1271,45 +1162,49 @@
 	 * @param {Array} batch - Array of objects containing the groups info
 	 */
 	const paintGroupBatch = function(batch) {
-		batch.forEach((group) => {
+		for (const group of batch) {
 			// Provisionally store the incomplete info (which will be replaced later)  
 			completeGroupsById.set(group.group_id, group);
+			groupsById.set(group.group_id, group);
 			
 			const elemId = `group_${group.group_id}`;
 			let card = $(`#${elemId}`);
 			
 			// If the group card is not already painted, add it synchronously to ensure it appears in order
 			if (card.length == 0) {
-				card = $("#group_template .test").clone();
-				$('#groups').append(card);
-				card.find(".kebab-dropdown").hide();
-
+				card = $("#group_template").find(".group").clone();
+				$("#groups").append(card);
+	
 				card.attr("id", `group_${group.group_id}`);
 				card.data(GROUP_DATA_ID_KEY, group.group_id);
 				card.data(GROUP_DATA_NAME_KEY, group.group_name);
-				card.data(GROUP_DATA_ALLOCATOR_KEY, (group.group_allocator_type || 'default'));
-				card.find(".allocatorContent").attr("id", `allocator_content_${group.group_id}`);
-
+				card.data(GROUP_DATA_ALLOCATOR_KEY, (group.group_allocator_type || "default"));
+	
 				toggleGroup(group.group_id);
 			}
-
+	
 			paintGroupStatusAndPermissions(group, card);
 
+			// Since the participants info gets fetched with the group, the participants 
+			// need to show the loader before the group info starts getting fetched
+			card.find(".participants-table").hide();
+			card.find(".participants-loader").show();
+	
 			// Then, update and fill the card info asynchronously since the order of execution doesn't matter once it's been added
-			Simva.getGroup(simletId, group.group_id, (error, result) => {
-				if(!error) {
-					completeGroupsById.set(group.group_id, result);
-					fillGroupCard(result, card);
-				}
+			Simva.getGroupComplete(simletId, group.group_id, (error, result) => {
+				if (error) return;
+
+				completeGroupsById.set(group.group_id, result);
+				fillGroupCard(result, card);
 			});
-		});
+		}
 		
 		paintNoGroupsMessage();
 		
 		// Automatically expand the first group card
 		if (batch.length > 0 && $("#groups").length > 0) {
 			const firstGroupCard = $("#groups").children().first();
-			if (firstGroupCard.find(".expandButton").hasClass("collapsed")) {
+			if (firstGroupCard.find(".expand-button").hasClass("collapsed")) {
 				toggleGroup(firstGroupCard.data()[GROUP_DATA_ID_KEY]);
 			}
 		}
@@ -1317,23 +1212,31 @@
 
 	/**
 	 * Update the group buttons that get affected by the SIMLET status and permissions
-	 * @param {object} session - object containing the group info
+	 * @param {object} group - object containing the group info
 	 */
 	const paintGroupStatusAndPermissions = async function(group, card) {
-		// By default, hide every button that can modify the session info 
-		card.find(".icon-edit").hide();
-		card.find(".icon-add").hide();
-		card.find(".icon-gear").hide();
-		card.find(".icon-delete").hide();
+		const kebabButton = card.find(".kebab");
+		const kebabDropdown = kebabButton.find(".kebab-dropdown");
+
+		const anchorName = `--kebab-button-group-${group.group_id}`;
+		kebabButton.css("anchor-name", anchorName);
+		kebabDropdown.css("position-anchor", anchorName);
+		
+		// By default, hide every button that can modify the group info 
+		kebabDropdown.find(".icon-edit").hide();
+		kebabDropdown.find(".icon-add").hide();
+		kebabDropdown.find(".icon-gear").hide();
+		kebabDropdown.find(".icon-delete").hide();
 		
 		// Only the users with permissions other than read can use the hidden buttons,
 		if (simlet.current_user_permission !== "READ") { 
-			card.find(".icon-edit").show();
+			kebabDropdown.find(".icon-edit").show();
+			
 			// Only show the add, allocator and delete buttons if the SIMLET is active
 			if (!simlet.simlet_archived) {
-				card.find(".icon-add").show();
-				card.find(".icon-gear").show();
-				card.find(".icon-delete").show();
+				kebabDropdown.find(".icon-add").show();
+				kebabDropdown.find(".icon-gear").show();
+				kebabDropdown.find(".icon-delete").show();
 			}
 		}
 	}
@@ -1345,52 +1248,55 @@
 	 * @param {object} card - jquery object reference of the card element
 	 */
 	const fillGroupCard = async function(group, card) {
-		card.find(".groupTitle").text(group.group_name);
-		card.find(".groupParticipantsCount").text(group.participants.length);
+		card.find(".group-title").text(group.group_name);
+		card.find(".group-participants").text(group.participants.length);
 
-		if(Boolean(group.group_use_new_generation)) {
-			card.find(".deprecated_generation").hide();
+		if (Boolean(group.group_use_new_generation)) {
+			card.find(".deprecated-generation").hide();
 		} 
 		else {
-			card.find(".deprecated_generation").show();
+			card.find(".deprecated-generation").show();
 		}
 		
-		const table = card.find(".participants");
+		const table = card.find(".participants-table");
+
+		table.hide();
+		card.find(".no-participants-msg").hide();
 		
-		// If there are no participants, hide the table and show a message
+		
 		if (group.participants.length == 0) {
-			table.hide();
-			card.find(".no_participants_msg").text("<%- t('participants.no_participants.message', { ns : 'groups' }) %>");
+			card.find(".no-participants-msg").show();
 		}
-		// Otherwise, show it and fill it with the participants info
 		else {
-			table.show();
-			card.find(".no_participants_msg").text("");
-			
 			clearTableBody(table);
+			table.show();
+			
 			table.find("[class]").remove();
-			group.completeParticipants.forEach((participant) => {
-				const row = $("#participant_template tr").clone();
+			for (const participant of group.completeParticipants) {
+				participantsById.set(participant.user_id, participant);
+				participantsByUsername.set(participant.username, participant);
+				
+				const row = $("#participant_template").find("tr").clone();
 				row.attr("id", `group_${group.group_id}_participant_${participant.user_id}`);
 				row.data(USER_DATA_ID_KEY, participant.user_id);
 				row.data(USER_DATA_NAME_KEY, participant.username);
 				table.append(row);
 
-				let role = participant.role === "teacher" ? `<%- t('teacher', { ns : 'roles' }) %>` : `<%- t('student', { ns : 'roles' }) %>`
-				let token = participant.token == null ? "-" : participant.token
+				const role = participant.role === "teacher" ? "<%- t('teacher', { ns: 'roles' }) %>" : "<%- t('student', { ns: 'roles' }) %>"
+				const token = participant.token == null ? "-" : participant.token
 				
 				row.find(".username").text(participant.username);
 				row.find(".token").text(token);
 				row.find(".email").attr("href", participant.email);
 				row.find(".email").text(participant.email);
 				row.find(".role").text(role);
-			});
+			}
 		}
-		
+		card.find(".participants-loader").hide();
 		paintParticipantsStatusAndPermissions(card);
 
 		// Paint/repaint the allocator once all the participants have been added
-		card.find(".allocatorContent").empty();
+		card.find(".allocator-content").empty();
 		paintAllocator(group, card);
 	}
 
@@ -1399,7 +1305,7 @@
 	 * @param {object} session - object containing the group info
 	 */
 	const paintParticipantsStatusAndPermissions = async function(card) {
-		card.find(".participants .red").prop("disabled", simlet.simlet_archived || simlet.current_user_permission == "READ");
+		card.find(".participants-table").find(".delete").prop("disabled", simlet.simlet_archived || simlet.current_user_permission == "READ");
 	}
 
 	/**
@@ -1407,27 +1313,10 @@
 	 * @param {object} group - object containing the group info
 	 */
 	const paintAllocator = async function(group, card) {
-		const onLoadComplete = () => {
-			const painter = getAllocatorPainterByType(group.group_allocator_type || 'default');
-			if (painter != null) {
-				painter.paintInGroup(group);
-			}
+		const painter = getAllocatorPainterByType(group.group_allocator_type || "default");
+		if (painter != null) {
+			painter.paintInGroup(group, card);
 		}
-		
-		// If all sessions have already been fetched, call the callback directly
-		if (sessionsById.size == simlet.sessions.length) {
-			onLoadComplete();
-		}
-		// Otherwise, fetch them from the database, store them, and call the callback once it's done
-		else {
-			Simva.getSimletSessions(simletId, function(error, result) {
-				if (!error) {
-					sessionsById = new Map(result.map(obj => [obj.session_id, obj]));
-					onLoadComplete();
-				}
-			})
-		}
-
 		paintAllocatorsStatusAndPermissions(card);
 	}
 
@@ -1440,158 +1329,90 @@
 	}
 
 	const paintNoGroupsMessage = function() {
+		$("#no_groups_msg").show();
+		$("#groups").hide();
+		
 		// No results
 		if (groupsFilteringPagination.totalResults == 0) {
 			// No groups
 			if (simlet.groups.length == 0) {
-				$('#no_groups_msg').text("<%- t('groups.no_groups.message', { ns : 'groups' }) %>");
+				$("#no_groups_msg").text("<%- t('groups.no_groups.message', { ns: 'groups' }) %>");
 			}
 			// There are groups, but none of them matched the search parameters
 			else {
-				$('#no_groups_msg').text("<%- t('filters.search.no_matches.message', { ns : 'commons' }) %>");
+				$("#no_groups_msg").text("<%- t('filters.search.no_matches.message', { ns: 'commons' }) %>");
 			}
 		}
 		else {
-			$('#no_groups_msg').text("");
+			$("#no_groups_msg").hide();
+			$("#groups").show();
 		}
 	}
 
 
-	// Functions to call to avoid reloading the whole view when updating info of any session 
+	// --- FUNCTIONS TO CALL TO AVOID RELOADING THE WHOLE VIEW WHEN UPDATING INFO OF ANY SESSION ---
 
-	const onSupervisorsChanged = function() {
-		paintSupervisors();
-	}
-	
 	const onCreateOrEditGroup = function(newGroupInfo) {
 		const isNew = getGroupFromId(newGroupInfo.group_id) == null;
 		
 		// Update the basic SIMLET info without repainting everything to get the new group
 		updateSimletInfo(false, () => {
-			// Paint/repaint the group card (which also updates the completeGroupsById)
-			paintGroupBatch([newGroupInfo]);
+			// If the group is new, allocate it to the selected session
+			if (isNew && $(".group-allocate-to-dropdown").val() != null) {
+				allocateToSession(newGroupInfo.group_id, $(".group-allocate-to-dropdown").val());
+			}
 			
-			// If the group is new, update the searching parameters and allocate it to the selected session
-			if (isNew) {
-				groupsFilteringPagination.totalResults++;
-				groupsFilteringPagination.updateSearchOptions();
-				
-				if ($(".group_allocate_dropdown").val() != null) {
-					allocateToSession(newGroupInfo.group_id, $(".group_allocate_dropdown").val());
-				}
-			}
+			// Recalculate the total count of matching results and number of pages
+			Simva.getSimletGroupsCount(simletId, groupsFilteringPagination.searchParams, function(error, result) {
+				if (!error) {
+					groupsFilteringPagination.totalResults = result.count;
+					groupsFilteringPagination.updateSearchOptions();
 
-			// Determine sort order callback
-			let sortOrder = (a, b) => a.group_id - b.group_id;
-			// From lower to higher
-			if (groupsFilteringPagination.searchParams.order.toLowerCase() == "asc") {
-				if (groupsFilteringPagination.searchParams.orderBy.toLowerCase() == "id") {
-					sortOrder = (a, b) => a.group_id - b.group_id;
+					// Refetch all the results of the already fetched pages to check for changes
+					const refetchParams = { ...groupsFilteringPagination.searchParams };
+					refetchParams.skip = 0;
+					refetchParams.limit = groupsFilteringPagination.searchParams.limit * groupsFilteringPagination.currentPage;
+					Simva.getSimletGroups(simletId, groupsFilteringPagination.searchParams, function(error, result) {
+						if (!error) {
+							// Declared on the simlet_commons partial
+							afterElementCreationOrEdition(result, newGroupInfo, "group_id", "group", paintGroupBatch, "groups", refetchParams);
+						}
+					});
 				}
-				else if (groupsFilteringPagination.searchParams.orderBy.toLowerCase() == "name") {
-					sortOrder = (a, b) => a.group_name.localeCompare(b.group_name);
-				}
-				else if (groupsFilteringPagination.searchParams.orderBy.toLowerCase() == "createdAt") {
-					sortOrder = (a, b) => a.createdAt - b.createdAt;
-				}
-				else if (groupsFilteringPagination.searchParams.orderBy.toLowerCase() == "updatedAt") {
-					sortOrder = (a, b) => a.updatedAt - b.updatedAt;
-				} 
-			}
-			// From higher to lower
-			else {
-				if (groupsFilteringPagination.searchParams.orderBy.toLowerCase() == "id") {
-					sortOrder = (a, b) => b.group_id - a.group_id;
-				}
-				else if (groupsFilteringPagination.searchParams.orderBy.toLowerCase() == "name") {
-					sortOrder = (a, b) => b.group_name.localeCompare(a.session_name);
-				}
-				else if (groupsFilteringPagination.searchParams.orderBy.toLowerCase() == "createdAt") {
-					sortOrder = (a, b) => b.createdAt - a.createdAt;
-				}
-				else if (groupsFilteringPagination.searchParams.orderBy.toLowerCase() == "updatedAt") {
-					sortOrder = (a, b) => b.updatedAt - a.updatedAt;
-				} 
-			}
-		
-			// Sort completeGroupsById and get an array of only the sorted ids
-			const sorted = Array.from(completeGroupsById.values()).sort(sortOrder);
-			const sortedIds = sorted.map(obj => obj.group_id);
-
-			// Determine what position will take the new card 
-			const cardPosition = sortedIds.indexOf(newGroupInfo.group_id);
-			const currentMaxVisible = groupsFilteringPagination.searchParams.limit;
-
-			// If the card should be visible after being added/edited
-			if (cardPosition < currentMaxVisible) {
-				// If all the cards that should be visible are painted, remove the last one
-				if ($("#groups").children().length == currentMaxVisible) {
-					$("#groups").children().last().remove();
-				}
-
-				// If the new card should take the first place, move it before the first card of the list
-				if (cardPosition == 0) {
-					$("#groups").children().first().before($(`#group_${newGroupInfo.group_id}`));
-				}
-				// Otherwise, move it after the card that goes before 
-				else if (cardPosition < currentMaxVisible) {
-					const prevId = sortedIds[cardPosition - 1];
-					$(`#group_${prevId}`).after($(`#group_${newGroupInfo.group_id}`));
-				}
-			}
-			// Otherwise, remove it 
-			else {
-				$(`#group_${newGroupInfo.group_id}`).remove();
-			}
+			});
 		});
 	}
 
 	const onDeleteGroup = function(groupId) {
 		// Determine all the sessions that will get affected by the group deletion
-		let affectedSessions = new Set();
-		const group = completeGroupsById.get(groupId);
+		const affectedSessions = new Set();
+		const group = getGroupFromId(groupId);
 		if (group != null && group.allocations != null) {
-			Object.keys(group.allocations).forEach((sessionId) => {
+			for (const [allocation, sessionId] of Object.entries(group.allocations)) {
 				affectedSessions.add(sessionId);
-			});
-		}
-		
-		// Delete the group from the stored groups
-		if (completeGroupsById.delete(groupId)) {
-			// Update the pagination parameters
-			groupsFilteringPagination.totalResults--;
-			groupsFilteringPagination.updateSearchOptions();
-
-			updateSimletInfo(false, () => {
-				// If the group card was painted, remove it and potentially paint the one that will take the free space or the no group message
-				const card = $(`#group_${groupId}`);
-				if (card.length > 0) {
-					card.remove();
-				}
-
-			});
-			
-			// If the group card was painted, remove it and update the pagination parameters
-			const card = $(`#group_${groupId}`);
-			if (card.length > 0) {
-				card.remove();
-				
-				const currentMaxVisible = groupsFilteringPagination.searchParams.limit;
-
-				// If there could be more cards painted after removing the session AND there are at least enough total results to fill the maximum, 
-				// load a new batch of sessions (the page will be the same as the current one, but the already painted sessions will be omitted and 
-				// only the new ones will be added to the page)
-				if ($("#groups").find(".test").length < currentMaxVisible && groupsFilteringPagination.totalResults >= currentMaxVisible) {
-					loadGroupBatch();
-				}
-				// Otherwise, the already existing cards will just move to take the removed one position
-
-				paintNoGroupsMessage();
 			}
+		}
 
-			// Update all the affected sessions
-			affectedSessions.forEach((sessionId) => {
-				onSessionUsersChange(sessionId);
+		// Delete the group from the stored groups
+		if (groupsById.delete(groupId)) {
+			completeGroupsById.delete(groupId);
+			
+			updateSimletInfo(false, () => {
+				// Declared on the simlet_commons partial
+				afterElementDeletion(groupsFilteringPagination, "group", groupId, "groups", () => {
+					return new Promise((resolve) => {
+						Simva.getSimletGroups(simletId, groupsFilteringPagination.searchParams, function(error, result) {
+							if (!error) resolve(result);
+						});
+					});
+				}, "group_id", paintGroupBatch, paintNoGroupsMessage);
+				
+				
+				// Update all the affected sessions
+				for (const sessionId of affectedSessions) {
+					onSessionUsersChange(sessionId);
+				}
+				paintCoordinators();
 			});
 		}
 	}
@@ -1599,13 +1420,13 @@
 	const onGroupUsersChange = function(groupId, participantsIds) {
 		// Get all the sessions affected by the user change and update them
 		let affectedSessions = new Set();
-		participantsIds.forEach((participantId) => {
+		for (const participantId of participantsIds) {
 			$(`#group_${groupId}_participant_${participantId}`).remove();
 			const affectedSession = getCurrentAllocation(groupId, participantId);
 			if (affectedSession != null) {
 				affectedSessions.add(affectedSession);
 			}
-		});
+		}
 
 		// Update the group where the users have changed
 		const group = getGroupFromId(groupId); 
@@ -1613,25 +1434,27 @@
 			onCreateOrEditGroup(group);
 		}
 		
-		affectedSessions.forEach((sessionId) => {
+		for (const sessionId of affectedSessions) {
 			onSessionUsersChange(sessionId);
-		});
+		}
 	}
 	
 	const onCreateParticipants = function(addMethod, groupId, creationResult) {
-		let participantsInfo = new Set();
+		const participantsInfo = new Set();
 
 		const registerAndAdd = () => {
-			participantsInfo.forEach((participant) => {
-				usersById.set(participant.user_id, participant);
-				usersByUsername.set(participant.username, participant);
-			});
+			for (const participant of participantsInfo) {
+				participantsById.set(participant.user_id, participant);
+				participantsByUsername.set(participant.username, participant);
+			}
 			onGroupUsersChange(groupId, Array.from(participantsInfo).map(obj => obj.user_id));
 		}
 		
 		// If adding by existing usernames, the creationResult returns an array with the users info
 		if (addMethod == ADD_METHOD_EXISTING) {
-			participantsInfo = new Set(creationResult);
+			for (const participant of creationResult) {
+				participantsInfo.add(participant);
+			}
 			registerAndAdd();
 		}
 		// If adding a new user, the creationResult returns an object with the created user info
@@ -1641,8 +1464,6 @@
 		}
 		// If adding a batch of users, the creationResult returns an array with the created usernames
 		else if (addMethod == ADD_METHOD_BATCH) {
-			let completed = 0;
-
 			// Get the complete user info from each participant username 
 			const promises = creationResult.map((username) => new Promise((resolve) => {
 					Simva.getUser(username, (error, result) => {
@@ -1662,8 +1483,8 @@
 	}
 
 	const onDeleteParticipant = function(groupId, participantId, participantName) {
-		usersById.delete(participantId);
-		usersByUsername.delete(participantName);
+		participantsById.delete(participantId);
+		participantsByUsername.delete(participantName);
 		onGroupUsersChange(groupId, [participantId]);
 	}
 	
@@ -1673,12 +1494,12 @@
 
 	// Iterate over all dropdowns of the groups/participants allocators to update its options (in case of session creation/deletion/name change)
 	const allocatorsOnSessionsChanged = function(sessionId) {
-		$("#groups .test select").each(function() {
+		$("#groups").find(".group").find("select").each(function() {
 			const dropdown = $(this);
 			fillSessionsDropdown(dropdown);
 
 			// Determine the session the group/participant is currently allocated to and select it again
-			const data = dropdown.closest(".test").data();
+			const data = dropdown.closest(".group").data();
 			const userData = dropdown.closest("tr").data();
 			const participantId = (userData == null) ? null : userData[USER_DATA_ID_KEY]; 
 			const currentAllocation = getCurrentAllocation(data[GROUP_DATA_ID_KEY], participantId);
@@ -1692,7 +1513,7 @@
 	// const paintPlatforms = function(platforms) {
 	// 	$('#lti_platforms').html('');
 	// 	if (platforms.length == 0) {
-	// 		$('#lti_platforms').append("<p><%- t('lti_platform.zero.message', { ns : 'groups' }) %></p>");
+	// 		$('#lti_platforms').append("<p><%- t('lti_platform.zero.message', { ns: 'groups' }) %></p>");
 	// 	} else {
 	// 		for (var i = 0; i < platforms.length; i++) {
 	// 			$('#lti_platforms').append(platformRow(platforms[i]));
@@ -1701,7 +1522,7 @@
 	// }
 	
 	// const platformRow = function(platform) {
-	// 	let toret = `<tr><td>${platform.name}</td><td><input class="red" type="button" value="<%- t('lti_platform.delete.title', { ns : 'groups' }) %>"
+	// 	let toret = `<tr><td>${platform.name}</td><td><input class="delete" type="button" value="<%- t('lti_platform.delete.title', { ns: 'groups' }) %>"
 	// 	onclick="removePlatform('${platform._id}')"
 	// 	></td></tr>`;
 	// 	return toret;

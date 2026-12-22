@@ -5,14 +5,13 @@
 
 <!-- Template for option in the select allocator menu -->
 <div id="allocator_option_template" style="display: none;">
-    <div class="row">
+    <div class="allocator-type">
         <input type="radio" name="type">
         <label>
-            <div class="tooltipLine">
+            <div class="tooltip-line">
                 <h2 class="name">   </h2>
                 <div class="tooltip">
-                    &#x1F6C8;
-                    <span class="tooltiptext">  </span>
+                    <div class="tooltip-text">  </div>
                 </div>
             </div>
         </label>
@@ -21,12 +20,14 @@
 
 <!-- Template for the allocator info -->
 <div id="allocator_info_template" style="display: none;">
-    <div class="tooltipLine">
-        <b><%= t('allocators.type.title', { ns : 'groups' }) %></b>: <span class="name">-</span>
-        <div class="tooltip">
-            &#x1F6C8;
-            <span class="tooltiptext">
-            </span>
+    <div class="allocator-info"> 
+        <span><b><%= t('allocators.type.title', { ns: 'groups' }) %></b>: </span>
+        <div class="tooltip-line">
+            <span class="name">-</span>
+            <div class="tooltip">
+                <div class="tooltip-text">
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -40,28 +41,42 @@
             this.description = "";
         }
 
-        paintExtraForm() { 
-            const content = $("#allocator_option_template .row").clone();
+        /**
+         * Check which session is the group allocated to
+         * @param {object} group - object containing the group info
+         * @param {numebr} userId - id of the user to check the allocation for
+         * @returns {number} - id of the session the group/user is allocated to 
+         */
+        getCurrentAllocation(group, userId = null) { return null; }
+
+        /**
+         * Add the option for the allocator type in the change allocator modal.
+         * Since the form is the same for all the groups, just add it once and then
+         * each group will mark its own option when opening the modal 
+         */
+        addTypeToForm() { 
+            const content = $("#allocator_option_template").find(".allocator-type").clone();
             const optionName = `${this.supportedType}_allocator_option`;
 
             content.find("input[type='radio']").attr("id", optionName);
             content.find("input[type='radio']").val(this.supportedType);
             content.find("label").attr("for", optionName);
             content.find(".name").text(this.name);
-            content.find(".tooltiptext").text(this.description);
+            content.find(".tooltip-text").text(this.description);
 
-            $("#change_allocator_form").append(content);
-
-            // Move the submit button bellow the options
-            $("#change_allocator_form").children().last().after($("#change_allocator_form  input[type='submit']"));
+            $("#change_allocator_form").find(".allocator-types").append(content);
         }
 
-        paintInGroup(group) {
-            const content = $("#allocator_info_template").clone();
+        /**
+         * Paint the allocator type info on the group card
+         * @param {object} group - object containing the group info
+         * @param {object} sessionCard - jquery object reference of the card element of the group
+         */
+        paintInGroup(group, card) {
+            const content = $("#allocator_info_template").find(".allocator-info").clone();
             content.find(".name").text(this.name);
-            content.find(".tooltiptext").text(this.description);
-            
-            $(`#allocator_content_${group.group_id}`).append(content.children());
+            content.find(".tooltip-text").text(this.description);
+            card.find(".allocator-content").append(content);
         }
     }
 
